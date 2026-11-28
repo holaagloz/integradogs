@@ -4,6 +4,30 @@
   z-index: var(--z-menu);
   color: var(--blanco);
 }
+
+/* ----- Fijo al bajar (solo cuando el JS ya sigue el scroll) ----- */
+.encabezado.listo {
+  position: fixed;
+  border-bottom: 2.5px solid transparent;
+  transition:
+    translate 0.32s var(--ease-salida),
+    background-color var(--t-rapido) linear,
+    border-color var(--t-rapido) linear,
+    color var(--t-rapido) linear;
+}
+.encabezado.solido {
+  background: var(--blanco);
+  border-bottom-color: var(--tinta);
+  color: var(--tinta);
+}
+.solido .encabezado__logo .pinta {
+  --c: var(--magenta);
+}
+/* Con el foco dentro (teclado) no se esconde */
+.encabezado.oculto:not(:focus-within) {
+  translate: 0 calc(-100% - 8px);
+}
+
 .encabezado__fila {
   position: relative;
   display: flex;
@@ -23,6 +47,7 @@
   --c: var(--blanco);
   height: 44px;
   width: auto;
+  transition: background-color var(--t-rapido) linear;
 }
 
 /* ----- Celular: botón y lista desplegable ----- */
@@ -89,6 +114,12 @@
   color: var(--tinta);
   box-shadow: var(--sombra-sticker);
 }
+/* Fijo, la lista no puede salirse de la pantalla en un celular acostado */
+.listo .encabezado__nav {
+  max-height: calc(100dvh - var(--menu-alto) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 .abierto .encabezado__nav {
   display: grid;
   gap: 14px;
@@ -130,6 +161,8 @@
     position: static;
     padding: 0;
     border: 0;
+    max-height: none;
+    overflow: visible;
     background: none;
     color: inherit;
     box-shadow: none;
@@ -143,6 +176,9 @@
     border: 0;
     font: 700 0.95rem/1 var(--f-sub);
     text-shadow: 0 1px 10px rgb(38 27 17 / 0.3);
+  }
+  .solido .encabezado__menu a {
+    text-shadow: none;
   }
   .encabezado__menu a:hover {
     text-decoration: underline;

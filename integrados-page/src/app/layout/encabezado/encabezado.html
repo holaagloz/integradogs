@@ -1,4 +1,10 @@
-<header class="encabezado" [class.abierto]="abierto()">
+<header
+  class="encabezado"
+  [class.abierto]="abierto()"
+  [class.listo]="listo()"
+  [class.solido]="solido()"
+  [class.oculto]="oculto()"
+>
   <div class="contenedor encabezado__fila">
     <a class="encabezado__logo" href="#contenido" (click)="cerrar()">
       <span class="pinta m-logo" aria-hidden="true"></span>

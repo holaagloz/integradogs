@@ -1,0 +1,69 @@
+# Publica en GitHub Pages la vista previa para el cliente:
+#   /integradogs/                  la landing (integrados-page/, Angular prerenderizado)
+#   /integradogs/libro-de-marca/   el libro de marca (libro-de-marca/, estático)
+# El sitio definitivo irá a Cloudflare Pages en la raíz de su dominio; este flujo no lo toca.
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "integrados-page/**"
+      - "libro-de-marca/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: integrados-page
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: integrados-page/package-lock.json
+
+      - run: npm ci
+
+      # base_path es "/integradogs" en un sitio de proyecto
+      - name: Build de la landing
+        run: npx ng build --base-href "${{ steps.pages.outputs.base_path }}/"
+
+      - name: Ajustar rutas a la subcarpeta
+        run: node herramientas/preparar-pages.mjs dist/integrados-page/browser "${{ steps.pages.outputs.base_path }}/"
+
+      - name: Sumar el libro de marca
+        run: cp -r ../libro-de-marca dist/integrados-page/browser/libro-de-marca
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: integrados-page/dist/integrados-page/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

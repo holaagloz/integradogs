@@ -16,6 +16,15 @@ Referencia de diseño: la composición y el estilo «sticker» salen del libro 1
 | `npm start` | Servidor de desarrollo en `http://localhost:4200` |
 | `npm run build` | Genera el sitio estático en `dist/integrados-page/browser/`, que es la carpeta que se sube a Cloudflare Pages |
 
+## Vista previa en GitHub Pages
+
+Cada push a `main` que toque `integrados-page/`, `libro-de-marca/` o el workflow publica la vista previa para el cliente (`.github/workflows/pages.yml`, en la raíz del repo):
+
+- Landing: https://holaagloz.github.io/integradogs/
+- Libro de marca: https://holaagloz.github.io/integradogs/libro-de-marca/
+
+Pages sirve el sitio en una subcarpeta, y el código pide los recursos con rutas absolutas (`url(/img/...)`), que solo funcionan en la raíz. Por eso el workflow hace el build con `--base-href /integradogs/` y después corre `herramientas/preparar-pages.mjs`, que antepone la subcarpeta a esas rutas y agrega `noindex`. El código fuente no cambia y el build para Cloudflare sigue siendo `npm run build`. Para probarlo en Windows con Git Bash, antepone `MSYS_NO_PATHCONV=1`; si no, `/integradogs/` se convierte en una ruta de Windows.
+
 ## Estructura
 
 ```

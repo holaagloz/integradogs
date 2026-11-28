@@ -1,5 +1,8 @@
-# Solo se versiona el proyecto de Angular (integrados-page/) y este archivo.
+# Se versionan el proyecto de Angular (integrados-page/), el libro de marca que se publica
+# en GitHub Pages (libro-de-marca/), el workflow que lo publica (.github/) y este archivo.
 # Todo lo demás en la raíz queda ignorado.
 /*
 !/.gitignore
+!/.github/
 !/integrados-page/
+!/libro-de-marca/
