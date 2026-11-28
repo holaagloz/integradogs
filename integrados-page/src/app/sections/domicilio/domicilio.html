@@ -1,0 +1,77 @@
+<!-- ===== 6. A domicilio (inicio) ===== -->
+<section
+  id="domicilio"
+  class="domicilio seccion patron"
+  aria-labelledby="domicilio-titulo"
+  appRevelar
+>
+  <div class="contenedor domicilio__grid">
+    <div class="domicilio__texto">
+      <header class="cabeza">
+        <h2 id="domicilio-titulo" data-revela>{{ contenido.titulo }}</h2>
+        <p data-revela style="--d: 1">{{ contenido.descripcion }}</p>
+      </header>
+      <div data-revela style="--d: 2">
+        <app-boton-whatsapp origen="domicilio" [texto]="contenido.boton" variante="claro" />
+      </div>
+    </div>
+
+    <!-- La casa: techo dibujado, el cocker asomado detrás y corazones saliendo por la chimenea -->
+    <div class="casa">
+      <div class="casa__busto" aria-hidden="true">
+        <img ngSrc="img/personaje/busto-magenta.webp" width="1000" height="910" alt="" />
+      </div>
+
+      <div class="casa__techo" aria-hidden="true">
+        <svg viewBox="0 0 480 188" focusable="false">
+          <g class="casa__chimenea">
+            <rect x="106" y="48" width="34" height="84" />
+            <rect x="98" y="38" width="50" height="16" rx="4" />
+          </g>
+          <path class="casa__tejado" d="M228 22Q240 13 252 22L458 166H22Z" />
+          <path
+            class="casa__tejas"
+            d="M96 126q16 12 32 0q16 12 32 0q16 12 32 0q16 12 32 0q16 12 32 0q16 12 32 0q16 12 32 0q16 12 32 0q16 12 32 0M64 152q16 12 32 0q16 12 32 0q16 12 32 0q16 12 32 0q16 12 32 0q16 12 32 0q16 12 32 0q16 12 32 0q16 12 32 0q16 12 32 0q16 12 32 0"
+          />
+          <circle class="casa__ventana" cx="240" cy="90" r="24" />
+          <path class="casa__marco" d="M240 66V114M216 90H264" />
+          <rect class="casa__alero" x="8" y="160" width="464" height="24" rx="12" />
+        </svg>
+        <span class="casa__humo">
+          <span class="pinta m-corazon"></span>
+          <span class="pinta m-corazon"></span>
+          <span class="pinta m-corazon"></span>
+        </span>
+      </div>
+
+      <article class="hoja casa__cuerpo" data-revela style="--d: 2" aria-labelledby="domicilio-incluye">
+        <h3 id="domicilio-incluye" class="casa__titulo">Lo que trabajamos</h3>
+        <ul class="casa__lista">
+          @for (servicio of contenido.incluye; track servicio; let i = $index) {
+            <li class="servicio" data-revela [style.--d]="i + 3">
+              <span class="servicio__icono" aria-hidden="true">
+                <span class="pinta m-{{ iconos[i % iconos.length] }}"></span>
+              </span>
+              <span>{{ servicio }}</span>
+            </li>
+          }
+        </ul>
+
+        <div class="casa__pie">
+          <dl class="casa__datos">
+            <div>
+              <dt>Inversión</dt>
+              <dd><app-dato [valor]="contenido.precio" /></dd>
+            </div>
+            <div>
+              <dt>Zona</dt>
+              <dd><app-dato [valor]="contenido.zona" /></dd>
+            </div>
+          </dl>
+          <span class="casa__puerta" aria-hidden="true"></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ===== 6. A domicilio (fin) ===== -->

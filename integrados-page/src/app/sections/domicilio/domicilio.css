@@ -1,0 +1,234 @@
+/* ===== A domicilio ===== */
+.domicilio {
+  --pc: var(--blanco);
+  --po: 0.5;
+  overflow: hidden;
+  background: var(--celeste);
+}
+
+.domicilio__grid {
+  display: grid;
+  gap: clamp(56px, 9vw, 80px);
+}
+
+/* ----- La casa ----- */
+.casa {
+  position: relative;
+  width: min(100%, 470px);
+  margin-inline: auto;
+}
+
+/* Las medidas en % salen del dibujo del techo (viewBox 480 × 188): el margen negativo deja la
+   base del busto escondida detrás de las dos aguas del techo. */
+.casa__busto {
+  position: relative;
+  width: 40%;
+  margin: 0 0 -15.6% 36%;
+}
+.casa__busto img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.casa__techo {
+  position: relative;
+  z-index: 2;
+}
+.casa__techo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.casa__techo svg * {
+  stroke: var(--tinta);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.casa__chimenea {
+  fill: var(--violeta);
+}
+.casa__tejado {
+  fill: var(--coral);
+}
+.casa__tejas {
+  fill: none;
+  stroke: #e0704f;
+}
+.casa__ventana {
+  fill: var(--amarillo);
+}
+.casa__marco {
+  fill: none;
+}
+.casa__alero {
+  fill: #e0704f;
+}
+
+/* Corazones que salen por la chimenea (centro de la chimenea: x 123, y 38 del dibujo) */
+.casa__humo {
+  position: absolute;
+  left: 25.6%;
+  top: 20%;
+  width: clamp(24px, 6vw, 30px);
+  translate: -50% -100%;
+}
+.casa__humo .pinta {
+  --c: var(--amarillo);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  filter: drop-shadow(0 2px 0 var(--tinta));
+}
+.casa__humo .pinta:not(:first-child) {
+  display: none;
+}
+
+/* El cuerpo de la casa es una hoja: su borde de arriba queda tapado por el alero */
+.casa__cuerpo {
+  --relleno: clamp(22px, 4.4vw, 36px);
+  z-index: 1;
+  margin: -2.5% 6% 0;
+  padding: calc(var(--relleno) + 6px) var(--relleno) var(--relleno);
+  border-radius: 6px 6px var(--r-xl) var(--r-xl);
+}
+.casa__titulo {
+  margin-bottom: 18px;
+  font-size: clamp(1.4rem, 1.15rem + 1.2vw, 1.8rem);
+}
+.casa__lista {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.servicio {
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  font: 600 0.98rem/1.4 var(--f-texto);
+}
+.servicio__icono {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: var(--trazo);
+  border-radius: 15px;
+  background: var(--celeste);
+  box-shadow: 0 4px 0 var(--tinta);
+  rotate: -3deg;
+}
+.servicio:nth-child(2) .servicio__icono {
+  background: var(--amarillo);
+  rotate: 4deg;
+}
+.servicio:nth-child(3) .servicio__icono {
+  background: var(--magenta);
+  rotate: -2deg;
+}
+.servicio__icono .pinta {
+  --c: var(--tinta);
+  width: 28px;
+}
+
+/* Abajo: los datos a la izquierda y la puerta parada sobre el borde de la hoja */
+.casa__pie {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+}
+.casa__datos {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+}
+.casa__datos dt {
+  font: 800 0.78rem/1.2 var(--f-titulo);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.casa__datos dd {
+  margin: 2px 0 0;
+}
+.casa__puerta {
+  position: relative;
+  flex: none;
+  width: clamp(58px, 15vw, 72px);
+  aspect-ratio: 72 / 100;
+  margin-bottom: calc(-1 * var(--relleno));
+  border: var(--trazo);
+  border-bottom: 0;
+  border-radius: 40px 40px 0 0;
+  background: var(--violeta);
+}
+/* Picaporte */
+.casa__puerta::after {
+  content: '';
+  position: absolute;
+  right: 18%;
+  top: 55%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+  background: var(--amarillo);
+}
+
+/* ----- Escritorio ----- */
+@media (min-width: 900px) {
+  .domicilio__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 72px;
+    align-items: center;
+  }
+}
+
+/* ----- Gesto: corazones por la chimenea ----- */
+@media (prefers-reduced-motion: no-preference) {
+  :host-context(.js) .casa__humo .pinta {
+    display: block;
+    opacity: 0;
+    animation: humo 3.6s ease-out infinite;
+  }
+  :host-context(.js) .casa__humo .pinta:nth-child(2) {
+    animation-delay: 1.2s;
+  }
+  :host-context(.js) .casa__humo .pinta:nth-child(3) {
+    animation-delay: 2.4s;
+  }
+  .revelado .casa__busto {
+    animation: asoma 0.8s cubic-bezier(0.34, 1.5, 0.64, 1) 0.5s both;
+  }
+}
+@keyframes humo {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 0.4;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: -18px -110px;
+    scale: 1;
+    rotate: -14deg;
+  }
+}
+/* El cocker se asoma desde atrás del techo */
+@keyframes asoma {
+  from {
+    translate: 0 60%;
+  }
+}
