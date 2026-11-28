@@ -136,16 +136,41 @@ export interface ComoTrabajo {
   }[];
 }
 
+/** Foto de polaroid: la imagen y el texto escrito abajo. */
+export interface Foto extends Imagen {
+  readonly pie: string;
+}
+
+/** Titular con un final resaltado, como «comprendidos.» en Cómo trabajo. */
+export interface Titular {
+  readonly texto: string;
+  readonly resalte: string;
+}
+
+export interface MomentoHistoria {
+  /** Cuándo pasó, en pocas letras: «2019», «De niña». */
+  readonly cuando: string;
+  readonly titulo: string;
+  readonly texto: string;
+  /** Foto chica pegada al momento. */
+  readonly foto?: Foto;
+}
+
 export interface TeacherFati {
   readonly titulo: string;
-  readonly foto: Dato<Imagen>;
-  readonly presentacion: Dato;
+  readonly saludo: Titular;
+  readonly bajada: string;
+  readonly foto: Foto;
+  /** Su historia en orden; la certificación se agrega al final como último momento. */
+  readonly historia: readonly MomentoHistoria[];
+  readonly cierre: string;
   readonly certificacion: {
+    readonly cuando: string;
     readonly curso: string;
     readonly entidad: string;
     readonly detalle: string;
     readonly respaldo: string;
-    readonly imagen: Dato<Imagen>;
+    readonly imagen: Foto;
   };
   readonly distintivos: readonly string[];
 }
@@ -153,12 +178,15 @@ export interface TeacherFati {
 export interface CasoGraduado {
   readonly perro: string;
   readonly descripcion: string;
-  readonly foto: Dato<Imagen>;
 }
 
 export interface Graduados {
   readonly titulo: string;
+  readonly titular: Titular;
+  readonly bajada: string;
   readonly cifras: readonly Cifra[];
+  /** Cuatro fotos, en el orden del álbum del libro 1: apaisada, retrato, cuadrada, familia. */
+  readonly album: readonly [Foto, Foto, Foto, Foto];
   readonly casos: readonly CasoGraduado[];
   readonly testimonio: Dato;
   readonly permisoImagenes: Dato;

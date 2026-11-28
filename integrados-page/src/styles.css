@@ -466,6 +466,70 @@ main:focus {
   padding: clamp(22px, 4.4vw, 44px);
 }
 
+/* ---------- Polaroid con cinta (álbum del libro 1) ----------
+   --giro: inclinación final. Dentro de una sección con appRevelar, cae y se pega con rebote. */
+.polaroid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 9px 9px 11px;
+  border-radius: 6px;
+  background: var(--blanco);
+  box-shadow:
+    0 12px 24px rgb(38 27 17 / 0.22),
+    0 2px 4px rgb(38 27 17 / 0.14);
+  rotate: var(--giro, 0deg);
+}
+.polaroid img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.polaroid figcaption {
+  padding-top: 9px;
+  font: 700 0.95rem/1.2 var(--f-titulo);
+  text-align: center;
+}
+.cinta {
+  position: absolute;
+  z-index: 1;
+  top: -10px;
+  left: 50%;
+  width: 62px;
+  height: 20px;
+  translate: -50% 0;
+  rotate: var(--cg, -4deg);
+  background: repeating-linear-gradient(
+    45deg,
+    rgb(249 209 91 / 0.9) 0 7px,
+    rgb(255 236 160 / 0.9) 7px 14px
+  );
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+.cinta--celeste {
+  --cg: 5deg;
+  background: repeating-linear-gradient(
+    45deg,
+    rgb(138 213 244 / 0.9) 0 7px,
+    rgb(205 239 252 / 0.9) 7px 14px
+  );
+}
+.por-revelar .polaroid {
+  opacity: 0;
+}
+.revelado .polaroid {
+  animation: cae 0.75s var(--ease-rebote) calc(var(--d, 0) * 100ms) both;
+}
+@keyframes cae {
+  from {
+    opacity: 0;
+    translate: 0 -50px;
+    rotate: calc(var(--giro, 0deg) * -4);
+  }
+}
+
 /* ---------- Menos movimiento ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {

@@ -1,0 +1,317 @@
+/* ===== Graduados ===== */
+.grad {
+  overflow: clip;
+  background: var(--blanco);
+}
+
+.grad__arriba {
+  display: grid;
+  gap: 30px;
+  margin-bottom: clamp(36px, 6vw, 56px);
+}
+.grad__cabeza {
+  margin: 0;
+}
+.grad__cabeza em {
+  padding: 0 0.12em;
+  border-radius: 10px;
+  background: var(--amarillo);
+  font-style: normal;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ----- Cifras en medallas ----- */
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cifra {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: clamp(140px, 40vw, 168px);
+  aspect-ratio: 1;
+  padding: 18px;
+  border: var(--trazo);
+  border-radius: 50%;
+  background: var(--amarillo);
+  box-shadow: var(--sombra-sticker);
+  position: relative;
+  text-align: center;
+  rotate: -5deg;
+}
+/* Anillo punteado interior, como una medalla */
+.cifra::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed rgb(38 27 17 / 0.45);
+  border-radius: 50%;
+}
+.cifra:nth-child(2) {
+  background: var(--celeste);
+  rotate: 4deg;
+}
+.cifra strong {
+  font: 900 clamp(2.4rem, 1.9rem + 2vw, 3rem) / 0.9 var(--f-titulo);
+  letter-spacing: -0.04em;
+}
+.cifra span {
+  max-width: 11ch;
+  margin-top: 4px;
+  font: 700 0.84rem/1.2 var(--f-sub);
+}
+.grad__fuentes {
+  display: grid;
+  gap: 2px;
+  margin-top: 14px;
+}
+
+/* ----- Álbum de 4 polaroids (libro 1) ----- */
+.album {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    'logro logro'
+    'retrato cerca'
+    'familia familia';
+  gap: 24px 14px;
+  padding: 10px 4px 4px;
+}
+.album__foto--1 {
+  grid-area: logro;
+  --giro: -1.5deg;
+}
+.album__foto--1 img {
+  aspect-ratio: 4 / 3;
+  object-position: 50% 40%;
+}
+.album__foto--2 {
+  grid-area: retrato;
+  --giro: 2.5deg;
+}
+.album__foto--2 img {
+  aspect-ratio: 1;
+  object-position: 50% 30%;
+}
+.album__foto--3 {
+  grid-area: cerca;
+  --giro: -2deg;
+  margin-top: 14px;
+}
+.album__foto--3 img {
+  aspect-ratio: 1;
+  object-position: 40% 50%;
+}
+.album__foto--4 {
+  grid-area: familia;
+  --giro: 1deg;
+}
+.album__foto--4 img {
+  aspect-ratio: 3 / 2;
+  object-position: 50% 72%;
+}
+
+/* Estrella amarilla oficial sobre cada foto, cada una en otra esquina */
+.album__estrella {
+  --c: var(--amarillo);
+  position: absolute;
+  z-index: 2;
+  width: 44px;
+  filter: drop-shadow(0 3px 0 var(--tinta));
+}
+.album__foto--1 .album__estrella {
+  top: -16px;
+  right: -12px;
+  rotate: 12deg;
+}
+.album__foto--2 .album__estrella {
+  bottom: 30px;
+  left: -14px;
+  rotate: -14deg;
+}
+.album__foto--3 .album__estrella {
+  top: -14px;
+  right: -10px;
+  rotate: 18deg;
+}
+.album__foto--4 .album__estrella {
+  bottom: 34px;
+  right: -12px;
+  rotate: -8deg;
+}
+.grad__permiso {
+  margin: 18px 0 0;
+  text-align: center;
+}
+
+/* ----- Cuadro de honor ----- */
+.honor {
+  margin-top: clamp(56px, 9vw, 88px);
+}
+.honor__titulo {
+  margin-bottom: 26px;
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem);
+}
+.honor__lista {
+  display: grid;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.caso {
+  position: relative;
+  padding: 22px 20px 20px;
+  border: var(--trazo);
+  border-radius: var(--r-lg);
+  background: var(--papel);
+  box-shadow: 0 6px 0 var(--tinta);
+}
+.caso:nth-child(odd) {
+  rotate: -0.8deg;
+}
+.caso:nth-child(even) {
+  rotate: 0.8deg;
+}
+.caso__icono {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 12px;
+  border: var(--trazo);
+  border-radius: 16px;
+  background: var(--coral);
+  box-shadow: 0 3px 0 var(--tinta);
+  rotate: -6deg;
+}
+.caso:nth-child(2) .caso__icono {
+  background: var(--celeste);
+  rotate: 5deg;
+}
+.caso:nth-child(3) .caso__icono {
+  background: var(--amarillo);
+}
+.caso:nth-child(4) .caso__icono {
+  background: var(--magenta);
+  rotate: 4deg;
+}
+.caso__icono .pinta {
+  --c: var(--tinta);
+  width: 28px;
+}
+.caso h4 {
+  margin: 0 0 6px;
+  font: 900 1.7rem/1 var(--f-titulo);
+  letter-spacing: -0.02em;
+}
+.caso p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ----- Testimonio ----- */
+.testimonio {
+  position: relative;
+  max-width: 760px;
+  margin: clamp(48px, 8vw, 72px) auto 0;
+  padding-top: 54px;
+  text-align: center;
+}
+.testimonio__comillas {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 46px;
+  translate: -50% 0;
+  fill: var(--magenta);
+}
+.testimonio blockquote {
+  margin: 0;
+}
+.testimonio blockquote p {
+  margin: 0;
+  font: 700 clamp(1.3rem, 1rem + 1.4vw, 1.9rem) / 1.25 var(--f-titulo);
+}
+
+/* ----- Tableta y escritorio ----- */
+@media (min-width: 640px) {
+  .honor__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .grad__arriba {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 56px;
+  }
+  .album {
+    grid-template-columns: 1.15fr 1fr 1fr;
+    grid-template-areas:
+      'retrato logro logro'
+      'retrato cerca familia';
+    gap: 30px 26px;
+    padding: 14px 8px 6px;
+  }
+  .album__foto--2 img {
+    flex: 1 1 0;
+    min-height: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: 50% 35%;
+  }
+  .album__foto--1 img {
+    aspect-ratio: 16 / 9;
+  }
+  .album__foto--3 {
+    margin-top: 0;
+  }
+  .album__foto--4 img {
+    aspect-ratio: 1;
+  }
+  .album__estrella {
+    width: 56px;
+  }
+}
+@media (min-width: 1080px) {
+  .honor__lista {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ----- Gesto: el destello de las estrellas ----- */
+@media (prefers-reduced-motion: no-preference) {
+  :host-context(.js) .album__estrella {
+    animation: destello 2.6s ease-in-out infinite;
+  }
+  :host-context(.js) .album__foto--2 .album__estrella {
+    animation-delay: 0.65s;
+  }
+  :host-context(.js) .album__foto--3 .album__estrella {
+    animation-delay: 1.3s;
+  }
+  :host-context(.js) .album__foto--4 .album__estrella {
+    animation-delay: 1.95s;
+  }
+}
+@keyframes destello {
+  0%,
+  70%,
+  100% {
+    scale: 1;
+  }
+  80% {
+    scale: 1.3;
+  }
+  90% {
+    scale: 0.92;
+  }
+}

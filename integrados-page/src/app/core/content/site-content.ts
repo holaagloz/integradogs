@@ -163,23 +163,73 @@ export const SITE_CONTENT: SiteContent = {
 
   teacherFati: {
     titulo: 'Teacher Fati',
-    // Candidata: fase1-recursos/imagenes/seleccion-web/fatima-retrato-entrenando.jpg (miniatura de Instagram).
-    foto: pendiente('[FOTO DE FÁTIMA EN ALTA RESOLUCIÓN]'),
-    presentacion: pendiente('[PRESENTACIÓN DE FÁTIMA EN SUS PALABRAS]'),
+    // Texto adaptado del post de presentación que Fátima escribió (enviado el 2026-11-28), en su voz.
+    // Por validar con ella: el recorte y los títulos de cada momento son nuestros.
+    saludo: { texto: '¡Hola! Yo soy', resalte: 'Fátima.' },
+    bajada:
+      'La cara detrás de IntegraDogs. Desde muy pequeña tengo un amor inmenso por los animales, especialmente los perritos: para mí, de las cosas más perfectas que existen en el mundo.',
+    // Foto de relleno (real, no oficial). Se cambia cuando Fátima mande las oficiales.
+    foto: {
+      src: 'img/fotos/fatima.webp',
+      alt: 'Fátima sonriendo, agachada en un jardín con su certificado en la mano, junto a Cory, su cocker',
+      ancho: 900,
+      alto: 900,
+      pie: 'Teacher Fati y Cory',
+    },
+    historia: [
+      {
+        cuando: 'De niña',
+        titulo: 'Reina, mi primer amor perruno',
+        texto:
+          'Vivió con nosotros 15 años y fue una de las razones por las que empezó mi amor tan grande por los animales.',
+        foto: {
+          src: 'img/fotos/fatima-nina-reina.webp',
+          alt: 'Fátima de niña, sonriendo, con Reina de cachorrita en brazos',
+          ancho: 600,
+          alto: 600,
+          pie: 'Mini Fátima y Reina',
+        },
+      },
+      {
+        cuando: '2019',
+        titulo: 'Paseos gratis para mi comunidad',
+        texto:
+          'Por un proyecto de ayuda social del colegio ofrecí paseos de perros sin costo. Así me sumergí en su mundo y empecé a aprender por mi cuenta: estudiando su comportamiento, viendo videos y leyendo mucho.',
+      },
+      {
+        cuando: 'Después',
+        titulo: 'Llegó Cory',
+        texto:
+          'Por ella decidí estudiar adiestramiento canino de manera formal. Aprendimos muchísimo juntas.',
+      },
+    ],
+    cierre:
+      'Gracias a todos los que forman parte de esta comunidad. ¡No podemos esperar para seguir creciendo juntos!',
     certificacion: {
+      cuando: '2025',
       curso: 'Instructor Canino',
       entidad: 'AAS DISCAN (Associació d’Acció Social Discan, Barcelona)',
       detalle: '150 horas en 2025, con calificación APTA.',
       respaldo:
         'DISCAN es Full Member de Dog Training International (DTI) y está acreditada por la Generalitat de Catalunya.',
-      // Candidata: fase1-recursos/imagenes/seleccion-web/certificacion-discan.jpg.
-      imagen: pendiente('[CERTIFICADO DISCAN EN ALTA RESOLUCIÓN]'),
+      // Relleno: es la publicación de Instagram que anuncia el certificado. Falta el certificado en alta.
+      imagen: {
+        src: 'img/fotos/certificacion-discan.webp',
+        alt: 'Certificado de AAS DISCAN a nombre de Fátima Chahud Wadsworth por el curso de Instructor Canino',
+        ancho: 900,
+        alto: 1125,
+        pie: 'Certificada por DISCAN',
+      },
     },
     distintivos: ['Women Owned Business', 'Modificación conductual'],
   },
 
   graduados: {
     titulo: 'Graduados',
+    // Titular del capítulo de fotografía del libro de marca 1 (ya aprobado).
+    titular: { texto: 'Perros felices, familias', resalte: 'orgullosas.' },
+    bajada:
+      'Cada curso termina con certificado y celebración. Estas son algunas de las historias de nuestros alumnitos.',
     cifras: [
       {
         valor: '+170',
@@ -192,28 +242,56 @@ export const SITE_CONTENT: SiteContent = {
         fuente: { origen: 'Reel de presentación de Fátima en Instagram', fecha: '2026-11-27' },
       },
     ],
-    // Casos publicados por la marca en Instagram.
+    // Fotos de relleno: las 4 del álbum del libro de marca 1, tomadas de su Instagram. Se cambian
+    // por fotos con permiso de cada familia (ver permisoImagenes).
+    album: [
+      {
+        src: 'img/fotos/graduados-pareja-yorkie.webp',
+        alt: 'Pareja con su yorkie y el certificado de graduación, con las montañas detrás',
+        ancho: 1000,
+        alto: 1000,
+        pie: 'El logro se celebra',
+      },
+      {
+        src: 'img/fotos/embajadog-bandana.webp',
+        alt: 'Perro sonriente con la bandana de IntegraDogs a la luz de la tarde',
+        ancho: 900,
+        alto: 1068,
+        pie: 'Nuestros Embajadogs',
+      },
+      {
+        src: 'img/fotos/graduada-westie-certificado.webp',
+        alt: 'Tutora abrazando a su westie con el certificado en la mano',
+        ancho: 900,
+        alto: 900,
+        pie: 'Con cariño',
+      },
+      {
+        src: 'img/fotos/graduados-golden.webp',
+        alt: 'Familia agachada junto a su golden graduado en el césped',
+        ancho: 900,
+        alto: 900,
+        pie: 'Toda la familia aprende',
+      },
+    ],
+    // Casos publicados por la marca en Instagram. Sin fotos propias todavía.
     casos: [
       {
         perro: 'Kay',
         descripcion: 'Cruce de boyero australiano, reactiva a motos, carros y perros.',
-        foto: pendiente('[FOTO DE KAY CON PERMISO]'),
       },
       {
         perro: 'Taquito',
         descripcion:
           'De sumamente tímido, con mucho miedo y cero obediencia, a uno de los mejores promedios en 6 semanas.',
-        foto: pendiente('[FOTO DE TAQUITO CON PERMISO]'),
       },
       {
         perro: 'Toby',
         descripcion: 'Trabajo de reactividad.',
-        foto: pendiente('[FOTO DE TOBY CON PERMISO]'),
       },
       {
         perro: 'Simón',
         descripcion: 'Cachorro de 3 meses con miedo a otros perros.',
-        foto: pendiente('[FOTO DE SIMÓN CON PERMISO]'),
       },
     ],
     testimonio: pendiente('[TESTIMONIO REAL DE CLIENTE]'),

@@ -81,6 +81,10 @@ herramientas/
 12. «Fundadora de IntegraDogs» debajo de su nombre en la cita.
 13. Textos de los pasos de «Así funciona» («Reservá tu campo», «Preparate para la primera clase», «Aprenden juntos cada sábado», «¡Graduación!»).
 14. Debajo del nombre del curso va la frase de las edades («Sin edad máxima…»).
+15. Teacher Fati: su presentación sale del post que ella escribió, recortada y en cuatro momentos (Reina, 2019, Cory y la certificación). El titular «¡Hola! Yo soy Fátima.», los títulos de cada momento y el orden son nuestros.
+16. Pies de foto: «Teacher Fati y Cory», «Mini Fátima y Reina», «Certificada por DISCAN», y en el álbum «El logro se celebra», «Nuestros Embajadogs», «Con cariño» y «Toda la familia aprende».
+17. Graduados: titular «Perros felices, familias orgullosas.» (del libro 1), la frase de debajo y el título «Cuadro de honor».
+18. Sello oficial (la huella) estampado sobre su foto, como sticker redondo.
 
 ## Pendientes
 
@@ -89,9 +93,8 @@ herramientas/
 | Dominio (canonical, Open Graph, sitemap) | `sitio.dominio` |
 | Correo y horario de atención | `contacto` |
 | Precio y zona del programa a domicilio | `domicilio` |
-| Foto de Fátima y certificado DISCAN en alta resolución | `teacherFati` |
-| Presentación de Fátima en sus palabras | `teacherFati.presentacion` |
-| Permiso de imagen de las familias y fotos de Kay, Taquito, Toby y Simón | `graduados` |
+| Fotos oficiales de Fátima (las de ahora son de relleno: `fatima.webp` y `fatima-nina-reina.webp`) y certificado DISCAN en alta (hoy es el post de Instagram) | `teacherFati` |
+| Permiso de imagen de las familias; las 4 fotos del álbum son de relleno (las del libro 1). Fotos de Kay, Taquito, Toby y Simón | `graduados` |
 | Testimonio escrito real, con autorización | `graduados.testimonio` |
 | Enlace a la guía de pecheras aprobadas | `curso.guiaPecheras` |
 

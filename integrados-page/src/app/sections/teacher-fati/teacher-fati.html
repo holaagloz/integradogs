@@ -1,0 +1,90 @@
+<!-- ===== 4. Teacher Fati (inicio) ===== -->
+<section
+  id="teacher-fati"
+  class="fati seccion patron"
+  aria-labelledby="teacher-fati-titulo"
+  appRevelar
+>
+  <div class="contenedor fati__grid">
+    <header class="cabeza fati__cabeza">
+      <p class="ceja" data-revela>
+        <svg viewBox="-15 -15 30 30" aria-hidden="true" focusable="false"><path [attr.d]="destello" /></svg>
+        {{ contenido.titulo }}
+      </p>
+      <h2 id="teacher-fati-titulo" data-revela style="--d: 1">
+        {{ contenido.saludo.texto }} <em>{{ contenido.saludo.resalte }}</em>
+      </h2>
+      <p data-revela style="--d: 2">{{ contenido.bajada }}</p>
+    </header>
+
+    <!-- Su foto con el sello estampado y el certificado pegado encima -->
+    <div class="fati__fotos">
+      <figure class="polaroid fati__foto">
+        <span class="cinta" aria-hidden="true"></span>
+        <img
+          [ngSrc]="contenido.foto.src"
+          [width]="contenido.foto.ancho"
+          [height]="contenido.foto.alto"
+          [alt]="contenido.foto.alt"
+        />
+        <figcaption>{{ contenido.foto.pie }}</figcaption>
+        <span class="fati__sello" aria-hidden="true"><span class="pinta m-sello"></span></span>
+      </figure>
+
+      <figure class="polaroid fati__certificado">
+        <span class="cinta cinta--celeste" aria-hidden="true"></span>
+        <img
+          [ngSrc]="contenido.certificacion.imagen.src"
+          [width]="contenido.certificacion.imagen.ancho"
+          [height]="contenido.certificacion.imagen.alto"
+          [alt]="contenido.certificacion.imagen.alt"
+        />
+        <figcaption>{{ contenido.certificacion.imagen.pie }}</figcaption>
+      </figure>
+    </div>
+
+    <!-- Su historia: cada momento es una parada en la línea; la última, la certificación -->
+    <div class="fati__historia">
+      <h3 class="fati__subtitulo" data-revela>Mi historia</h3>
+      <ol class="historia">
+        @for (momento of contenido.historia; track momento.titulo; let i = $index) {
+          <li class="momento" data-revela [style.--d]="i + 2">
+            <span class="momento__cuando">{{ momento.cuando }}</span>
+            <div class="momento__texto">
+              @if (momento.foto; as foto) {
+                <figure class="polaroid momento__foto">
+                  <span class="cinta cinta--celeste" aria-hidden="true"></span>
+                  <img [ngSrc]="foto.src" [width]="foto.ancho" [height]="foto.alto" [alt]="foto.alt" />
+                  <figcaption>{{ foto.pie }}</figcaption>
+                </figure>
+              }
+              <h4>{{ momento.titulo }}</h4>
+              <p>{{ momento.texto }}</p>
+            </div>
+          </li>
+        }
+        <li class="momento momento--logro" data-revela [style.--d]="contenido.historia.length + 2">
+          <span class="momento__cuando">{{ contenido.certificacion.cuando }}</span>
+          <div class="momento__hoja">
+            <span class="momento__estrella pinta m-estrella" aria-hidden="true"></span>
+            <h4>Curso de {{ contenido.certificacion.curso }}</h4>
+            <p>{{ contenido.certificacion.entidad }}. {{ contenido.certificacion.detalle }}</p>
+            <p class="momento__respaldo">{{ contenido.certificacion.respaldo }}</p>
+          </div>
+        </li>
+      </ol>
+
+      <ul class="distintivos" aria-label="Distintivos">
+        @for (distintivo of contenido.distintivos; track distintivo; let i = $index) {
+          <li data-revela="pop" [style.--d]="i + 7">{{ distintivo }}</li>
+        }
+      </ul>
+
+      <p class="fati__cierre" data-revela style="--d: 8">
+        <span class="pinta m-corazon" aria-hidden="true"></span>
+        {{ contenido.cierre }}
+      </p>
+    </div>
+  </div>
+</section>
+<!-- ===== 4. Teacher Fati (fin) ===== -->

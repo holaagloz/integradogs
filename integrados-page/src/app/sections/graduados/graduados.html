@@ -1,0 +1,77 @@
+<!-- ===== 5. Graduados (inicio) ===== -->
+<section id="graduados" class="grad seccion" aria-labelledby="graduados-titulo" appRevelar>
+  <div class="contenedor">
+    <div class="grad__arriba">
+      <header class="cabeza grad__cabeza">
+        <p class="ceja" data-revela>
+          <svg viewBox="-15 -15 30 30" aria-hidden="true" focusable="false"><path [attr.d]="destello" /></svg>
+          {{ contenido.titulo }}
+        </p>
+        <h2 id="graduados-titulo" data-revela style="--d: 1">
+          {{ contenido.titular.texto }} <em>{{ contenido.titular.resalte }}</em>
+        </h2>
+        <p data-revela style="--d: 2">{{ contenido.bajada }}</p>
+      </header>
+
+      <div class="grad__cifras">
+        <ul class="cifras">
+          @for (cifra of contenido.cifras; track cifra.texto; let i = $index) {
+            <li class="cifra" data-revela="pop" [style.--d]="i + 3">
+              <strong>{{ cifra.valor }}</strong>
+              <span>{{ cifra.texto }}</span>
+            </li>
+          }
+        </ul>
+        <div class="grad__fuentes">
+          @for (cifra of contenido.cifras; track cifra.texto) {
+            <app-fuente [fuente]="cifra.fuente" />
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- El álbum del libro 1: apaisada, retrato, cuadrada y familia -->
+    <div class="album">
+      @for (foto of contenido.album; track foto.src; let i = $index) {
+        <figure class="polaroid album__foto album__foto--{{ i + 1 }}" [style.--d]="i">
+          <span class="cinta" [class.cinta--celeste]="i % 2 === 1" aria-hidden="true"></span>
+          <img
+            [ngSrc]="foto.src"
+            [width]="foto.ancho"
+            [height]="foto.alto"
+            [alt]="foto.alt"
+          />
+          <figcaption>{{ foto.pie }}</figcaption>
+          <span class="album__estrella pinta m-estrella" aria-hidden="true"></span>
+        </figure>
+      }
+    </div>
+    <p class="nota grad__permiso"><app-dato [valor]="contenido.permisoImagenes" /></p>
+
+    <!-- Cuadro de honor: casos publicados por la marca -->
+    <div class="honor">
+      <h3 class="honor__titulo" data-revela>Cuadro de honor</h3>
+      <ul class="honor__lista">
+        @for (caso of contenido.casos; track caso.perro; let i = $index) {
+          <li class="caso" data-revela [style.--d]="i + 1">
+            <span class="caso__icono" aria-hidden="true"><span class="pinta m-huella"></span></span>
+            <h4>{{ caso.perro }}</h4>
+            <p>{{ caso.descripcion }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <figure class="testimonio" data-revela>
+      <svg class="testimonio__comillas" viewBox="0 0 56 44" aria-hidden="true" focusable="false">
+        <path
+          d="M4 44V27C4 12 11 3 24 0l3 6c-7 3-10 8-10 15h9v23Zm28 0V27C32 12 39 3 52 0l3 6c-7 3-10 8-10 15h9v23Z"
+        />
+      </svg>
+      <blockquote>
+        <p><app-dato [valor]="contenido.testimonio" /></p>
+      </blockquote>
+    </figure>
+  </div>
+</section>
+<!-- ===== 5. Graduados (fin) ===== -->

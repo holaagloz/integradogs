@@ -1,0 +1,305 @@
+/* ===== Teacher Fati ===== */
+.fati {
+  --pc: var(--magenta);
+  --po: 0.07;
+  --pt: 380px;
+  /* clip y no hidden: hidden crea un contenedor de scroll y anula el sticky de las fotos */
+  overflow: clip;
+  background: var(--papel);
+}
+
+.fati__grid {
+  display: grid;
+  grid-template-areas:
+    'cabeza'
+    'fotos'
+    'historia';
+  gap: clamp(40px, 7vw, 56px);
+}
+.fati__cabeza {
+  grid-area: cabeza;
+  margin: 0;
+}
+.fati__cabeza em {
+  padding: 0 0.12em;
+  border-radius: 10px;
+  background: var(--amarillo);
+  font-style: normal;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ----- Las fotos: polaroid grande, sello estampado y certificado pegado ----- */
+.fati__fotos {
+  grid-area: fotos;
+  position: relative;
+  padding-top: 14px;
+}
+.fati__foto {
+  --giro: -2.5deg;
+  width: min(80%, 440px);
+}
+.fati__foto img {
+  aspect-ratio: 4 / 5;
+  object-position: 42% 50%;
+}
+.fati__certificado {
+  --giro: 6deg;
+  --d: 3;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  width: min(34%, 200px);
+}
+.fati__certificado img {
+  aspect-ratio: 4 / 5;
+  object-position: 50% 30%;
+}
+.fati__certificado figcaption {
+  font-size: 0.82rem;
+}
+
+/* Sello oficial como sticker redondo */
+.fati__sello {
+  position: absolute;
+  z-index: 2;
+  bottom: 30px;
+  left: -14px;
+  display: grid;
+  place-items: center;
+  width: clamp(78px, 21vw, 108px);
+  aspect-ratio: 1;
+  border: var(--trazo);
+  border-radius: 50%;
+  background: var(--blanco);
+  box-shadow: 0 5px 0 var(--tinta);
+  rotate: 12deg;
+}
+.fati__sello .pinta {
+  --c: var(--magenta);
+  width: 70%;
+}
+
+/* ----- La historia ----- */
+.fati__historia {
+  grid-area: historia;
+}
+.fati__subtitulo {
+  margin-bottom: 22px;
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem);
+}
+.historia {
+  position: relative;
+  display: grid;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* La línea punteada que une los momentos, como una correa */
+.historia::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 40px;
+  left: 37px;
+  border-left: 3px dashed var(--tinta);
+  opacity: 0.35;
+}
+.momento {
+  position: relative;
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.momento__cuando {
+  justify-self: center;
+  min-width: 66px;
+  padding: 7px 10px 5px;
+  border: var(--trazo);
+  border-radius: var(--r-pill);
+  background: var(--coral);
+  box-shadow: 0 3px 0 var(--tinta);
+  font: 800 0.8rem/1.1 var(--f-titulo);
+  letter-spacing: 0.02em;
+  text-align: center;
+  rotate: -4deg;
+}
+.momento:nth-child(2) .momento__cuando {
+  background: var(--celeste);
+  rotate: 3deg;
+}
+.momento:nth-child(3) .momento__cuando {
+  background: var(--amarillo);
+  rotate: -2deg;
+}
+.momento--logro .momento__cuando {
+  background: var(--magenta);
+  rotate: 4deg;
+}
+.momento h4 {
+  margin: 2px 0 6px;
+  font: 800 1.22rem/1.15 var(--f-titulo);
+  letter-spacing: -0.01em;
+}
+.momento p {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.55;
+}
+
+/* Foto chica pegada al momento (mini Fátima y Reina) */
+.momento__texto {
+  display: flex;
+  flex-direction: column;
+}
+.momento__foto {
+  --giro: 4deg;
+  order: 1;
+  align-self: flex-start;
+  width: 150px;
+  margin: 18px 0 4px 6px;
+  padding: 6px 6px 8px;
+}
+.momento__foto img {
+  aspect-ratio: 1;
+  object-position: 50% 30%;
+}
+.momento__foto figcaption {
+  padding-top: 6px;
+  font-size: 0.74rem;
+}
+
+/* El último momento, la certificación, en una hoja de sticker */
+.momento__hoja {
+  position: relative;
+  padding: 18px 20px 20px;
+  border: var(--trazo);
+  border-radius: var(--r-lg);
+  background: var(--blanco);
+  box-shadow: 0 6px 0 var(--tinta);
+}
+.momento__estrella {
+  --c: var(--amarillo);
+  position: absolute;
+  top: -18px;
+  right: -12px;
+  width: 44px;
+  rotate: 14deg;
+  filter: drop-shadow(0 3px 0 var(--tinta));
+}
+.momento__hoja h4 {
+  padding-right: 24px;
+}
+.momento__hoja p + p {
+  margin-top: 8px;
+}
+.momento__respaldo {
+  color: var(--gris);
+  font-size: 0.86rem !important;
+}
+
+/* ----- Distintivos y cierre ----- */
+.distintivos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.distintivos li {
+  padding: 9px 16px 7px;
+  border: var(--trazo);
+  border-radius: var(--r-pill);
+  background: var(--violeta);
+  color: var(--blanco);
+  box-shadow: 0 4px 0 var(--tinta);
+  font: 800 0.92rem/1.2 var(--f-titulo);
+  rotate: -2deg;
+}
+.distintivos li:nth-child(2) {
+  background: var(--celeste);
+  color: var(--tinta);
+  rotate: 2deg;
+}
+.fati__cierre {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 46ch;
+  margin: 26px 0 0;
+  font: 600 1.05rem/1.45 var(--f-sub);
+}
+.fati__cierre .pinta {
+  --c: var(--magenta);
+  flex: none;
+  width: 34px;
+}
+
+@media (min-width: 640px) {
+  .momento__texto {
+    display: flow-root;
+  }
+  .momento__foto {
+    float: right;
+    width: 130px;
+    margin: 4px 4px 10px 14px;
+  }
+}
+
+/* ----- Escritorio: fotos a la izquierda; cabecera e historia a la derecha ----- */
+@media (min-width: 900px) {
+  .fati__grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    grid-template-areas:
+      'fotos cabeza'
+      'fotos historia';
+    grid-template-rows: auto 1fr;
+    column-gap: 80px;
+    row-gap: 40px;
+  }
+  .fati__fotos {
+    align-self: start;
+    position: sticky;
+    top: calc(var(--menu-alto) + 40px);
+    padding: 26px 0 120px;
+  }
+  .fati__foto {
+    width: min(84%, 440px);
+  }
+  .fati__certificado {
+    top: auto;
+    bottom: 0;
+    width: min(42%, 200px);
+  }
+  .fati__sello {
+    width: 116px;
+    top: -30px;
+    right: -38px;
+    bottom: auto;
+    left: auto;
+  }
+}
+
+/* ----- Gesto: la estampa del sello ----- */
+@media (prefers-reduced-motion: no-preference) {
+  .por-revelar .fati__sello {
+    opacity: 0;
+  }
+  .revelado .fati__sello {
+    animation: estampa 0.5s cubic-bezier(0.3, 1.6, 0.6, 1) 0.9s both;
+  }
+}
+@keyframes estampa {
+  from {
+    opacity: 0;
+    scale: 2.4;
+    rotate: -24deg;
+  }
+  60% {
+    opacity: 1;
+  }
+}
