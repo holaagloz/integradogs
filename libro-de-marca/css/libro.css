@@ -126,43 +126,62 @@ p{margin:0}
 /* Velo para que la letra blanca se lea arriba */
 .portada::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(76,50,153,.38) 0,rgba(76,50,153,.12) 45%,rgba(76,50,153,0) 70%,rgba(76,50,153,.28) 100%);pointer-events:none}
 
-.portada__chip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-family:var(--f-caps);font-weight:800;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;background:var(--tinta);color:var(--amarillo);padding:8px 12px 6px;border-radius:999px;margin-bottom:12px}
+/* Retícula de la portada. Celular: chip, título completo y, debajo, el texto y el botón a la izquierda
+   con la escena (sello + cocker) a la derecha; la nota «Probalo» cierra a todo lo ancho.
+   El cocker se apoya al ras del dato, así su placa queda a la altura del botón y la correa es corta. */
+.portada__marco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);grid-template-areas:"chip chip" "titulo titulo" "sub escena" "acciones escena" "prueba prueba";column-gap:12px;align-items:start}
+.portada__chip{grid-area:chip;justify-self:start;display:inline-flex;align-items:center;gap:8px;font-family:var(--f-caps);font-weight:800;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;background:var(--tinta);color:var(--amarillo);padding:8px 12px 6px;border-radius:999px;margin-bottom:clamp(12px,2.2vh,20px)}
 .portada__chip svg{width:13px;height:13px}
 
-.titulo{position:relative;margin:0;color:#fff}
-.titulo__linea{display:block;font-size:clamp(2.6rem,10.6vw,5.1rem);font-weight:800;line-height:.98;letter-spacing:-.035em;max-width:7.2em;text-shadow:0 3px 0 rgba(36,25,61,.35)}
+.titulo{grid-area:titulo;position:relative;z-index:3;margin:0 0 clamp(16px,2.8vh,26px);color:#fff}
+.titulo__linea{display:block;font-size:clamp(2.6rem,11.2vw,5.4rem);font-weight:800;line-height:.98;letter-spacing:-.035em;text-shadow:0 3px 0 rgba(36,25,61,.35)}
 .titulo__linea .palabra{display:inline-block}
-.gigante{position:relative;z-index:2;display:block;margin-top:6px;font-family:var(--f-titulo);font-size:clamp(5rem,26.5vw,15.5rem);font-weight:900;line-height:.82;letter-spacing:-.045em;white-space:nowrap;width:max-content;max-width:100%}
-.gigante__texto{display:inline-flex;position:relative;z-index:2}
-.letra{display:inline-block;position:relative;color:#fff;-webkit-text-stroke:.028em var(--tinta);paint-order:stroke fill;text-shadow:0 .055em 0 var(--tinta);transform-origin:50% 100%}
-.letra--i .acento{position:absolute;left:72%;top:-.02em;width:.34em;height:.34em;translate:-50% 0;z-index:3}
+.titulo__l{position:relative;display:inline-block}
+/* La estrella amarilla va sobre la «l» de «el» */
+.acento{position:absolute;z-index:3;left:50%;bottom:.86em;width:.5em;height:.5em;translate:-50% 0}
 .acento svg{width:100%;height:100%;overflow:visible}
+/* «vínculo.» mide ~3,4 em de ancho: 26,5 vw llena el celular sin pasarse */
+.gigante{display:block;margin:2px 0 0 -.04em;font-family:var(--f-titulo);font-size:clamp(5rem,26.5vw,15.5rem);font-weight:900;line-height:.82;letter-spacing:-.045em;white-space:nowrap;width:max-content;max-width:100%}
+.gigante__texto{display:inline-flex}
+.letra{display:inline-block;position:relative;color:#fff;-webkit-text-stroke:.028em var(--tinta);paint-order:stroke fill;text-shadow:0 .055em 0 var(--tinta);transform-origin:50% 100%}
 
-/* El cocker de frente se sienta sobre «lo» de vínculo, a la derecha del texto (como el dálmata de Pets & Health) */
-.cocker-portada{position:absolute;z-index:3;width:var(--cocker-w,47%);aspect-ratio:300/340;left:var(--cocker-x,54%);bottom:calc(100% - .16em);pointer-events:none}
+.portada__sub{grid-area:sub;position:relative;z-index:3;font-size:clamp(.92rem,.8rem + .6vw,1.18rem);font-weight:500;line-height:1.45;text-shadow:0 1px 0 rgba(36,25,61,.35);margin-bottom:14px}
+.portada__sub-extra{display:none}
+.portada__sub b{font-weight:800}
+.portada__acciones{grid-area:acciones;position:relative;z-index:3;display:grid;gap:10px;justify-items:start;align-content:start}
+.portada__acciones .boton{min-height:50px;gap:8px;padding:0 16px 0 5px;font-size:clamp(.9rem,.8rem + .5vw,1rem);white-space:nowrap}
+.portada__acciones .boton__icono{width:38px;height:38px}
+.portada__acciones .boton__icono svg{width:21px;height:21px}
+.portada__dato{font-size:clamp(.8rem,.72rem + .4vw,.95rem);font-weight:600;display:flex;align-items:flex-start;gap:8px;line-height:1.35}
+.portada__dato svg{width:18px;height:18px;flex:none;margin-top:1px}
+.portada__prueba{grid-area:prueba;position:relative;z-index:3;margin-top:clamp(14px,2.6vh,26px);font-size:clamp(.76rem,.7rem + .3vw,.86rem);line-height:1.45;opacity:.92;max-width:40ch}
+.portada__prueba b{color:var(--amarillo)}
+
+/* La escena: el sello arriba a la izquierda (lejos de los destellos del cocker) y el cocker sentado abajo */
+.portada__escena{grid-area:escena;position:relative;z-index:2;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.portada__sello{display:block;align-self:flex-start;width:min(66%,104px);margin-bottom:-6px;rotate:-8deg}
+.portada__sello svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 0 rgba(36,25,61,.85))}
+.cocker-portada{display:block;position:relative;width:min(100%,240px);aspect-ratio:300/340;pointer-events:none}
 .cocker-portada svg{width:100%;height:100%}
 
-.correa{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none;overflow:visible}
+/* La correa pasa por detrás del cocker y del texto: se ve salir de su placa y entrar al botón */
+.correa{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;overflow:visible}
 .correa path{fill:none;stroke:var(--tinta);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
 .correa .correa__brillo{stroke:var(--fucsia);stroke-width:2;stroke-dasharray:2 9}
 
-.portada__pie{position:relative;z-index:5;margin-top:16px;display:grid;gap:12px;justify-items:start;align-content:start;max-width:57%;min-height:calc(46vw - 6px)}
-.portada__sub{max-width:30ch;font-size:clamp(.86rem,.62rem + 1.1vw,1.18rem);font-weight:500;line-height:1.45;text-shadow:0 1px 0 rgba(36,25,61,.35)}
-.portada__sub-extra{display:none}
-.portada__sub b{font-weight:800}
-.portada__acciones{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
-.portada__pie .boton{min-height:50px;gap:8px;padding:0 14px 0 5px;font-size:clamp(.86rem,.7rem + .7vw,.95rem);white-space:nowrap}
-.portada__pie .boton__icono{width:38px;height:38px}
-.portada__pie .boton__icono svg{width:21px;height:21px}
-.portada__dato{font-size:clamp(.78rem,.7rem + .4vw,.92rem);font-weight:600;display:flex;align-items:center;gap:8px;line-height:1.35}
-.portada__dato svg{width:18px;height:18px;flex:none}
-.portada__prueba{font-size:clamp(.72rem,.66rem + .3vw,.82rem);line-height:1.45;opacity:.92;max-width:34ch}
-.portada__prueba b{color:var(--amarillo)}
-
+/* Garabatos de fondo: en celular solo en las franjas libres de arriba y de abajo */
 .decor{position:absolute;inset:0;z-index:0;pointer-events:none}
-.portada__sello{display:none;position:absolute;right:clamp(40px,7vw,120px);top:clamp(150px,24vh,230px);width:clamp(130px,11vw,170px);z-index:3;rotate:-8deg}
-.portada__sello svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 0 rgba(36,25,61,.85))}
-.decor svg{position:absolute;overflow:visible;color:#fff;opacity:.9}
+.decor svg{position:absolute;overflow:visible;color:#fff;opacity:.9;animation:flotar var(--f,7s) ease-in-out var(--fd,0s) infinite alternate}
+@keyframes flotar{from{translate:0 -5px}to{translate:0 6px}}
+.decor .d1{left:46%;top:9.5%;width:22px;height:22px;--f:6s}
+.decor .d2{right:27%;top:12.5%;width:24px;height:24px;--f:8s;--fd:-2s}
+.decor .d3{right:5%;top:11%;width:30px;height:30px;--f:7s;--fd:-4s}
+.decor .d4{left:5%;bottom:3%;width:30px;height:30px;--f:9s;--fd:-1s}
+.decor .d5{left:30%;bottom:2.5%;width:38px;height:38px;--f:7.5s;--fd:-3s}
+.decor .d6{right:6%;bottom:2.5%;width:28px;height:28px;--f:6.5s;--fd:-5s}
+.decor .d7{right:30%;bottom:3.5%;width:22px;height:22px;--f:8.5s}
+.decor .d8{left:33%;top:12%;width:16px;height:16px;opacity:1;--f:5.5s;--fd:-2s}
+.decor .d9,.decor .d10,.decor .d11,.decor .d12{display:none}
 
 .muestra{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;padding:14px var(--gutter) 0;font-size:.86rem}
 .muestra__repetir{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;font-family:var(--f-titulo);font-weight:700;font-size:.95rem;cursor:pointer}
@@ -170,27 +189,57 @@ p{margin:0}
 .muestra__repetir svg{width:16px;height:16px}
 .muestra__aviso{max-width:46ch;text-align:center;opacity:.9}
 
-@media (min-width:900px){
-  /* Escritorio: arriba el chip y el texto; abajo «Educar desde el» pegado a «vínculo.» y el cocker a su derecha.
-     --gig es el tamaño de «vínculo.». Topes: a lo ancho cabe la palabra (~3,4 em) más el cocker (~0,7 em);
-     a lo alto, lo que dejan libre el chip, el texto y «Educar desde el» (~600 px; la palabra mide 0,82 em de alto) */
-  .portada{--gig:min(23vw,21rem,calc((max(100svh,780px) - 600px) * 1.2),calc((100vw - 2 * var(--gutter)) / 4.15));padding-top:104px;padding-bottom:clamp(30px,6vh,64px);min-height:max(100svh,780px);justify-content:flex-start}
-  /* El orden visual cambia solo en pantalla; el h1 sigue primero en el HTML */
-  .portada__pie{order:1;margin:auto 0 0;padding-top:clamp(12px,2.5vh,32px);max-width:440px;min-height:0;gap:18px}
-  .titulo{order:2;z-index:2;margin:auto 0 clamp(8px,1.2vh,14px);padding-top:clamp(16px,3vh,36px)}
-  /* La correa pasa por detrás de «Educar desde el» y «vínculo.» (ambos en z-index 2) */
-  .correa{z-index:1}
-  .titulo__linea{max-width:none}
+@media (min-width:600px) and (max-width:899px){
+  /* Tableta: la escena acompaña al texto, al botón y a la nota; el sello flota arriba a la izquierda
+     para que la escena no sea más alta que el texto (si lo fuera, abriría huecos entre las filas) */
+  .portada__marco{grid-template-areas:"chip chip" "titulo titulo" "sub escena" "acciones escena" "prueba escena";grid-template-columns:minmax(0,1fr) minmax(0,46%);column-gap:24px}
+  .portada__escena{align-items:flex-end}
   .portada__sub-extra{display:inline}
-  .portada__pie .boton{min-height:58px;gap:12px;padding:0 26px 0 7px;font-size:1.08rem}
-  .portada__pie .boton__icono{width:42px;height:42px}
-  .portada__pie .boton__icono svg{width:24px;height:24px}
-  .gigante{order:3;margin:0 0 0 -.04em;font-size:var(--gig)}
-  /* El cocker se sienta en el piso, justo después del punto de «vínculo.» */
-  .cocker-portada{left:calc(100% + .06em);bottom:.02em;width:.69em}
-  .decor [data-garabato]{scale:1.35}
-  .portada__sello{display:block}
-  .decor [data-garabato]:nth-child(4){right:4%;bottom:auto;top:46%}
+  .portada__sub{max-width:38ch}
+  .portada__prueba{max-width:36ch}
+  .portada__sello{position:absolute;top:0;left:0;width:clamp(96px,15vw,120px);margin:0}
+  .cocker-portada{width:min(74%,240px)}
+}
+
+@media (min-width:900px){
+  /* Escritorio: dos columnas. Izquierda: título, texto, botón y nota. Derecha: la escena a todo lo alto.
+     --gig es el tamaño de «vínculo.» y sale del menor de dos topes, para que nunca se corte:
+     · a lo ancho: la columna izquierda (58 % del espacio) dividida entre los 3,42 em que mide la palabra;
+     · a lo alto: la pantalla menos barra, márgenes, texto y botón (~430 px), entre 1,28 em
+       (0,88 em de «vínculo.» más 0,4 em de «Educar desde el»). */
+  .portada{--gig:clamp(7.5rem,min((100vw - 2 * var(--gutter) - 56px) * .58 / 3.42,(max(100svh,620px) - 430px) / 1.28),17rem);min-height:max(100svh,620px);padding:92px var(--gutter) 36px}
+  .portada__marco{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:"titulo escena" "sub escena" "acciones escena" "prueba escena";column-gap:56px}
+  /* Misma fila y altura que «Libro de marca» e «Índice» (barra: 12 px de margen + 44 px de alto). Va en la portada,
+     no en la barra fija, para que se vaya con el scroll. 136 px = ancho del logo (115 px) + separación */
+  .portada__chip{position:absolute;top:16px;left:calc(var(--gutter) + 136px);height:36px;margin:0;padding:2px 14px 0}
+  .titulo{margin-bottom:clamp(16px,2.6vh,28px)}
+  .titulo__linea{font-size:calc(var(--gig) * .4)}
+  .gigante{font-size:var(--gig);margin-top:0}
+  .portada__sub{max-width:40ch;margin-bottom:clamp(16px,2.6vh,26px)}
+  .portada__sub-extra{display:inline}
+  .portada__acciones{gap:12px}
+  .portada__acciones .boton{min-height:58px;gap:12px;padding:0 26px 0 7px;font-size:1.08rem}
+  .portada__acciones .boton__icono{width:42px;height:42px}
+  .portada__acciones .boton__icono svg{width:24px;height:24px}
+  .portada__prueba{margin-top:clamp(10px,1.8vh,18px);max-width:36ch}
+  /* El cocker crece con el título; el sello queda arriba a la izquierda, en el hueco junto al título */
+  .portada__escena{justify-content:flex-end}
+  .cocker-portada{width:auto;height:calc(var(--gig) * 1.25 + 180px);max-width:100%}
+  .portada__sello{position:absolute;top:0;left:0;width:clamp(116px,calc(var(--gig) * .7),164px);margin:0}
+  /* Garabatos: la franja de arriba, el pasillo entre columnas y los bordes */
+  .decor .d1{left:47%;top:8%;width:32px;height:32px}
+  .decor .d2{left:52%;top:24%;width:32px;height:32px}
+  .decor .d3{right:2.2%;top:56%;width:42px;height:42px}
+  .decor .d4{left:52%;bottom:7%;width:40px;height:40px}
+  .decor .d5{left:34%;bottom:4%;width:54px;height:54px}
+  .decor .d6{right:2.6%;bottom:5%;width:38px;height:38px}
+  .decor .d7{right:auto;left:72%;top:9%;width:32px;height:32px}
+  .decor .d8{left:54.5%;top:40%;width:22px;height:22px}
+  .decor .d9,.decor .d10,.decor .d11,.decor .d12{display:block}
+  .decor .d9{right:8%;top:10%;width:34px;height:34px;--f:7s;--fd:-3s}
+  .decor .d10{left:36%;top:9.5%;width:30px;height:30px;--f:6s;--fd:-1s}
+  .decor .d11{left:57.5%;bottom:17%;width:18px;height:18px;opacity:1;--f:5s}
+  .decor .d12{left:44%;bottom:12%;width:22px;height:22px;--f:8s;--fd:-4s}
 }
 
 /* ===================================================================

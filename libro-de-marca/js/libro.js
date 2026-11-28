@@ -173,15 +173,21 @@
     // El cocker está a la derecha del botón: la correa cuelga de la placa, hace un rizo y entra al botón
     const dx = sx - ex;
     let dd;
-    if (dx < 160) {
-      // Poco espacio (celular): cuelga en una curva suave, sin rizo
-      dd = `M${f(sx)} ${f(sy)} C${f(sx - dx * 0.3)} ${f(sy + 34)} ${f(ex + dx * 0.4)} ${f(ey + 36)} ${f(ex)} ${f(ey)}`;
+    if (dx < 200) {
+      // Poco espacio (celular): placa y botón casi a la misma altura, cuelga en una curva suave, sin rizo
+      const caida = Math.min(30, dx * 0.3);
+      dd = `M${f(sx)} ${f(sy)} C${f(sx - dx * 0.35)} ${f(sy + caida)} ${f(ex + dx * 0.35)} ${f(ey + caida)} ${f(ex)} ${f(ey)}`;
     } else {
+      // El rizo cae a la derecha del dato del curso (que va debajo del botón) y el tramo final sube pronto
+      // a la altura del botón: a mitad de camino ya está a ~1/5 de la caída, así no cruza el texto.
+      const dato = $('[data-dato]').getBoundingClientRect().right - P.left;
       const r = Math.min(16, dx / 14);
-      const mx = ex + dx * 0.52, my = Math.max(sy, ey) + Math.min(60, dx * 0.22);
-      dd = `M${f(sx)} ${f(sy)} C${f(sx - dx * 0.1)} ${f(sy + 30)} ${f(mx + dx * 0.25)} ${f(my)} ${f(mx)} ${f(my)}`
+      const mx = Math.min(sx - 60, Math.max(ex + dx * 0.52, ex + 2 * (dato - ex) + 24));
+      const my = Math.max(sy, ey) + Math.min(60, dx * 0.22);
+      const w = mx - ex;
+      dd = `M${f(sx)} ${f(sy)} C${f(sx - (sx - mx) * 0.2)} ${f(sy + 30)} ${f(mx + (sx - mx) * 0.5)} ${f(my)} ${f(mx)} ${f(my)}`
         + ` A${f(r)} ${f(r)} 0 0 1 ${f(mx)} ${f(my - 2 * r)} A${f(r)} ${f(r)} 0 0 1 ${f(mx)} ${f(my)}`
-        + ` C${f(mx - dx * 0.25)} ${f(my)} ${f(ex + dx * 0.18)} ${f(ey)} ${f(ex)} ${f(ey)}`;
+        + ` C${f(mx - w * 0.15)} ${f(my)} ${f(ex + w * 0.75)} ${f(ey)} ${f(ex)} ${f(ey)}`;
     }
     linea.setAttribute('d', dd);
     brillo.setAttribute('d', dd);
@@ -195,8 +201,6 @@
     if (firma) firma.kill();
     const cocker = $('[data-cocker-portada]');
     const letras = $$('.gigante .letra');
-    const asiento = $('[data-asiento]');
-    const vecinos = [asiento.previousElementSibling, asiento, asiento.nextElementSibling];
     gsap.set('[data-portada] [data-pieza], .barra [data-pieza]', { autoAlpha: 1 });
     gsap.set(cocker, { clearProps: 'transform' });
     const L = dibujarCorrea();
@@ -218,11 +222,9 @@
       .fromTo(cocker, { yPercent: -20 }, { yPercent: -70, duration: 0.28, ease: 'power2.out', immediateRender: false }, 0.85)
       .to(cocker, { yPercent: 0, duration: 0.34, ease: 'power2.in' }, 1.13)
       .fromTo(cocker, { rotation: 18 }, { rotation: -5, duration: 0.62, ease: 'none', immediateRender: false }, 0.85)
-      // Aterriza: se apachurra, las letras se hunden y rebotan
+      // Aterriza junto al sello: se apachurra y rebota
       .to(cocker, { scaleY: 0.86, scaleX: 1.08, rotation: 0, duration: 0.08, transformOrigin: '50% 100%', ease: 'power2.out' }, 1.47)
       .to(cocker, { scaleY: 1, scaleX: 1, duration: 0.6, ease: 'elastic.out(1,.4)' }, 1.55)
-      .to(vecinos, { yPercent: 7, scaleY: 0.9, duration: 0.08, ease: 'power2.out' }, 1.47)
-      .to(vecinos, { yPercent: 0, scaleY: 1, duration: 0.65, ease: 'elastic.out(1,.33)' }, 1.55)
       .add(orejear(pc), 1.5)
       // La estrella de graduación cae y se vuelve la tilde de «vínculo»
       .fromTo('[data-acento]', { autoAlpha: 0, y: -150, rotation: -200, scale: 0.5 }, { autoAlpha: 1, y: 0, rotation: 0, scale: 1, duration: 0.6, ease: 'bounce.out' }, 1.2)

@@ -22,7 +22,7 @@ Para verlo, abrí `index.html` en Chrome. Para verlo como en un celular: clic de
 
 | # | Capítulo | Gesto de movimiento |
 |---|---|---|
-| 00 | Vista previa de su portada: «Educar desde el vínculo.» Misma estructura en celular y escritorio: título arriba, texto y botón a la izquierda, el cocker **de frente** a la derecha (como el dálmata de Pets & Health) y la palabra gigante abajo. En celular el texto se acorta (sin la segunda frase) y se achica. | Firma: las letras rebotan, el cocker entra de un salto y se sienta sobre «lo», la estrella de graduación cae y se vuelve la tilde, y la correa se dibuja desde su placa hasta el botón. Después le da la pata hacia el botón. |
+| 00 | Vista previa de su portada: «Educar desde el vínculo.» El título va primero y completo; debajo, el texto, el botón con el dato del curso y la nota «Probalo». El cocker **de frente** y el sello girando forman una escena aparte. **Escritorio:** dos columnas, todo lo escrito a la izquierda y la escena a la derecha, a todo lo alto. **Tableta (600 a 899 px):** título a lo ancho y, debajo, el texto a la izquierda con la escena a la derecha. **Celular:** igual que tableta, pero el texto corto (sin la segunda frase), el sello sobre el cocker y la nota a todo lo ancho. El tamaño de «vínculo.» (`--gig`) sale del ancho **y** del alto de la pantalla, así nada se corta en laptops bajitas (probado en 1280 × 600, 1366 × 650 y 1536 × 730). Al fondo, 12 garabatos que flotan (flores, estrellas, corazones, hueso, huella, pelota y destellos), en celular solo en las franjas libres de arriba y de abajo. | Firma: las letras rebotan, el cocker entra de un salto y aterriza junto al sello, la estrella de graduación cae sobre la «l» de «el» y la correa se dibuja desde su placa hasta el botón, con un rizo que pasa siempre por debajo y a la derecha del texto. Después le da la pata hacia el botón. |
 | 01 | Esencia: cita, 4 pilares, lo que nunca usan, respaldo | Los pilares se pegan como stickers, los collares se tachan y las cifras cuentan. |
 | 02 | Logo: versiones, aire, tamaños mínimos, usos incorrectos | La huella se estampa y las letras se asientan. |
 | 03 | Color: la aurora, 10 pelotitas y la proporción | Las pelotitas rebotan. Al tocarlas se copia el código. |
@@ -101,6 +101,7 @@ Todo sale del Instagram @integradogs_cr, revisado el 27 de noviembre de 2026 (ve
 12. **Studio Gloz** es la firma y el +506 6265-2841 es el número de los botones del cierre. Hay que confirmar que es el correcto.
 13. Las **4 fotos del álbum** las elegimos nosotros de su Instagram. En `img/fotos/` quedan otras sin usar (clase grupal, chihuahua, perro de bandana) por si ella prefiere cambiar alguna.
 14. Los botones de la portada y de servicios van **al número de Fátima**: si ella comparte el enlace antes de aprobarlo, sus clientes podrían escribirle desde la propuesta.
+15. El **orden de la portada** cambió: título completo primero y el cocker con el sello como escena aparte, en lugar del título partido con el texto en medio. La **flor** de cinco pétalos de los garabatos de fondo es nueva; las demás piezas ya estaban en su patrón.
 
 ## Pendientes
 
