@@ -8,7 +8,7 @@ Para verlo, abrí `index.html` en Chrome. Para verlo como en un celular: clic de
 
 | Archivo o carpeta | Qué es |
 |---|---|
-| `index.html` | La página. Arriba tiene un sprite: el logo vectorizado, el cocker por piezas, los garabatos y los íconos. Cada capítulo empieza y termina con un comentario `<!-- ===== 0X Nombre (inicio/fin) ===== -->`. |
+| `index.html` | La página. Arriba tiene un sprite: el logo vectorizado, el cocker por piezas (de perfil `c-*` y de frente `cf-*`, solo para la portada), los garabatos y los íconos. Cada pieza que se mueve lleva su punto de giro en su atributo, por ejemplo `data-pata="131 232"`. Cada capítulo empieza y termina con un comentario `<!-- ===== 0X Nombre (inicio/fin) ===== -->`. |
 | `css/libro.css` | Colores, letras y diseño. Los valores de la marca están arriba, en `:root`. |
 | `js/libro.js` | Movimiento: la entrada de la portada, la correa, los comandos del cocker, las apariciones al bajar y los enlaces de WhatsApp. |
 | `img/logo/logo.svg` | Logo redibujado en vector, con dos piezas: `logo__huella` y `logo__letras`. Toma el color del texto (`currentColor`). |
@@ -22,14 +22,14 @@ Para verlo, abrí `index.html` en Chrome. Para verlo como en un celular: clic de
 
 | # | Capítulo | Gesto de movimiento |
 |---|---|---|
-| 00 | Vista previa de su portada: «Educar desde el vínculo.» | Firma: las letras rebotan, el cocker entra de un salto y se sienta sobre la «u», la estrella de graduación cae y se vuelve la tilde, y la correa se dibuja desde su placa hasta el botón. Después le da la pata. |
+| 00 | Vista previa de su portada: «Educar desde el vínculo.» Misma estructura en celular y escritorio: título arriba, texto y botón a la izquierda, el cocker **de frente** a la derecha (como el dálmata de Pets & Health) y la palabra gigante abajo. En celular el texto se acorta (sin la segunda frase) y se achica. | Firma: las letras rebotan, el cocker entra de un salto y se sienta sobre «lo», la estrella de graduación cae y se vuelve la tilde, y la correa se dibuja desde su placa hasta el botón. Después le da la pata hacia el botón. |
 | 01 | Esencia: cita, 4 pilares, lo que nunca usan, respaldo | Los pilares se pegan como stickers, los collares se tachan y las cifras cuentan. |
 | 02 | Logo: versiones, aire, tamaños mínimos, usos incorrectos | La huella se estampa y las letras se asientan. |
 | 03 | Color: la aurora, 10 pelotitas y la proporción | Las pelotitas rebotan. Al tocarlas se copia el código. |
 | 04 | Letras: Outfit, League Spartan, Montserrat y un mini flyer | Los títulos entran palabra por palabra. |
 | 05 | Mascota: el antes y el después, cómo usarlo y «Dale una orden» | Comandos «Mírame», «Dame la pata» y «¡Bien hecho!». |
 | 06 | Elementos: los 6 garabatos, las losetas del patrón, la correa, la estrella y el sello | Los garabatos se dibujan solos y el sello gira. |
-| 07 | Fotografía: polaroids con cinta y qué sí y qué evitar | Las polaroids caen y se pegan. |
+| 07 | Fotografía: álbum de 4 polaroids (graduación con montañas, retrato con bandana, westie con certificado y familia con golden) y qué sí y qué evitar | Las polaroids caen y se pegan, cada una con su inclinación. |
 | 08 | Voz: rasgos, «no / sí» en burbujas de chat y vocabulario | Las burbujas aparecen como en un chat. |
 | 09 | Tu página vende: embudo de 4 pasos, chat, servicios con su botón | La correa recorre los pasos al bajar y el chat responde. |
 | 10 | Cierre: «¿Así se siente tu marca?» con dos botones a Studio Gloz | El cocker saluda con la pata. |
@@ -40,6 +40,7 @@ Para verlo, abrí `index.html` en Chrome. Para verlo como en un celular: clic de
   - Violeta `#694ABF`: fondo, con su patrón de garabatos al 12 %.
   - Tinta `#24193D`: derivada del violeta; es el trazo de los dibujos y el texto sobre claro.
   - Magenta `#ED4A99`: botones.
+  - Magenta para texto `#BE2475`: solo la letra chica magenta sobre blanco o papel (5.68:1 sobre blanco). El magenta normal ahí daba 3.5:1.
   - Papel `#FFF6FB`: las hojas.
   - Coral `#F78A69`, celeste `#8BD6F5`, lila `#A288DC`, amarillo `#F9D24A`, rosa chicle `#F6A8CE` y fucsia `#E8489A`.
   - Derivados: violeta hondo `#4C3299` (sombra), magenta claro `#F57DB6` (hover), chicle claro `#F9BEDB` y papel 2 `#FBE6F1`.
@@ -72,7 +73,7 @@ Para verlo, abrí `index.html` en Chrome. Para verlo como en un celular: clic de
 - **Textos:** en `index.html`, dentro de cada capítulo.
 - **Mensajes de WhatsApp:** en el atributo `data-msj` de cada botón. `data-wa="fatima"` va al +506 7184-9174 y `data-wa="studio"` al +506 6265-2841. Los números están en la constante `NUM` de `js/libro.js`. El `href` escrito en el HTML es el respaldo por si falla el JavaScript.
 - **Colores:** en `:root` de `css/libro.css`.
-- **Cambios ya publicados:** subí el `?v=1` de `libro.css` y `libro.js` en `index.html`, así los navegadores no muestran la versión vieja guardada (eso se llama caché).
+- **Cambios ya publicados:** subí el número de `?v=2` de `libro.css` y `libro.js` en `index.html`, así los navegadores no muestran la versión vieja guardada (eso se llama caché).
 
 ## De dónde sale cada dato
 
@@ -90,7 +91,7 @@ Todo sale del Instagram @integradogs_cr, revisado el 27 de noviembre de 2026 (ve
 2. Los **colores** son los leídos de sus publicaciones. **Tinta**, **papel** y los demás derivados son nuestros.
 3. Las **letras** son las gratuitas más parecidas a sus diseños de Canva. Los títulos de los flyers no están confirmados como Outfit.
 4. El **botón** es magenta con letra oscura, no blanca, para que se lea bien.
-5. El **cocker** se redibujó de cuerpo entero, sentado de perfil, con el trazo a mano de la referencia de Pets & Health.
+5. El **cocker** se redibujó de cuerpo entero con el trazo a mano de la referencia de Pets & Health: sentado de perfil en los capítulos y **de frente en la portada**. La pose de frente es nueva; la original de Fátima es solo de perfil.
 6. Las **piezas nuevas** son nuestras: la correa, la estrella de graduación como tilde, el sello giratorio y el sello «Certificada».
 7. El **lema** de la portada es «Educar desde el vínculo», tomado de su post sobre Kay.
 8. El **titular** del capítulo de esencia es «No arreglamos perros. Enseñamos a entenderlos.», adaptado de su texto sobre las red flags.
@@ -98,7 +99,8 @@ Todo sale del Instagram @integradogs_cr, revisado el 27 de noviembre de 2026 (ve
 10. Las **reglas de foto** y las de uso del logo (aire, mínimos de 100 px y 2,5 cm, usos incorrectos) también son nuestras.
 11. La **respuesta del chat** de ejemplo («Para reservar se paga el 50 %…») la escribimos nosotros a partir de su Q&A.
 12. **Studio Gloz** es la firma y el +506 6265-2841 es el número de los botones del cierre. Hay que confirmar que es el correcto.
-13. Los botones de la portada y de servicios van **al número de Fátima**: si ella comparte el enlace antes de aprobarlo, sus clientes podrían escribirle desde la propuesta.
+13. Las **4 fotos del álbum** las elegimos nosotros de su Instagram. En `img/fotos/` quedan otras sin usar (clase grupal, chihuahua, perro de bandana) por si ella prefiere cambiar alguna.
+14. Los botones de la portada y de servicios van **al número de Fátima**: si ella comparte el enlace antes de aprobarlo, sus clientes podrían escribirle desde la propuesta.
 
 ## Pendientes
 

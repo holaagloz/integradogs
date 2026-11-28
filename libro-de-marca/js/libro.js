@@ -120,28 +120,35 @@
   }
 
   /* ---------- 4. El cocker: piezas y gestos ---------- */
-  const partes = (svg) => ({
-    svg,
-    cola: $('[data-cola]', svg), pata: $('[data-pata]', svg), cabeza: $('[data-cabeza]', svg),
-    ojos: $('[data-ojos]', svg), oreja: $('[data-oreja]', svg), brillos: $$('[data-brillo]', svg),
-    medalla: $('[data-medalla]', svg),
-  });
+  // Cada pieza puede traer su punto de giro en su atributo (data-cola="x y"); si no, usa el del cocker de perfil
+  const GIROS = { cola: '244 266', ojos: '118 102', pata: '132 226', oreja: '176 62', cabeza: '150 170' };
+  const partes = (svg) => {
+    const p = {
+      svg,
+      cola: $('[data-cola]', svg), pata: $('[data-pata]', svg), cabeza: $('[data-cabeza]', svg),
+      ojos: $('[data-ojos]', svg), oreja: $('[data-oreja]', svg), brillos: $$('[data-brillo]', svg),
+      medalla: $('[data-medalla]', svg), o: {},
+    };
+    Object.keys(GIROS).forEach((k) => { p.o[k] = (p[k] && p[k].getAttribute('data-' + k)) || GIROS[k]; });
+    p.angulo = parseFloat(p.pata && p.pata.dataset.angulo) || 64;
+    return p;
+  };
   const menear = (p, veces = 5) => gsap.timeline()
-    .fromTo(p.cola, { rotation: -10 }, { rotation: 18, duration: 0.1, ease: 'sine.inOut', yoyo: true, repeat: veces * 2 - 1, svgOrigin: '244 266' })
-    .to(p.cola, { rotation: 0, duration: 0.25, svgOrigin: '244 266' });
+    .fromTo(p.cola, { rotation: -10 }, { rotation: 18, duration: 0.1, ease: 'sine.inOut', yoyo: true, repeat: veces * 2 - 1, svgOrigin: p.o.cola })
+    .to(p.cola, { rotation: 0, duration: 0.25, svgOrigin: p.o.cola });
   const parpadear = (p) => gsap.timeline()
-    .to(p.ojos, { scaleY: 0.1, duration: 0.07, svgOrigin: '118 102' })
-    .to(p.ojos, { scaleY: 1, duration: 0.12, svgOrigin: '118 102' });
+    .to(p.ojos, { scaleY: 0.1, duration: 0.07, svgOrigin: p.o.ojos })
+    .to(p.ojos, { scaleY: 1, duration: 0.12, svgOrigin: p.o.ojos });
   const darPata = (p) => gsap.timeline()
-    .to(p.pata, { rotation: 64, duration: 0.32, ease: 'back.out(2)', svgOrigin: '132 226' })
-    .to(p.pata, { rotation: 52, duration: 0.14, ease: 'sine.inOut', yoyo: true, repeat: 3, svgOrigin: '132 226' })
-    .to(p.pata, { rotation: 0, duration: 0.55, ease: 'elastic.out(1,.5)', svgOrigin: '132 226' });
+    .to(p.pata, { rotation: p.angulo, duration: 0.32, ease: 'back.out(2)', svgOrigin: p.o.pata })
+    .to(p.pata, { rotation: p.angulo - 12, duration: 0.14, ease: 'sine.inOut', yoyo: true, repeat: 3, svgOrigin: p.o.pata })
+    .to(p.pata, { rotation: 0, duration: 0.55, ease: 'elastic.out(1,.5)', svgOrigin: p.o.pata });
   const orejear = (p) => gsap.timeline()
-    .to(p.oreja, { rotation: -9, duration: 0.12, ease: 'power2.out', svgOrigin: '176 62' })
-    .to(p.oreja, { rotation: 0, duration: 0.8, ease: 'elastic.out(1,.32)', svgOrigin: '176 62' });
+    .to(p.oreja, { rotation: -9, duration: 0.12, ease: 'power2.out', svgOrigin: p.o.oreja })
+    .to(p.oreja, { rotation: 0, duration: 0.8, ease: 'elastic.out(1,.32)', svgOrigin: p.o.oreja });
   const ladear = (p, lado = 1) => gsap.timeline()
-    .to(p.cabeza, { rotation: 9 * lado, duration: 0.3, ease: M.pop, svgOrigin: '150 170' })
-    .to(p.cabeza, { rotation: 0, duration: 0.7, ease: 'elastic.out(1,.45)', svgOrigin: '150 170' }, '+=.8');
+    .to(p.cabeza, { rotation: 9 * lado, duration: 0.3, ease: M.pop, svgOrigin: p.o.cabeza })
+    .to(p.cabeza, { rotation: 0, duration: 0.7, ease: 'elastic.out(1,.45)', svgOrigin: p.o.cabeza }, '+=.8');
   const titilar = (p) => gsap.fromTo(p.brillos, { scale: 0.3, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(3)', stagger: 0.12, transformOrigin: '50% 50%' });
 
   // El turbulence cambia de semilla: el trazo tiembla como dibujo animado
@@ -163,20 +170,18 @@
     const sx = pl.left + pl.width / 2 - P.left, sy = pl.top + pl.height / 2 - P.top;
     const ex = bt.right - P.left - 6, ey = bt.top + bt.height / 2 - P.top;
     const f = (n) => n.toFixed(1);
+    // El cocker está a la derecha del botón: la correa cuelga de la placa, hace un rizo y entra al botón
+    const dx = sx - ex;
     let dd;
-    if (ey - sy > 140) {
-      // Celular: baja por el carril derecho, hace un rizo y entra al botón
-      const lane = P.width - 18;
-      const ly = Math.max(sy + 120, (sy + ey) / 2 + 10);
-      dd = `M${f(sx)} ${f(sy)} C${f(sx + 26)} ${f(sy + 44)} ${f(lane)} ${f(sy + 8)} ${f(lane)} ${f(sy + 70)}`
-        + ` L${f(lane)} ${f(ly)} A13 13 0 0 1 ${f(lane - 26)} ${f(ly)} A13 13 0 0 1 ${f(lane)} ${f(ly)}`
-        + ` C${f(lane)} ${f(ey - 6)} ${f(ex + 60)} ${f(ey)} ${f(ex)} ${f(ey)}`;
+    if (dx < 160) {
+      // Poco espacio (celular): cuelga en una curva suave, sin rizo
+      dd = `M${f(sx)} ${f(sy)} C${f(sx - dx * 0.3)} ${f(sy + 34)} ${f(ex + dx * 0.4)} ${f(ey + 36)} ${f(ex)} ${f(ey)}`;
     } else {
-      // Escritorio: sube hacia el botón haciendo un rizo en el camino
-      const mx = (sx + ex) / 2 + 40, my = Math.min(sy, ey) + (Math.abs(sy - ey) / 2) - 10;
-      dd = `M${f(sx)} ${f(sy)} C${f(sx - 30)} ${f(sy - 80)} ${f(mx + 70)} ${f(my + 10)} ${f(mx)} ${f(my)}`
-        + ` A16 16 0 0 0 ${f(mx)} ${f(my + 32)} A16 16 0 0 0 ${f(mx)} ${f(my)}`
-        + ` C${f(mx - 70)} ${f(my - 10)} ${f(ex + 100)} ${f(ey)} ${f(ex)} ${f(ey)}`;
+      const r = Math.min(16, dx / 14);
+      const mx = ex + dx * 0.52, my = Math.max(sy, ey) + Math.min(60, dx * 0.22);
+      dd = `M${f(sx)} ${f(sy)} C${f(sx - dx * 0.1)} ${f(sy + 30)} ${f(mx + dx * 0.25)} ${f(my)} ${f(mx)} ${f(my)}`
+        + ` A${f(r)} ${f(r)} 0 0 1 ${f(mx)} ${f(my - 2 * r)} A${f(r)} ${f(r)} 0 0 1 ${f(mx)} ${f(my)}`
+        + ` C${f(mx - dx * 0.25)} ${f(my)} ${f(ex + dx * 0.18)} ${f(ey)} ${f(ex)} ${f(ey)}`;
     }
     linea.setAttribute('d', dd);
     brillo.setAttribute('d', dd);
@@ -296,7 +301,7 @@
     let lado = 1;
     const acciones = {
       mirame: () => { decir('¡Te estoy mirando!'); if (RM) return; lado = -lado; ladear(p, lado); parpadear(p); orejear(p); },
-      pata: () => { decir('¡Aquí tenés mi pata!'); if (RM) { gsap.set(p.pata, { rotation: 60, svgOrigin: '132 226' }); setTimeout(() => gsap.set(p.pata, { rotation: 0, svgOrigin: '132 226' }), 1200); return; } darPata(p); },
+      pata: () => { decir('¡Aquí tenés mi pata!'); if (RM) { gsap.set(p.pata, { rotation: p.angulo - 4, svgOrigin: p.o.pata }); setTimeout(() => gsap.set(p.pata, { rotation: 0, svgOrigin: p.o.pata }), 1200); return; } darPata(p); },
       bien: () => {
         decir('¡Gracias, Teacher! ⭐');
         if (RM) { gsap.set(p.medalla, { opacity: 1 }); return; }
@@ -363,7 +368,7 @@
   // Polaroids que caen y se pegan
   safe(() => ScrollTrigger.batch('[data-polaroid]', {
     start: 'top 92%', once: true,
-    onEnter: (b) => gsap.fromTo(b, { autoAlpha: 0, y: -50, rotation: () => gsap.utils.random(-14, 14) }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.75, stagger: 0.1, ease: 'back.out(1.5)' }),
+    onEnter: (b) => gsap.fromTo(b, { autoAlpha: 0, y: -50, rotation: () => gsap.utils.random(-14, 14) }, { autoAlpha: 1, y: 0, rotation: (i, el) => parseFloat(getComputedStyle(el).getPropertyValue('--giro')) || 0, duration: 0.75, stagger: 0.1, ease: 'back.out(1.5)' }),
   }));
 
   // Burbujas de la voz: aparecen como en un chat

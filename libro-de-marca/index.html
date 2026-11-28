@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/outfit-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/libro.css?v=1">
+<link rel="stylesheet" href="css/libro.css?v=3">
 <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
 </head>
 <body>
@@ -81,6 +81,52 @@
     <g id="c-oreja" stroke="#24193D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
       <path fill="#E8489A" d="M146 66 C160 50 192 50 206 66 C222 70 228 86 222 98 C236 106 236 124 226 132 C238 142 236 162 224 168 C234 180 228 200 214 202 C212 218 194 224 182 216 C172 226 152 222 150 208 C138 204 136 188 146 182 C136 174 136 158 148 152 C138 144 140 128 150 122 C140 112 138 82 146 66 Z"/>
       <path fill="none" stroke-width="3.2" d="M170 84 C160 100 176 112 168 128 C160 144 176 156 168 172 C162 184 170 196 178 202"/>
+    </g>
+    <!-- El cocker de frente (solo la portada), mismo lienzo de 300 x 340 -->
+    <g id="cf-cola" stroke="#24193D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#E8489A" d="M222 300 C236 288 246 270 262 266 C276 264 282 278 272 286 C286 290 284 308 270 310 C274 322 258 328 250 320 C242 324 230 318 228 310 Z"/>
+    </g>
+    <g id="cf-cuerpo" stroke="#24193D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#F6A8CE" d="M150 158 C114 158 100 196 96 236 C92 270 76 296 78 316 C82 332 118 334 150 334 C182 334 218 332 222 316 C224 296 208 270 204 236 C200 196 186 158 150 158 Z"/>
+      <path fill="#F9BEDB" stroke="none" d="M150 190 C126 190 118 214 120 236 C122 256 136 266 150 266 C164 266 178 256 180 236 C182 214 174 190 150 190 Z"/>
+      <path fill="none" d="M96 270 C78 282 74 306 88 320 M204 270 C222 282 226 306 212 320"/>
+      <path fill="#F9BEDB" d="M70 322 C66 332 78 338 96 337 L112 336 C120 334 118 324 108 320 C96 316 78 314 70 322 Z"/>
+      <path fill="#F9BEDB" d="M230 322 C234 332 222 338 204 337 L188 336 C180 334 182 324 192 320 C204 316 222 314 230 322 Z"/>
+    </g>
+    <g id="cf-pata-lejana" stroke="#24193D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#F6A8CE" stroke="none" d="M156 226 L156 318 C150 322 150 335 164 336 L176 336 C190 335 190 322 182 318 L182 226 Z"/>
+      <path fill="none" d="M156 248 L156 318 C150 322 150 335 164 336 L176 336 C190 335 190 322 182 318 L182 248"/>
+      <path fill="none" stroke-width="3" d="M165 328 v7 M174 328 v7"/>
+    </g>
+    <g id="cf-pata" stroke="#24193D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#F6A8CE" stroke="none" d="M118 226 L118 318 C110 322 110 335 124 336 L136 336 C150 335 150 322 144 318 L144 226 Z"/>
+      <path fill="none" d="M118 248 L118 318 C110 322 110 335 124 336 L136 336 C150 335 150 322 144 318 L144 248"/>
+      <path fill="none" stroke-width="3" d="M126 328 v7 M135 328 v7"/>
+    </g>
+    <g id="cf-collar" stroke="#24193D" stroke-width="4" stroke-linejoin="round">
+      <path fill="#694ABF" d="M104 170 C128 186 172 186 196 170 L198 185 C172 202 128 202 102 185 Z"/>
+    </g>
+    <g id="cf-oreja" stroke="#24193D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" transform="translate(57.6 27) scale(.9)">
+      <path fill="#E8489A" d="M146 66 C160 50 192 50 206 66 C222 70 228 86 222 98 C236 106 236 124 226 132 C238 142 236 162 224 168 C234 180 228 200 214 202 C212 218 194 224 182 216 C172 226 152 222 150 208 C138 204 136 188 146 182 C136 174 136 158 148 152 C138 144 140 128 150 122 C140 112 138 82 146 66 Z"/>
+      <path fill="none" stroke-width="3.4" d="M184 84 C174 100 190 112 182 128 C174 144 190 156 182 172 C176 184 184 196 192 202"/>
+    </g>
+    <g id="cf-cabeza" stroke="#24193D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#F9BEDB" d="M150 40 C194 40 220 72 218 110 C216 150 188 176 150 176 C112 176 84 150 82 110 C80 72 106 40 150 40 Z"/>
+      <path fill="#EE97C6" stroke="none" d="M94 84 C102 56 126 43 150 43 C176 43 198 56 206 84 C188 74 168 72 150 77 C132 72 112 74 94 84 Z"/>
+      <ellipse cx="150" cy="142" rx="40" ry="27" fill="#FCD6E8" stroke="none"/>
+      <ellipse cx="106" cy="142" rx="11" ry="6.5" fill="#F27DB4" stroke="none" opacity=".6"/>
+      <ellipse cx="194" cy="142" rx="11" ry="6.5" fill="#F27DB4" stroke="none" opacity=".6"/>
+      <path fill="#F27DB4" d="M142 151 C141 166 159 166 158 151 Z"/>
+      <path fill="none" d="M150 138 L150 147 M131 145 C137 155 147 155 150 147 C153 155 163 155 169 145"/>
+      <path fill="#24193D" d="M134 126 C134 116 166 116 166 126 C166 136 157 141 150 141 C143 141 134 136 134 126 Z"/>
+      <ellipse cx="143" cy="122" rx="5" ry="2.6" fill="#fff" stroke="none" opacity=".7"/>
+      <path fill="none" stroke-width="3.5" d="M102 90 C109 83 118 83 125 89 M175 89 C182 83 191 83 198 90"/>
+    </g>
+    <g id="cf-ojos">
+      <ellipse cx="117" cy="108" rx="7.5" ry="10.5" fill="#24193D"/>
+      <circle cx="119.8" cy="103.6" r="2.6" fill="#fff"/>
+      <ellipse cx="183" cy="108" rx="7.5" ry="10.5" fill="#24193D"/>
+      <circle cx="185.8" cy="103.6" r="2.6" fill="#fff"/>
     </g>
     <path id="c-destello" fill="#F9D24A" stroke="#24193D" stroke-width="3" stroke-linejoin="round" d="M0 -14 C2 -4 4 -2 14 0 C4 2 2 4 0 14 C-2 4 -4 2 -14 0 C-4 -2 -2 -4 0 -14Z"/>
 
@@ -166,36 +212,41 @@
 
   <h1 class="titulo">
     <span class="titulo__linea" data-pieza data-linea><span class="palabra">Educar</span> <span class="palabra">desde</span> <span class="palabra">el</span></span>
-    <span class="gigante" data-gigante>
-      <span class="sr">vínculo.</span>
-      <span class="gigante__texto" aria-hidden="true" data-pieza data-palabra><span class="letra">v</span><span class="letra letra--i">ı<i class="acento" data-acento><svg viewBox="-16 -16 32 32"><use href="#c-destello"/></svg></i></span><span class="letra">n</span><span class="letra">c</span><span class="letra" data-asiento>u</span><span class="letra">l</span><span class="letra">o</span><span class="letra">.</span></span>
-
-      <!-- El cocker: llega de un salto, se sienta sobre la «u» y te da la pata -->
-      <span class="cocker-portada" data-pieza data-cocker-portada aria-hidden="true">
-        <svg class="dib" viewBox="0 0 300 340" data-cocker><g filter="url(#f-trazo)">
-          <g data-cola><use href="#c-cola"/></g>
-          <use href="#c-cuerpo"/>
-          <g data-pata><use href="#c-pata"/></g>
-          <use href="#c-collar"/>
-          <circle data-placa cx="146" cy="202" r="9" fill="#F9D24A" stroke="#24193D" stroke-width="3"/>
-          <use href="#c-oreja-lejana"/>
-          <g data-cabeza><use href="#c-cabeza"/><g data-ojos><use href="#c-ojos"/></g><g data-oreja><use href="#c-oreja"/></g></g>
-          <g transform="translate(252 60)"><g data-brillo><use href="#c-destello" transform="scale(1.3)"/></g></g>
-          <g transform="translate(274 100)"><g data-brillo><use href="#c-destello" transform="scale(.85)"/></g></g>
-        </g></svg>
-      </span>
-    </span>
+    <span class="sr">vínculo.</span>
   </h1>
 
   <svg class="correa" data-correa aria-hidden="true" focusable="false"><path data-correa-linea d=""/><path class="correa__brillo" data-correa-brillo d=""/></svg>
 
   <div class="portada__pie">
-    <p class="portada__sub" data-pieza data-sub>Educación canina <b>respetuosa y libre de crueldad</b> en Tres Ríos, Costa Rica. Cursos grupales y programas a domicilio con Teacher Fati.</p>
+    <p class="portada__sub" data-pieza data-sub>Educación canina <b>respetuosa y libre de crueldad</b> en Tres Ríos, Costa Rica.<span class="portada__sub-extra"> Cursos grupales y programas a domicilio con Teacher Fati.</span></p>
     <div class="portada__acciones">
       <a class="boton" data-pieza data-cta data-wa="fatima" data-msj="Hola Fátima 🐾 Quiero reservar un campo en el Curso Grupal de Entrenamiento Básico que inicia el 9 de enero. ¿Cómo hago la reserva?" href="https://wa.me/50671849174?text=Hola%20F%C3%A1tima%20%F0%9F%90%BE%20Quiero%20reservar%20un%20campo%20en%20el%20Curso%20Grupal%20de%20Entrenamiento%20B%C3%A1sico%20que%20inicia%20el%209%20de%20enero.%20%C2%BFC%C3%B3mo%20hago%20la%20reserva%3F" target="_blank" rel="noopener"><span class="boton__icono" aria-hidden="true"><svg><use href="#i-wa"/></svg></span>Reservá tu campo</a>
       <p class="portada__dato" data-pieza data-dato><svg aria-hidden="true"><use href="#i-cal"/></svg>Curso grupal · inicia el 9 de enero</p>
     </div>
     <p class="portada__prueba" data-pieza data-prueba><b>Probalo:</b> el botón abre tu WhatsApp con el mensaje que te enviaría un cliente.</p>
+  </div>
+  <div class="gigante" data-gigante aria-hidden="true">
+      <span class="gigante__texto" aria-hidden="true" data-pieza data-palabra><span class="letra">v</span><span class="letra letra--i">ı<i class="acento" data-acento><svg viewBox="-16 -16 32 32"><use href="#c-destello"/></svg></i></span><span class="letra">n</span><span class="letra">c</span><span class="letra">u</span><span class="letra" data-asiento>l</span><span class="letra">o</span><span class="letra">.</span></span>
+
+      <!-- El cocker de frente: llega de un salto, se sienta sobre «lo» y te da la pata -->
+      <span class="cocker-portada" data-pieza data-cocker-portada aria-hidden="true">
+        <svg class="dib" viewBox="0 0 300 340" data-cocker><g filter="url(#f-trazo)">
+          <g data-cola="226 306"><use href="#cf-cola"/></g>
+          <use href="#cf-cuerpo"/>
+          <use href="#cf-pata-lejana"/>
+          <g data-pata="131 232" data-angulo="58"><use href="#cf-pata"/></g>
+          <use href="#cf-collar"/>
+          <circle data-placa cx="150" cy="199" r="10" fill="#F9D24A" stroke="#24193D" stroke-width="3"/>
+          <g data-cabeza="150 176">
+            <use href="#cf-oreja" transform="translate(300 0) scale(-1 1)"/>
+            <g data-oreja="216 76"><use href="#cf-oreja"/></g>
+            <use href="#cf-cabeza"/>
+            <g data-ojos="150 108"><use href="#cf-ojos"/></g>
+          </g>
+          <g transform="translate(266 34)"><g data-brillo><use href="#c-destello" transform="scale(1.25)"/></g></g>
+          <g transform="translate(290 70)"><g data-brillo><use href="#c-destello" transform="scale(.8)"/></g></g>
+        </g></svg>
+      </span>
   </div>
 </section>
 <p class="muestra">
@@ -328,7 +379,7 @@
         <figure class="incorrecto inc--estirado" style="margin:0" data-pop><svg viewBox="20 15 2490 950" fill="#694ABF" fill-rule="evenodd" aria-hidden="true"><use href="#logo-huella"/><use href="#logo-letras"/></svg><figcaption>No lo estires</figcaption></figure>
         <figure class="incorrecto inc--color" style="margin:0" data-pop><svg viewBox="20 15 2490 950" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><use href="#logo-huella"/><use href="#logo-letras"/></svg><figcaption>No le cambies el color</figcaption></figure>
         <figure class="incorrecto inc--girado" style="margin:0" data-pop><svg viewBox="20 15 2490 950" fill="#694ABF" fill-rule="evenodd" aria-hidden="true"><use href="#logo-huella"/><use href="#logo-letras"/></svg><figcaption>No lo gires</figcaption></figure>
-        <figure class="incorrecto inc--foto" style="margin:0" data-pop><svg viewBox="20 15 2490 950" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><use href="#logo-huella"/><use href="#logo-letras"/></svg><figcaption style="color:#fff">No sobre fotos movidas</figcaption></figure>
+        <figure class="incorrecto inc--foto" style="margin:0" data-pop><svg viewBox="20 15 2490 950" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><use href="#logo-huella"/><use href="#logo-letras"/></svg><figcaption>No sobre fotos movidas</figcaption></figure>
       </div>
       <span class="hoja__num">p. 07</span>
     </article>
@@ -551,13 +602,11 @@
     </header>
 
     <article class="hoja">
-      <div class="polaroids">
-        <figure class="polaroid" data-polaroid><span class="cinta" aria-hidden="true"></span><img src="img/fotos/perro-bandana-integradogs.webp" alt="Perro sonriente con la bandana de IntegraDogs" width="1000" height="1333" loading="lazy"><figcaption>Con su bandana</figcaption></figure>
-        <figure class="polaroid" data-polaroid><span class="cinta" aria-hidden="true"></span><img src="img/fotos/graduada-westie-certificado.webp" alt="Tutora con su westie y el certificado de graduación" width="900" height="900" loading="lazy"><figcaption>El logro se celebra</figcaption></figure>
-        <figure class="polaroid" data-polaroid><span class="cinta" aria-hidden="true"></span><img src="img/fotos/embajadog-bandana.webp" alt="Perro con bandana a la luz del día" width="900" height="1068" loading="lazy"><figcaption>Luz natural</figcaption></figure>
-        <figure class="polaroid" data-polaroid><span class="cinta" aria-hidden="true"></span><img src="img/fotos/graduados-golden.webp" alt="Familia con su golden graduado" width="900" height="900" loading="lazy"><figcaption>Familias orgullosas</figcaption></figure>
-        <figure class="polaroid" data-polaroid><span class="cinta" aria-hidden="true"></span><img src="img/fotos/graduada-chihuahua.webp" alt="Tutora abrazando a su chihuahua graduado" width="900" height="900" loading="lazy"><figcaption>Cerca y con cariño</figcaption></figure>
-        <figure class="polaroid" data-polaroid><span class="cinta" aria-hidden="true"></span><img src="img/fotos/clase-grupal.webp" alt="Perros durante una clase grupal en el césped" width="640" height="1136" loading="lazy"><figcaption>En clase, en grupo</figcaption></figure>
+      <div class="album">
+        <figure class="polaroid polaroid--logro" data-polaroid><span class="cinta" aria-hidden="true"></span><img src="img/fotos/graduados-pareja-yorkie.webp" alt="Pareja con su yorkie y el certificado de graduación, con las montañas detrás" width="1000" height="1000" loading="lazy"><figcaption>El logro se celebra</figcaption><svg class="polaroid__sticker polaroid__sticker--estrella" viewBox="-20 -20 40 40" aria-hidden="true"><g filter="url(#f-garabato)" fill="#F9D24A" stroke="#24193D" stroke-width="2.4" stroke-linejoin="round"><use href="#g-estrella" transform="scale(1.15)"/></g></svg></figure>
+        <figure class="polaroid polaroid--retrato" data-polaroid><span class="cinta" aria-hidden="true"></span><img src="img/fotos/embajadog-bandana.webp" alt="Perro sonriente con la bandana de IntegraDogs a la luz de la tarde" width="900" height="1068" loading="lazy"><figcaption>Luz natural</figcaption></figure>
+        <figure class="polaroid polaroid--cerca" data-polaroid><span class="cinta" aria-hidden="true"></span><img src="img/fotos/graduada-westie-certificado.webp" alt="Tutora abrazando a su westie con el certificado en la mano" width="900" height="900" loading="lazy"><figcaption>Con cariño</figcaption></figure>
+        <figure class="polaroid polaroid--familia" data-polaroid><span class="cinta" aria-hidden="true"></span><img src="img/fotos/graduados-golden.webp" alt="Familia agachada junto a su golden graduado en el césped" width="900" height="900" loading="lazy"><figcaption>Familias orgullosas</figcaption><svg class="polaroid__sticker polaroid__sticker--corazon" viewBox="-20 -20 40 40" aria-hidden="true"><g filter="url(#f-garabato)" fill="#ED4A99" stroke="#24193D" stroke-width="2.4" stroke-linejoin="round"><use href="#g-corazon" transform="scale(1.2)"/></g></svg></figure>
       </div>
       <span class="hoja__num">p. 16</span>
     </article>
@@ -724,6 +773,6 @@
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/SplitText.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="js/libro.js?v=1" defer></script>
+<script src="js/libro.js?v=3" defer></script>
 </body>
 </html>
