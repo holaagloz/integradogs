@@ -220,7 +220,10 @@ export interface Preguntas {
 
 export interface ContenidoContacto {
   readonly titulo: string;
+  readonly titular: Titular;
   readonly texto: string;
+  /** Título de la tarjeta con los datos de contacto. */
+  readonly datos: string;
 }
 
 export interface Portada {

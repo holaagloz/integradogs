@@ -354,7 +354,10 @@ export const SITE_CONTENT: SiteContent = {
   },
 
   contactoSeccion: {
-    titulo: 'Escribime',
+    titulo: 'Contacto',
+    // Del libro 1, que lo pone como ejemplo de la voz de la marca. Por validar.
+    titular: { texto: '¡Escribime y te', resalte: 'cuento todo!' },
     texto: 'Reservá el campo de tu perro o contame qué necesita. Te respondo por WhatsApp.',
+    datos: 'Dónde encontrarme',
   },
 };

@@ -1,0 +1,269 @@
+/* ===== Contacto ===== */
+.contacto {
+  --po: 0.16;
+  overflow: clip;
+}
+
+.contacto__grid {
+  display: grid;
+  gap: clamp(48px, 8vw, 64px);
+}
+
+/* ----- El globo de chat con el cocker asomado ----- */
+.charla {
+  --hunde: clamp(22px, 6vw, 32px); /* cuánto del busto queda tapado por el globo */
+  position: relative;
+}
+.charla__busto {
+  position: relative;
+  width: clamp(130px, 36vw, 200px);
+  margin: 0 clamp(16px, 7vw, 56px) calc(-1 * var(--hunde)) auto;
+}
+/* Borde blanco de sticker: separa el coral de los tonos cálidos de la aurora */
+.charla__busto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(2.5px 0 0 var(--blanco)) drop-shadow(-2.5px 0 0 var(--blanco))
+    drop-shadow(0 -2.5px 0 var(--blanco));
+}
+
+/* La pelota, parada sobre el borde del globo, delante de la nariz del cocker */
+.charla__pelota {
+  position: absolute;
+  right: 104%;
+  bottom: var(--hunde);
+  width: clamp(36px, 9vw, 46px);
+  aspect-ratio: 1;
+  transform-origin: 50% 100%;
+}
+.charla__pelota::before {
+  content: '';
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background: var(--amarillo);
+}
+.charla__pelota .pinta {
+  --c: var(--tinta);
+  position: relative;
+  width: 100%;
+}
+
+.charla__globo {
+  z-index: 1;
+}
+/* Colita del globo abajo a la izquierda: un cuadrado girado con borde y sombra de sticker */
+.charla__globo::after {
+  content: '';
+  position: absolute;
+  left: clamp(32px, 8vw, 56px);
+  bottom: -15px;
+  width: 28px;
+  height: 28px;
+  border: var(--trazo);
+  border-width: 0 2.5px 2.5px 0;
+  border-radius: 0 0 6px 0;
+  background: inherit;
+  box-shadow: 5.7px 5.7px 0 var(--tinta);
+  rotate: 45deg;
+}
+.charla__cabeza {
+  margin-bottom: 26px;
+}
+.charla__cabeza h2 {
+  max-width: 13ch;
+}
+.charla__cabeza em {
+  padding: 0 0.12em;
+  border-radius: 10px;
+  background: var(--amarillo);
+  font-style: normal;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ----- La tarjeta con los datos ----- */
+.tarjeta {
+  width: min(100%, 440px);
+  background: var(--blanco);
+}
+.tarjeta__titulo {
+  margin-bottom: 18px;
+  font-size: clamp(1.4rem, 1.15rem + 1.2vw, 1.8rem);
+}
+.tarjeta__lista {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.medio {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+.medio__icono {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: var(--trazo);
+  border-radius: 14px;
+  background: var(--celeste);
+  box-shadow: 0 3px 0 var(--tinta);
+  rotate: -3deg;
+}
+.medio:nth-child(2) .medio__icono {
+  background: var(--magenta);
+  rotate: 3deg;
+}
+.medio:nth-child(3) .medio__icono {
+  background: var(--amarillo);
+  rotate: -2deg;
+}
+.medio:nth-child(4) .medio__icono {
+  background: var(--coral);
+  rotate: 4deg;
+}
+.medio:nth-child(5) .medio__icono {
+  background: var(--celeste);
+  rotate: -4deg;
+}
+.medio__icono svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.medio__icono .relleno {
+  fill: var(--tinta);
+  stroke: none;
+}
+.medio__texto {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font: 600 1rem/1.35 var(--f-texto);
+  overflow-wrap: anywhere;
+}
+.medio__etiqueta {
+  font: 800 0.74rem/1.2 var(--f-titulo);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+.medio a {
+  justify-self: start;
+  color: var(--tinta);
+  text-decoration: underline;
+  text-decoration-color: var(--magenta);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.medio a:hover {
+  color: var(--magenta-texto);
+}
+
+/* ----- Escritorio ----- */
+@media (min-width: 900px) {
+  .contacto__grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    column-gap: 72px;
+    align-items: end;
+  }
+  .tarjeta {
+    justify-self: end;
+    margin-bottom: 12px;
+    rotate: 1.5deg;
+  }
+}
+
+/* ----- Gesto: la pelota rebota y el cocker la sigue con la cabeza ----- */
+@media (prefers-reduced-motion: no-preference) {
+  .revelado .charla__busto {
+    animation: asoma 0.8s cubic-bezier(0.34, 1.5, 0.64, 1) 0.4s both;
+  }
+  /* El rebote no espera a appRevelar: si la página abre en #contacto, también se mueve */
+  :host-context(.js) .charla__busto img {
+    animation: mira 3.2s ease-in-out 1.4s infinite;
+  }
+  :host-context(.js) .charla__pelota {
+    animation: rebote 3.2s linear 1.4s infinite;
+  }
+  :host-context(.js) .charla__pelota .pinta {
+    animation: gira 3.2s ease-in-out 1.4s infinite;
+  }
+}
+/* Toma impulso, salta alto, rebota bajito y queda quieta hasta el próximo salto */
+@keyframes rebote {
+  0%,
+  62%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+  6% {
+    translate: 0 0;
+    scale: 1.18 0.82;
+    animation-timing-function: ease-out;
+  }
+  24% {
+    translate: 0 -80px;
+    scale: 0.95 1.05;
+    animation-timing-function: ease-in;
+  }
+  40% {
+    translate: 0 0;
+    scale: 1.2 0.8;
+    animation-timing-function: ease-out;
+  }
+  50% {
+    translate: 0 -28px;
+    scale: 1;
+    animation-timing-function: ease-in;
+  }
+  58% {
+    translate: 0 0;
+    scale: 1.08 0.92;
+  }
+}
+@keyframes gira {
+  0%,
+  6% {
+    rotate: 0deg;
+  }
+  58%,
+  100% {
+    rotate: -300deg;
+  }
+}
+/* Levanta la nariz cuando la pelota sube */
+@keyframes mira {
+  0%,
+  62%,
+  100% {
+    rotate: 0deg;
+  }
+  24% {
+    rotate: 5deg;
+  }
+  40% {
+    rotate: 1deg;
+  }
+  50% {
+    rotate: 3deg;
+  }
+}
+/* El cocker se asoma desde atrás del globo */
+@keyframes asoma {
+  from {
+    translate: 0 60%;
+  }
+}

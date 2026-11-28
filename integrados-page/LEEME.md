@@ -64,13 +64,14 @@ herramientas/
 - **Curso grupal:** ficha de papel con calendario, datos, precio con corte de boleto y botón; «Así funciona» como rastro de huellas que se estampan; «Lo que aprende» con estrellas que destellan. Los pasos se arman con los datos de `curso` (reserva, requisito, duración, grupo y cierre), sin repetir cifras a mano.
 - **Cómo trabajo:** frase de Fátima con «comprendidos.» resaltado en amarillo; hoja con los pilares y el busto celeste asomado detrás, con un corazón que late (gesto de la sección).
 - **Preguntas:** acordeón nativo (`<details name>`): funciona sin JavaScript y abre una pregunta a la vez; la primera viene abierta. Cada pregunta es una tarjeta sticker con un hueso que se menea al abrir (gesto de la sección). Al lado, el cocker celeste con un globo «?» sentado sobre la tarjeta amarilla para escribirle a Fati. La altura se anima solo en navegadores con `interpolate-size`.
+- **Contacto:** la aurora es clara (zonas celeste y amarilla), así que el texto no va directo sobre ella, sino en dos stickers de papel. Un globo de chat con el titular y el botón, con el busto coral asomado arriba (lleva un borde blanco de sticker para que no se pierda en los tonos cálidos). Y una tarjeta blanca con WhatsApp, Instagram, correo, horario y zona. El correo se vuelve enlace `mailto:` solo cuando deja de estar pendiente. Gesto: la pelota toma impulso, salta, rebota y el cocker levanta la nariz siguiéndola; se mueve aunque la página abra directo en `#contacto`.
 - **Presupuesto de estilos por componente:** subido a 16 kB de aviso y 24 kB de error. La portada mide unos 13 kB.
 
 ## Por validar
 
 1. Los mensajes de WhatsApp de cada botón (en `llamado.mensajes`).
 2. El titular de la portada: hoy es el lema, «Educar desde el vínculo.».
-3. «Escribime» como título de Contacto, y «Preguntale a Fati» y «Consultá el programa a domicilio» como botones secundarios.
+3. «¡Escribime y te cuento todo!» como titular de Contacto (el libro 1 lo usa como ejemplo de la voz de la marca), y «Preguntale a Fati» y «Consultá el programa a domicilio» como botones secundarios.
 4. El nombre en texto: «IntegraDogs» (la marca también escribe «Integradogs»).
 5. Los tres pilares de «Cómo trabajo», redactados con frases de su Instagram y de su tarjeta.
 6. Lo que sigue del libro 2: Montserrat para el texto, los colores derivados y la forma plana.
@@ -87,6 +88,7 @@ herramientas/
 17. Graduados: titular «Perros felices, familias orgullosas.» (del libro 1), la frase de debajo y el título «Cuadro de honor».
 18. Sello oficial (la huella) estampado sobre su foto, como sticker redondo.
 19. Preguntas: titular «Lo que más me preguntan.» y la tarjeta «¿Te quedó otra duda? Escribime y te respondo por WhatsApp.».
+20. Contacto: título de la tarjeta «Dónde encontrarme» y la etiqueta «Clases» para la zona. Solo va el Instagram de la marca, no el personal (@fati_chahud).
 
 ## Pendientes
 
