@@ -71,6 +71,7 @@ export const SITE_CONTENT: SiteContent = {
       preguntas: '¡Hola, Fati! Tengo una consulta sobre el curso grupal que no encontré en la web:',
       contacto: '¡Hola, Fati! Quiero reservar un campo en el curso grupal. Mi perro se llama:',
       barra: '¡Hola, Fati! Quiero reservar un campo en el curso grupal.',
+      pie: '¡Hola, Fati! Vi la web de IntegraDogs y quiero más información.',
     },
   },
 
@@ -359,5 +360,13 @@ export const SITE_CONTENT: SiteContent = {
     titular: { texto: '¡Escribime y te', resalte: 'cuento todo!' },
     texto: 'Reservá el campo de tu perro o contame qué necesita. Te respondo por WhatsApp.',
     datos: 'Dónde encontrarme',
+  },
+
+  // Títulos del pie: nuestros, por validar.
+  pie: {
+    enlaces: 'En esta página',
+    medios: 'Escribime',
+    anio: '2026',
+    lugar: 'Tres Ríos, Costa Rica',
   },
 };

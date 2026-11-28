@@ -7,7 +7,7 @@ Referencia de diseño: la composición y el estilo «sticker» salen del libro 1
 
 **Capa 1 (cimientos), lista.** Funciona el prerender, ya están los valores de la marca, las fuentes propias, el contenido tipado y el esqueleto de las 8 secciones con su contenido real, todavía sin diseño ni movimiento.
 
-**Portada y menú al estilo del libro 1: aprobados (2026-11-28).** Curso grupal y Cómo trabajo diseñados, esperando aprobación.
+**Secciones diseñadas (2026-11-28):** Portada y menú, Curso grupal, Cómo trabajo, Teacher Fati, Graduados, A domicilio, Preguntas y Contacto, aprobadas. El pie está hecho y espera aprobación. Falta el menú fijo al bajar, la barra fija de WhatsApp en celular, el SEO, la página 404 y `_headers`.
 
 ## Comandos
 
@@ -65,6 +65,8 @@ herramientas/
 - **Cómo trabajo:** frase de Fátima con «comprendidos.» resaltado en amarillo; hoja con los pilares y el busto celeste asomado detrás, con un corazón que late (gesto de la sección).
 - **Preguntas:** acordeón nativo (`<details name>`): funciona sin JavaScript y abre una pregunta a la vez; la primera viene abierta. Cada pregunta es una tarjeta sticker con un hueso que se menea al abrir (gesto de la sección). Al lado, el cocker celeste con un globo «?» sentado sobre la tarjeta amarilla para escribirle a Fati. La altura se anima solo en navegadores con `interpolate-size`.
 - **Contacto:** la aurora es clara (zonas celeste y amarilla), así que el texto no va directo sobre ella, sino en dos stickers de papel. Un globo de chat con el titular y el botón, con el busto coral asomado arriba (lleva un borde blanco de sticker para que no se pierda en los tonos cálidos). Y una tarjeta blanca con WhatsApp, Instagram, correo, horario y zona. El correo se vuelve enlace `mailto:` solo cuando deja de estar pendiente. Gesto: la pelota toma impulso, salta, rebota y el cocker levanta la nariz siguiéndola; se mueve aunque la página abra directo en `#contacto`.
+- **Pie:** violeta con el patrón en blanco muy suave y el logo principal en blanco, como pide el libro 2, sin movimiento propio. Tiene la marca y el lema, los enlaces a las secciones, WhatsApp e Instagram (íconos en círculos amarillos con borde de tinta) y una base con los derechos, «Volver arriba» y la firma. Los títulos van en la pastilla de tinta de las cejas, porque el amarillo directo sobre violeta da 4.27:1. El foco del teclado pasa a amarillo dentro del pie.
+- **Firma de Studio Gloz:** el mismo texto y logo de las otras webs del estudio («Página creada por · Studio» + logo Gloz en curvas, enlace a studiogloz.com), con la forma de esta web: un sticker azul Gloz (`#024AA9`, 8.2:1 con blanco) con borde de tinta, sombra sólida y un leve giro. Se endereza al pasar el cursor y se hunde al presionar. El azul Gloz solo aparece ahí.
 - **Presupuesto de estilos por componente:** subido a 16 kB de aviso y 24 kB de error. La portada mide unos 13 kB.
 
 ## Por validar
@@ -89,6 +91,7 @@ herramientas/
 18. Sello oficial (la huella) estampado sobre su foto, como sticker redondo.
 19. Preguntas: titular «Lo que más me preguntan.» y la tarjeta «¿Te quedó otra duda? Escribime y te respondo por WhatsApp.».
 20. Contacto: título de la tarjeta «Dónde encontrarme» y la etiqueta «Clases» para la zona. Solo va el Instagram de la marca, no el personal (@fati_chahud).
+21. Pie: títulos «En esta página» y «Escribime», la línea «© 2026 IntegraDogs · Tres Ríos, Costa Rica» y el mensaje de WhatsApp del pie («Vi la web de IntegraDogs y quiero más información.»).
 
 ## Pendientes
 

@@ -51,7 +51,7 @@ export interface Imagen {
 
 /** Lugar de la página desde donde se escribe. Cada uno lleva su propio mensaje de WhatsApp. */
 export type OrigenWhatsApp =
-  'menu' | 'portada' | 'curso' | 'domicilio' | 'preguntas' | 'contacto' | 'barra';
+  'menu' | 'portada' | 'curso' | 'domicilio' | 'preguntas' | 'contacto' | 'barra' | 'pie';
 
 /** Identificador de cada sección; también es el `id` del ancla en la página. */
 export type SeccionId =
@@ -226,6 +226,16 @@ export interface ContenidoContacto {
   readonly datos: string;
 }
 
+export interface ContenidoPie {
+  /** Título de los enlaces a las secciones (distinto de «Secciones» del menú, para no repetir el nombre). */
+  readonly enlaces: string;
+  /** Título de los medios de contacto. */
+  readonly medios: string;
+  /** Año del aviso de derechos. Va fijo para que el HTML prerenderizado no dependa del reloj. */
+  readonly anio: string;
+  readonly lugar: string;
+}
+
 export interface Portada {
   /** Etiqueta corta sobre el titular. */
   readonly ceja: string;
@@ -253,4 +263,5 @@ export interface SiteContent {
   readonly domicilio: Domicilio;
   readonly preguntas: Preguntas;
   readonly contactoSeccion: ContenidoContacto;
+  readonly pie: ContenidoPie;
 }
