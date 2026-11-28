@@ -7,7 +7,7 @@ Referencia de diseño: la composición y el estilo «sticker» salen del libro 1
 
 **Capa 1 (cimientos), lista.** Funciona el prerender, ya están los valores de la marca, las fuentes propias, el contenido tipado y el esqueleto de las 8 secciones con su contenido real, todavía sin diseño ni movimiento.
 
-**Portada y menú, rehechos al estilo del libro 1 (2026-11-28), esperando aprobación.**
+**Portada y menú al estilo del libro 1: aprobados (2026-11-28).** Curso grupal y Cómo trabajo diseñados, esperando aprobación.
 
 ## Comandos
 
@@ -28,7 +28,7 @@ src/
     │   ├── content/      ← content.model.ts (tipos) y site-content.ts (todos los datos)
     │   ├── whatsapp/     ← enlaces wa.me con mensaje por botón
     │   └── format/       ← colones (₡70.000) y fechas en español
-    ├── shared/           ← dato (marcador amarillo), boton-whatsapp, fuente
+    ├── shared/           ← dato (marcador amarillo), boton-whatsapp, fuente, revelar (aparecer al bajar)
     ├── layout/           ← encabezado (menú) y pie
     └── sections/         ← portada, curso-grupal, como-trabajo, teacher-fati,
                             graduados, domicilio, preguntas, contacto
@@ -59,6 +59,10 @@ herramientas/
 - **Cocker oficial con movimiento sin redibujarlo:** `herramientas/separar_destellos.py` saca los 6 destellos amarillos a archivos propios y rellena con el color plano de la oreja lo que tapaba el destello grande. Encima de la imagen van, en SVG, un collar violeta con placa (de ahí sale la correa) y dos párpados del tono de su cara (`#E48CC1`) para el parpadeo. Las capas vacías `salto`, `arco`, `aterriza` y `respira` sostienen un movimiento cada una.
 - **Tiempos de la firma:** ceja 0.05 s · garabatos 0.1 s (escalón 0.07 s) · palabras 0.15 s · letras 0.35 s (escalón 0.055 s) · salto 0.85 s (0.62 s) · aterriza 1.47 s · destello del título 1.2 s · texto 1.55 s · destellos del cocker 1.75 s (escalón 0.09 s) · correa 1.8 s (0.85 s) · sello 2.2 s · botón 2.45 s · dato 2.6 s. Vida propia: respira cada 3.2 s, parpadea cada 5.2 s, la placa se mece cada 6 s y cada destello titila a su ritmo (2.2 s + 0.37 s por destello).
 - **Botón sticker:** borde de tinta de 2.5 px, sombra sólida `0 6px 0` y el ícono de WhatsApp en un círculo de tinta. Al presionar se hunde (cambia la forma, no el color).
+- **Aparecer al bajar:** la directiva `appRevelar` solo esconde, ya en el navegador, lo que está debajo de la pantalla, y lo revela al llegar (clases `por-revelar` → `revelado`). Sin JavaScript o con «Reducir movimiento» no esconde nada. `data-revela` sube y aparece, `data-revela="pop"` crece con rebote, y `--d` marca el turno (× 80 ms).
+- **Piezas comunes del libro 1** en `styles.css`: `.cabeza` (ceja oscura con destello y título grande) y `.hoja` (papel con borde de tinta y sombra sólida).
+- **Curso grupal:** ficha de papel con calendario, datos, precio con corte de boleto y botón; «Así funciona» como rastro de huellas que se estampan; «Lo que aprende» con estrellas que destellan. Los pasos se arman con los datos de `curso` (reserva, requisito, duración, grupo y cierre), sin repetir cifras a mano.
+- **Cómo trabajo:** frase de Fátima con «comprendidos.» resaltado en amarillo; hoja con los pilares y el busto celeste asomado detrás, con un corazón que late (gesto de la sección).
 - **Presupuesto de estilos por componente:** subido a 16 kB de aviso y 24 kB de error. La portada mide unos 13 kB.
 
 ## Por validar
@@ -73,6 +77,10 @@ herramientas/
 8. Sello de la portada: «Instructora canina · Certificada · AAS DISCAN». El libro 1 decía también «Dog Training International», pero el certificado es de DISCAN, que es miembro de DTI; por eso no se nombra a DTI.
 9. Debajo del botón va el lugar del curso («Residencial Naturaleza del Este, Tres Ríos»), y la fecha queda en la ceja.
 10. Logo principal (apilado) en el menú, como en el libro 1, en lugar del horizontal.
+11. Cómo trabajo, en positivo como pide el brief: se quitaron la lista «Lo que no usamos» y la frase «Aquí no trabajamos desde el miedo…». Titular «No arreglamos perros. Enseñamos a entenderlos.» (del libro 1, a partir de sus palabras) y pilares Respeto, Vínculo y Transparencia, redactados con frases de su reel, su tarjeta y el libro 1.
+12. «Fundadora de IntegraDogs» debajo de su nombre en la cita.
+13. Textos de los pasos de «Así funciona» («Reservá tu campo», «Preparate para la primera clase», «Aprenden juntos cada sábado», «¡Graduación!»).
+14. Debajo del nombre del curso va la frase de las edades («Sin edad máxima…»).
 
 ## Pendientes
 

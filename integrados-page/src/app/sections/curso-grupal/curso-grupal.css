@@ -1,0 +1,275 @@
+/* ===== Curso grupal ===== */
+.curso {
+  background: var(--blanco);
+}
+
+.curso__grid {
+  display: grid;
+  gap: clamp(44px, 7vw, 64px);
+}
+
+/* ----- La ficha ----- */
+.ficha {
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+}
+.ficha__cabeza {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.calendario {
+  display: grid;
+  flex: none;
+  width: 92px;
+  overflow: hidden;
+  border: var(--trazo);
+  border-radius: 20px;
+  background: var(--magenta);
+  color: var(--tinta);
+  text-align: center;
+  box-shadow: 0 5px 0 var(--tinta);
+  rotate: -4deg;
+}
+.calendario__semana {
+  padding: 6px 4px 4px;
+  background: var(--tinta);
+  color: var(--amarillo);
+  font: 800 0.7rem/1.1 var(--f-titulo);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.calendario__dia {
+  font: 900 3rem/0.95 var(--f-titulo);
+  padding-top: 6px;
+}
+.calendario__mes {
+  padding-bottom: 8px;
+  font: 800 0.78rem/1 var(--f-titulo);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ficha__ceja {
+  margin: 0 0 4px;
+  color: var(--magenta-texto);
+  font: 800 0.78rem/1.2 var(--f-titulo);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ficha__titulo {
+  font-size: var(--fs-h3);
+}
+
+.ficha__datos {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ficha__datos li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.ficha__datos svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--magenta-texto);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Precio con corte de boleto */
+.ficha__precio {
+  justify-self: stretch;
+  padding-top: 20px;
+  border-top: 2.5px dashed var(--tinta);
+}
+.ficha__precio p {
+  margin: 0;
+}
+.ficha__monto {
+  font: 900 clamp(2.6rem, 2rem + 3vw, 3.5rem) / 1 var(--f-titulo);
+  letter-spacing: -0.03em;
+}
+.ficha__monto small {
+  font: 700 1rem/1 var(--f-sub);
+  letter-spacing: 0;
+  color: var(--gris);
+}
+.ficha__otro {
+  margin-top: 8px !important;
+  font-weight: 700;
+}
+.ficha__reserva {
+  margin-top: 12px !important;
+  font-weight: 600;
+}
+.ficha__reserva span {
+  background: linear-gradient(transparent 58%, rgb(249 209 91 / 0.8) 58%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.ficha__fuente {
+  display: block;
+  margin-top: -6px;
+}
+
+/* ----- Así funciona: rastro de huellas ----- */
+.pasos__titulo,
+.aprende__titulo {
+  margin-bottom: 24px;
+  font-size: clamp(1.7rem, 1.3rem + 2vw, 2.3rem);
+}
+.pasos__lista {
+  position: relative;
+  display: grid;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* El camino que une las huellas */
+.pasos__lista::before {
+  content: '';
+  position: absolute;
+  top: 26px;
+  bottom: 26px;
+  left: 25px;
+  border-left: 3px dotted rgb(38 27 17 / 0.28);
+}
+.paso {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.paso__marca {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--blanco);
+}
+.paso__marca .pinta {
+  --c: var(--magenta);
+  width: 38px;
+  rotate: -14deg;
+}
+/* Pasos alternados, como quien camina */
+.paso:nth-child(even) .paso__marca .pinta {
+  rotate: 12deg;
+  translate: 4px 0;
+}
+.paso--final .paso__marca {
+  border: var(--trazo);
+  background: var(--tinta);
+  box-shadow: 0 4px 0 rgb(38 27 17 / 0.35);
+}
+.paso--final .paso__marca .pinta {
+  --c: var(--amarillo);
+  width: 30px;
+  rotate: 0deg !important;
+  translate: none !important;
+}
+.paso h4 {
+  margin: 4px 0 6px;
+  font: 800 1.25rem/1.15 var(--f-titulo);
+  letter-spacing: -0.01em;
+}
+.paso p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+/* ----- Lo que aprende ----- */
+.aprende {
+  margin-top: clamp(64px, 9vw, 104px);
+}
+.aprende__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tema {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tactil);
+  padding: 8px 18px 7px 12px;
+  border: var(--trazo);
+  border-radius: var(--r-pill);
+  background: var(--blanco);
+  font: 700 1rem/1.2 var(--f-sub);
+  box-shadow: 0 4px 0 var(--tinta);
+}
+.tema__estrella {
+  --c: var(--magenta);
+  flex: none;
+  width: 22px;
+}
+.tema:nth-child(3n + 2) .tema__estrella {
+  --c: var(--violeta);
+}
+.tema:nth-child(3n) .tema__estrella {
+  --c: var(--coral);
+}
+
+/* ----- Escritorio ----- */
+@media (min-width: 900px) {
+  /* El nombre del curso va en una sola línea; el tamaño se ajusta para que siempre quepa */
+  .cabeza h2 {
+    max-width: none;
+    font-size: min(4.2rem, 5.6vw);
+    white-space: nowrap;
+  }
+  .curso__grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .ficha {
+    rotate: -1deg;
+  }
+  .pasos {
+    padding-top: 12px;
+  }
+}
+
+/* ----- Movimiento al aparecer: las huellas se estampan y las estrellas destellan ----- */
+@media (prefers-reduced-motion: no-preference) {
+  .revelado .paso__marca {
+    animation: estampa 0.5s cubic-bezier(0.34, 1.9, 0.64, 1) calc(var(--d, 0) * 80ms + 0.2s) both;
+  }
+  .revelado .tema__estrella {
+    animation: destella 0.8s ease-out calc(var(--d, 0) * 80ms + 0.1s) both;
+  }
+}
+@keyframes estampa {
+  from {
+    opacity: 0;
+    scale: 1.8;
+  }
+}
+@keyframes destella {
+  from {
+    scale: 0;
+    rotate: -180deg;
+  }
+  60% {
+    scale: 1.3;
+  }
+}

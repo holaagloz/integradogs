@@ -125,9 +125,15 @@ export interface CursoGrupal {
 
 export interface ComoTrabajo {
   readonly titulo: string;
-  readonly manifiesto: readonly string[];
-  readonly noUsamos: readonly string[];
-  readonly pilares: readonly { readonly titulo: string; readonly texto: string }[];
+  readonly titular: string;
+  readonly manifiesto: string;
+  /** Frase de Fátima; `resalte` es el final que se subraya en amarillo. */
+  readonly cita: { readonly texto: string; readonly resalte: string };
+  readonly pilares: readonly {
+    readonly titulo: string;
+    readonly texto: string;
+    readonly icono: 'corazon' | 'huella' | 'pelota' | 'estrella' | 'hueso';
+  }[];
 }
 
 export interface TeacherFati {

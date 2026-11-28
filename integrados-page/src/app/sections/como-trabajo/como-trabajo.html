@@ -1,0 +1,59 @@
+<!-- ===== 3. Cómo trabajo (inicio) ===== -->
+<section
+  id="como-trabajo"
+  class="como seccion patron"
+  aria-labelledby="como-trabajo-titulo"
+  appRevelar
+>
+  <div class="contenedor como__grid">
+    <div class="como__texto">
+      <header class="cabeza">
+        <p class="ceja" data-revela>
+          <svg viewBox="-15 -15 30 30" aria-hidden="true" focusable="false"><path [attr.d]="destello" /></svg>
+          {{ contenido.titulo }}
+        </p>
+        <h2 id="como-trabajo-titulo" data-revela style="--d: 1">{{ contenido.titular }}</h2>
+        <p data-revela style="--d: 2">{{ contenido.manifiesto }}</p>
+      </header>
+
+      <figure class="cita" data-revela style="--d: 3">
+        <svg class="cita__comillas" viewBox="0 0 56 44" aria-hidden="true" focusable="false">
+          <path
+            d="M4 44V27C4 12 11 3 24 0l3 6c-7 3-10 8-10 15h9v23Zm28 0V27C32 12 39 3 52 0l3 6c-7 3-10 8-10 15h9v23Z"
+          />
+        </svg>
+        <blockquote>
+          <p>{{ contenido.cita.texto }} <em>{{ contenido.cita.resalte }}</em></p>
+        </blockquote>
+        <figcaption>
+          {{ marca.instructora }}<small>{{ marca.apodo }}, fundadora de {{ marca.nombre }}</small>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="como__lado">
+      <div class="como__busto" aria-hidden="true">
+        <img ngSrc="img/personaje/busto-celeste.webp" width="1000" height="910" alt="" />
+        <span class="como__corazon pinta m-corazon"></span>
+      </div>
+
+      <article class="hoja pilares" data-revela style="--d: 2" aria-labelledby="pilares-titulo">
+        <h3 id="pilares-titulo" class="pilares__titulo">Lo que nos mueve</h3>
+        <ul class="pilares__lista">
+          @for (pilar of contenido.pilares; track pilar.titulo; let i = $index) {
+            <li class="pilar" data-revela [style.--d]="i + 3">
+              <span class="pilar__icono" aria-hidden="true">
+                <span class="pinta m-{{ pilar.icono }}"></span>
+              </span>
+              <div>
+                <h4>{{ pilar.titulo }}</h4>
+                <p>{{ pilar.texto }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ===== 3. Cómo trabajo (fin) ===== -->

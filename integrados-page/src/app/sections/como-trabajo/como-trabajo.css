@@ -1,0 +1,178 @@
+/* ===== Cómo trabajo ===== */
+.como {
+  --pc: var(--blanco);
+  --po: 0.09;
+  --pt: 380px;
+  overflow: hidden;
+  background: var(--violeta);
+  color: var(--blanco);
+}
+
+.como__grid {
+  display: grid;
+  gap: clamp(48px, 8vw, 72px);
+}
+
+.cabeza h2 {
+  text-shadow: 0 3px 0 rgb(38 27 17 / 0.35);
+}
+
+/* ----- La frase de Fátima ----- */
+.cita {
+  position: relative;
+  margin: 0;
+  padding-top: clamp(50px, 6vw, 60px);
+}
+.cita__comillas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(42px, 4.6vw, 52px);
+  height: auto;
+  fill: var(--amarillo);
+}
+.cita blockquote {
+  margin: 0;
+}
+.cita blockquote p {
+  margin: 0;
+  font: 700 clamp(1.55rem, 1.1rem + 2.2vw, 2.5rem) / 1.14 var(--f-titulo);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.cita em {
+  padding: 0 0.16em;
+  border-radius: 8px;
+  background: var(--amarillo);
+  color: var(--tinta);
+  font-style: normal;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.cita figcaption {
+  margin-top: 18px;
+  font: 700 1rem/1.3 var(--f-texto);
+}
+.cita figcaption small {
+  display: block;
+  font: 600 0.95rem/1.3 var(--f-sub);
+  opacity: 0.9;
+}
+
+/* ----- La hoja con el busto asomado ----- */
+.como__lado {
+  position: relative;
+}
+.como__busto {
+  position: relative;
+  width: clamp(160px, 44vw, 240px);
+  margin: 0 clamp(8px, 4vw, 28px) -34px auto;
+}
+.como__busto img {
+  width: 100%;
+  height: auto;
+}
+.como__corazon {
+  --c: var(--amarillo);
+  position: absolute;
+  left: -26%;
+  top: 22%;
+  width: clamp(40px, 11vw, 58px);
+  rotate: -12deg;
+}
+.pilares {
+  position: relative;
+  z-index: 1;
+}
+.pilares__titulo {
+  margin-bottom: 20px;
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+}
+.pilares__lista {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pilar {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+.pilar__icono {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: var(--trazo);
+  border-radius: 18px;
+  background: var(--magenta);
+  box-shadow: 0 4px 0 var(--tinta);
+}
+.pilar:nth-child(2) .pilar__icono {
+  background: var(--celeste);
+  rotate: 4deg;
+}
+.pilar:nth-child(3) .pilar__icono {
+  background: var(--coral);
+  rotate: -3deg;
+}
+.pilar__icono .pinta {
+  --c: var(--tinta);
+  width: 34px;
+}
+.pilar h4 {
+  margin: 0 0 4px;
+  font: 800 1.2rem/1.15 var(--f-titulo);
+}
+.pilar p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+/* ----- Escritorio ----- */
+@media (min-width: 900px) {
+  .como__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 72px;
+    align-items: center;
+  }
+  .pilares {
+    rotate: 1.2deg;
+  }
+}
+
+/* ----- Gesto: el latido ----- */
+@media (prefers-reduced-motion: no-preference) {
+  :host-context(.js) .como__corazon {
+    animation: latido 1.4s ease-in-out 0.6s infinite;
+  }
+  .revelado .como__busto {
+    animation: asoma 0.8s cubic-bezier(0.34, 1.5, 0.64, 1) 0.5s both;
+  }
+}
+@keyframes latido {
+  0%,
+  42%,
+  100% {
+    scale: 1;
+  }
+  12% {
+    scale: 1.24;
+  }
+  24% {
+    scale: 1;
+  }
+  34% {
+    scale: 1.14;
+  }
+}
+/* El cocker se asoma desde atrás de la hoja */
+@keyframes asoma {
+  from {
+    translate: 0 60%;
+  }
+}

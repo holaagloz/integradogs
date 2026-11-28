@@ -131,27 +131,32 @@ export const SITE_CONTENT: SiteContent = {
 
   comoTrabajo: {
     titulo: 'Cómo trabajo',
-    // Palabras de Fátima en su reel de presentación.
-    manifiesto: [
+    // Brief: el diferenciador se explica en positivo, sin listas de lo que no se usa y nunca como
+    // «educación positiva». Titular y pilares redactados con sus frases (reel de presentación,
+    // tarjeta y libro de marca 1). Por validar con Fátima.
+    titular: 'No arreglamos perros. Enseñamos a entenderlos.',
+    manifiesto:
       'Integradogs nació desde una convicción: educar no debería significar imponer, sino enseñar desde el respeto, la empatía y el vínculo.',
-      'No existen perros que necesiten ser sometidos, existen perros que necesitan ser comprendidos.',
-      'Aquí no trabajamos desde el miedo, los castigos ni las imposiciones.',
-    ],
-    noUsamos: ['Collares de ahorque', 'Collares de púas', 'Collares eléctricos'],
+    cita: {
+      texto: 'No existen perros que necesiten ser sometidos, existen perros que necesitan ser',
+      resalte: 'comprendidos.',
+    },
     pilares: [
       {
-        titulo: 'Sin dolor y sin miedo',
-        texto: 'Ninguna herramienta que cause dolor o miedo. Educación con estímulo positivo.',
+        titulo: 'Respeto',
+        texto: 'Cada perro aprende a su ritmo, con estímulo positivo y herramientas que lo cuidan.',
+        icono: 'corazon',
       },
       {
-        titulo: 'La familia aprende',
-        texto:
-          'El entrenamiento no se trata de "arreglar" perros, sino de enseñar a las familias a entenderlos.',
+        titulo: 'Vínculo',
+        texto: 'La familia aprende a comunicarse con su perro, no solo a darle órdenes.',
+        icono: 'huella',
       },
       {
-        titulo: 'Con herramientas para seguir',
+        titulo: 'Transparencia',
         texto:
-          'Participás en todo el proceso y te llevás lo necesario para mantener los resultados.',
+          'Conocés el proceso, participás en cada clase y te llevás las herramientas para mantener los resultados.',
+        icono: 'pelota',
       },
     ],
   },

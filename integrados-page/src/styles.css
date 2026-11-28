@@ -395,6 +395,77 @@ main:focus {
   mask: url(/img/fondos/patron.webp) 0 0 / var(--pt, 372px) auto repeat;
 }
 
+/* ---------- Aparecer al bajar (directiva appRevelar) ----------
+   `data-revela` sube y aparece; `data-revela="pop"` crece con rebote. --d es el turno (× 80 ms). */
+.por-revelar [data-revela] {
+  opacity: 0;
+}
+.revelado [data-revela] {
+  animation: revela 0.8s var(--ease-salida) calc(var(--d, 0) * 80ms) both;
+}
+.revelado [data-revela='pop'] {
+  animation: revela-pop 0.6s cubic-bezier(0.34, 1.9, 0.64, 1) calc(var(--d, 0) * 80ms) both;
+}
+@keyframes revela {
+  from {
+    opacity: 0;
+    translate: 0 var(--recorrido);
+  }
+}
+@keyframes revela-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+    rotate: -12deg;
+  }
+}
+
+/* ---------- Cabecera de sección (ceja con destello y título grande, como el libro 1) ---------- */
+.cabeza {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin-bottom: clamp(26px, 4.4vw, 48px);
+}
+.cabeza .ceja {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 13px 6px;
+  border-radius: var(--r-pill);
+  background: var(--tinta);
+  color: var(--amarillo);
+  font: 800 0.74rem/1.2 var(--f-titulo);
+  letter-spacing: 0.12em;
+}
+.cabeza .ceja svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+.cabeza h2 {
+  max-width: 16ch;
+  font-size: clamp(2.2rem, 7.4vw, 4.2rem);
+  letter-spacing: -0.035em;
+}
+.cabeza > p:not(.ceja) {
+  max-width: 54ch;
+  margin: 0;
+  font: 500 var(--fs-sub) / 1.4 var(--f-sub);
+}
+
+/* Hoja de papel tipo sticker (libro 1) */
+.hoja {
+  position: relative;
+  border: var(--trazo);
+  border-radius: var(--r-xl);
+  background: var(--papel);
+  color: var(--tinta);
+  box-shadow: 0 8px 0 var(--tinta);
+  padding: clamp(22px, 4.4vw, 44px);
+}
+
 /* ---------- Menos movimiento ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {

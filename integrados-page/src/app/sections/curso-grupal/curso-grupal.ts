@@ -1,59 +1,49 @@
+import { LowerCasePipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { SITE_CONTENT } from '../../core/content/site-content';
 import { formatearColones } from '../../core/format/colones';
+import { partesFecha } from '../../core/format/fecha';
 import { BotonWhatsApp } from '../../shared/boton-whatsapp/boton-whatsapp';
 import { Dato } from '../../shared/dato/dato';
 import { Fuente } from '../../shared/fuente/fuente';
+import { Revelar } from '../../shared/revelar/revelar';
 
-/** 2. Curso grupal. Fondo blanco con ficha en papel; huellas para los pasos, estrellas para lo que aprende. */
+const curso = SITE_CONTENT.curso;
+const inicio = partesFecha(curso.inicio.fecha);
+
+/** Íconos de trazo de la ficha (24 x 24). */
+const ICONOS = {
+  reloj: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 7.5V12l3 2',
+  semanas: 'M3.5 8a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v9.5a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3ZM3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4',
+  lugar: 'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11ZM12 7.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Z',
+  grupo: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20c.4-3.6 3-6 6.5-6s6.1 2.4 6.5 6M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14.5c1.7.9 2.8 2.9 3 5.5',
+  requisito: 'M5 12.5l4.5 4.5L19 7.5',
+} as const;
+
+/**
+ * 2. Curso grupal: lo más importante de la página.
+ * Ficha de papel tipo sticker con fecha, horario, lugar y precio; «Así funciona» como un
+ * rastro de huellas y «Lo que aprende» con estrellas que destellan al aparecer.
+ */
 @Component({
   selector: 'app-curso-grupal',
-  imports: [BotonWhatsApp, Dato, Fuente],
-  template: `
-    <section id="curso" class="seccion" aria-labelledby="curso-titulo">
-      <div class="contenedor">
-        <p class="ceja">{{ curso.titulo }}</p>
-        <h2 id="curso-titulo" class="titulo-seccion">{{ curso.nombre }}</h2>
-
-        <dl>
-          <dt>Inicio</dt>
-          <dd>
-            <time [attr.datetime]="curso.inicio.fecha">{{ curso.inicio.texto }}</time>
-          </dd>
-          <dt>Horario</dt>
-          <dd>{{ curso.horario }}</dd>
-          <dt>Duración</dt>
-          <dd>{{ curso.duracion }}</dd>
-          <dt>Lugar</dt>
-          <dd>{{ curso.lugar }}</dd>
-          <dt>Inversión</dt>
-          @for (precio of curso.precios; track precio.colones) {
-            <dd>{{ colones(precio.colones) }} {{ precio.detalle }}</dd>
-          }
-          <dt>Reserva</dt>
-          <dd>{{ curso.reserva.porcentaje }} % ({{ colones(curso.reserva.colones) }})</dd>
-          <dt>Grupo</dt>
-          <dd>{{ curso.grupo }}, {{ curso.cupos }} cupos por edición</dd>
-          <dt>Requisito</dt>
-          <dd>{{ curso.requisito }}. {{ curso.edades }}.</dd>
-        </dl>
-
-        <h3>Lo que aprende tu perro</h3>
-        <ul>
-          @for (tema of curso.aprende; track tema) {
-            <li>{{ tema }}</li>
-          }
-        </ul>
-        <p>{{ curso.cierre }}</p>
-        <p>Guía de pecheras: <app-dato [valor]="curso.guiaPecheras" /></p>
-
-        <app-boton-whatsapp origen="curso" />
-        <p><app-fuente [fuente]="curso.fuente" /></p>
-      </div>
-    </section>
-  `,
+  imports: [BotonWhatsApp, Dato, Fuente, LowerCasePipe, Revelar],
+  templateUrl: './curso-grupal.html',
+  styleUrl: './curso-grupal.css',
 })
 export class SeccionCursoGrupal {
-  protected readonly curso = SITE_CONTENT.curso;
+  protected readonly curso = curso;
+  protected readonly iconos = ICONOS;
+  protected readonly inicio = {
+    ...inicio,
+    // «Sábado 9 de enero de 2027» → «Sábado»
+    semana: curso.inicio.texto.split(' ')[0],
+    mesCorto: inicio.mes.slice(0, 3),
+  };
+  protected readonly precioPrincipal = curso.precios[0];
+  protected readonly preciosExtra = curso.precios.slice(1);
+  protected readonly reserva = `${curso.reserva.porcentaje} % (${formatearColones(curso.reserva.colones)})`;
   protected readonly colones = formatearColones;
+  protected readonly destello =
+    'M0 -14 C2 -4 4 -2 14 0 C4 2 2 4 0 14 C-2 4 -4 2 -14 0 C-4 -2 -2 -4 0 -14Z';
 }

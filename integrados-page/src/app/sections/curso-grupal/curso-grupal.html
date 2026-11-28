@@ -1,0 +1,117 @@
+<!-- ===== 2. Curso grupal (inicio) ===== -->
+<section id="curso" class="curso seccion" aria-labelledby="curso-titulo" appRevelar>
+  <div class="contenedor">
+    <header class="cabeza">
+      <p class="ceja" data-revela>
+        <svg viewBox="-15 -15 30 30" aria-hidden="true" focusable="false"><path [attr.d]="destello" /></svg>
+        {{ curso.titulo }}
+      </p>
+      <h2 id="curso-titulo" data-revela style="--d: 1">{{ curso.nombre }}</h2>
+      <p data-revela style="--d: 2">{{ curso.edades }}.</p>
+    </header>
+
+    <div class="curso__grid">
+      <!-- La ficha: todo lo que hay que saber para reservar -->
+      <article class="hoja ficha" data-revela style="--d: 2" aria-labelledby="ficha-titulo">
+        <div class="ficha__cabeza">
+          <time class="calendario" [attr.datetime]="curso.inicio.fecha">
+            <span class="calendario__semana">{{ inicio.semana }}</span>
+            <span class="calendario__dia">{{ inicio.dia }}</span>
+            <span class="calendario__mes">{{ inicio.mesCorto }} {{ inicio.anio }}</span>
+          </time>
+          <div>
+            <p class="ficha__ceja">Próxima edición</p>
+            <h3 id="ficha-titulo" class="ficha__titulo">Inicia el {{ curso.inicio.texto | lowercase }}</h3>
+          </div>
+        </div>
+
+        <ul class="ficha__datos">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="iconos.reloj" /></svg>
+            {{ curso.horario }}
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="iconos.semanas" /></svg>
+            {{ curso.duracion }}
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="iconos.lugar" /></svg>
+            {{ curso.lugar }}
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="iconos.grupo" /></svg>
+            {{ curso.grupo }}
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="iconos.requisito" /></svg>
+            {{ curso.requisito }}
+          </li>
+        </ul>
+
+        <div class="ficha__precio">
+          <p class="ficha__monto">
+            {{ colones(precioPrincipal.colones) }} <small>{{ precioPrincipal.detalle }}</small>
+          </p>
+          @for (precio of preciosExtra; track precio.colones) {
+            <p class="ficha__otro">{{ colones(precio.colones) }} {{ precio.detalle }}</p>
+          }
+          <p class="ficha__reserva"><span>Reservás tu campo con el {{ reserva }}.</span></p>
+        </div>
+
+        <app-boton-whatsapp origen="curso" />
+        <app-fuente class="ficha__fuente" [fuente]="curso.fuente" />
+      </article>
+
+      <!-- Así funciona: un rastro de huellas -->
+      <div class="pasos">
+        <h3 class="pasos__titulo" data-revela style="--d: 3">Así funciona</h3>
+        <ol class="pasos__lista">
+          <li class="paso" data-revela style="--d: 4">
+            <span class="paso__marca" aria-hidden="true"><span class="pinta m-huella"></span></span>
+            <div>
+              <h4>Reservá tu campo</h4>
+              <p>Escribile a Fati por WhatsApp y apartá tu campo con el {{ reserva }}.</p>
+            </div>
+          </li>
+          <li class="paso" data-revela style="--d: 5">
+            <span class="paso__marca" aria-hidden="true"><span class="pinta m-huella"></span></span>
+            <div>
+              <h4>Preparate para la primera clase</h4>
+              <p>
+                Requisito: {{ curso.requisito | lowercase }}. Llevá una pechera de la guía aprobada:
+                <app-dato [valor]="curso.guiaPecheras" />
+              </p>
+            </div>
+          </li>
+          <li class="paso" data-revela style="--d: 6">
+            <span class="paso__marca" aria-hidden="true"><span class="pinta m-huella"></span></span>
+            <div>
+              <h4>Aprenden juntos cada sábado</h4>
+              <p>{{ curso.duracion }}. {{ curso.grupo }}, y vos participás en cada clase.</p>
+            </div>
+          </li>
+          <li class="paso paso--final" data-revela style="--d: 7">
+            <span class="paso__marca" aria-hidden="true"><span class="pinta m-estrella"></span></span>
+            <div>
+              <h4>¡Graduación!</h4>
+              <p>{{ curso.cierre }}</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Lo que aprende: cada tema con su estrella -->
+    <div class="aprende">
+      <h3 class="aprende__titulo" data-revela>Lo que aprende tu perro</h3>
+      <ul class="aprende__lista">
+        @for (tema of curso.aprende; track tema; let i = $index) {
+          <li class="tema" data-revela="pop" [style.--d]="i * 0.6 + 1">
+            <span class="tema__estrella pinta m-estrella" aria-hidden="true"></span>{{ tema }}
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- ===== 2. Curso grupal (fin) ===== -->

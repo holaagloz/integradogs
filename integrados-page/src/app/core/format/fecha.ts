@@ -19,10 +19,16 @@ const MESES = [
  * de la máquina que prerenderiza.
  */
 export function formatearFecha(iso: string): string {
-  const [anio, mes, dia] = iso.split('-').map(Number);
-  const nombreMes = MESES[mes - 1];
-  if (!anio || !nombreMes || !dia) {
+  const { dia, mes, anio } = partesFecha(iso);
+  return `${dia} de ${mes} de ${anio}`;
+}
+
+/** "2027-01-09" → { dia: 9, mes: 'enero', anio: 2027 }, sin `Date` por la misma razón. */
+export function partesFecha(iso: string): { dia: number; mes: string; anio: number } {
+  const [anio, numeroMes, dia] = iso.split('-').map(Number);
+  const mes = MESES[numeroMes - 1];
+  if (!anio || !mes || !dia) {
     throw new Error(`Fecha inválida en el contenido: "${iso}". Formato esperado AAAA-MM-DD.`);
   }
-  return `${dia} de ${nombreMes} de ${anio}`;
+  return { dia, mes, anio };
 }
