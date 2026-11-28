@@ -1,0 +1,53 @@
+<!-- ===== 7. Preguntas (inicio) ===== -->
+<section
+  id="preguntas"
+  class="preguntas seccion patron"
+  aria-labelledby="preguntas-titulo"
+  appRevelar
+>
+  <div class="contenedor preguntas__grid">
+    <header class="cabeza preguntas__cabeza">
+      <p class="ceja" data-revela>
+        <svg viewBox="-15 -15 30 30" aria-hidden="true" focusable="false"><path [attr.d]="destello" /></svg>
+        {{ contenido.titulo }}
+      </p>
+      <h2 id="preguntas-titulo" data-revela style="--d: 1">
+        {{ contenido.titular.texto }} <em>{{ contenido.titular.resalte }}</em>
+      </h2>
+    </header>
+
+    <!-- Una abierta a la vez (name compartido); la primera viene abierta -->
+    <div class="preguntas__lista">
+      @for (item of contenido.lista; track item.pregunta; let i = $index, primera = $first) {
+        <details
+          class="pregunta"
+          name="preguntas"
+          [attr.open]="primera ? '' : null"
+          data-revela
+          [style.--d]="i + 2"
+        >
+          <summary>
+            <span class="pregunta__hueso" aria-hidden="true"><span class="pinta m-hueso"></span></span>
+            <span class="pregunta__texto">{{ item.pregunta }}</span>
+            <span class="pregunta__signo" aria-hidden="true"></span>
+          </summary>
+          <p class="pregunta__respuesta">{{ item.respuesta }}</p>
+        </details>
+      }
+    </div>
+
+    <!-- El cocker con su duda, sentado sobre la tarjeta para escribirle a Fati -->
+    <aside class="duda" aria-labelledby="preguntas-duda">
+      <div class="duda__cocker" aria-hidden="true" data-revela="pop" style="--d: 3">
+        <span class="duda__globo">?</span>
+        <img ngSrc="img/personaje/sentado-celeste.webp" width="859" height="1000" alt="" />
+      </div>
+      <div class="hoja duda__hoja" data-revela style="--d: 2">
+        <h3 id="preguntas-duda">{{ contenido.duda.titulo }}</h3>
+        <p>{{ contenido.duda.texto }}</p>
+        <app-boton-whatsapp origen="preguntas" [texto]="contenido.duda.boton" />
+      </div>
+    </aside>
+  </div>
+</section>
+<!-- ===== 7. Preguntas (fin) ===== -->

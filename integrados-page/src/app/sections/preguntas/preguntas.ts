@@ -1,41 +1,24 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component } from '@angular/core';
 import { SITE_CONTENT } from '../../core/content/site-content';
 import { BotonWhatsApp } from '../../shared/boton-whatsapp/boton-whatsapp';
+import { Revelar } from '../../shared/revelar/revelar';
 
 /**
- * 7. Preguntas. Fondo papel; hueso en cada pregunta; gesto: meneo al abrir.
- * Acordeón nativo (<details>): se abre y se cierra aunque falle el JavaScript.
+ * 7. Preguntas. Fondo papel con el patrón en violeta.
+ * Cada pregunta es una tarjeta sticker con un hueso; abajo (al costado en escritorio), el cocker
+ * con un globo «?» sentado sobre la tarjeta para escribirle a Fati.
+ * Acordeón nativo (<details name>): se abre y se cierra aunque falle el JavaScript, y abre una a la vez.
+ * Gesto de la sección: el hueso se menea al abrir la pregunta.
  */
 @Component({
   selector: 'app-preguntas',
-  imports: [BotonWhatsApp],
-  template: `
-    <section id="preguntas" class="seccion preguntas" aria-labelledby="preguntas-titulo">
-      <div class="contenedor">
-        <h2 id="preguntas-titulo" class="titulo-seccion">{{ contenido.titulo }}</h2>
-        @for (item of contenido.lista; track item.pregunta) {
-          <details>
-            <summary>{{ item.pregunta }}</summary>
-            <p>{{ item.respuesta }}</p>
-          </details>
-        }
-        <p>¿Te quedó otra duda?</p>
-        <app-boton-whatsapp origen="preguntas" texto="Preguntale a Fati" variante="claro" />
-      </div>
-    </section>
-  `,
-  styles: `
-    .preguntas {
-      background: var(--papel);
-    }
-    summary {
-      min-height: var(--tactil);
-      padding-block: 10px;
-      font: 700 var(--fs-h3) / 1.2 var(--f-titulo);
-      cursor: pointer;
-    }
-  `,
+  imports: [NgOptimizedImage, BotonWhatsApp, Revelar],
+  templateUrl: './preguntas.html',
+  styleUrl: './preguntas.css',
 })
 export class SeccionPreguntas {
   protected readonly contenido = SITE_CONTENT.preguntas;
+  protected readonly destello =
+    'M0 -14 C2 -4 4 -2 14 0 C4 2 2 4 0 14 C-2 4 -4 2 -14 0 C-4 -2 -2 -4 0 -14Z';
 }

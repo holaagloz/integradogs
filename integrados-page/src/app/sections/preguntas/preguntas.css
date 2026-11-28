@@ -1,0 +1,279 @@
+/* ===== Preguntas ===== */
+.preguntas {
+  --pc: var(--violeta);
+  --po: 0.06;
+  --pt: 380px;
+  overflow: clip;
+  background: var(--papel);
+}
+
+.preguntas__grid {
+  display: grid;
+  grid-template-areas:
+    'cabeza'
+    'lista'
+    'duda';
+  gap: clamp(40px, 7vw, 56px);
+}
+.preguntas__cabeza {
+  grid-area: cabeza;
+  margin: 0;
+}
+.preguntas__cabeza em {
+  padding: 0 0.12em;
+  border-radius: 10px;
+  background: var(--amarillo);
+  font-style: normal;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ----- Las preguntas: tarjetas sticker con un hueso ----- */
+.preguntas__lista {
+  grid-area: lista;
+  display: grid;
+  gap: 16px;
+}
+.pregunta {
+  --chip: 46px;
+  border: var(--trazo);
+  border-radius: var(--r-lg);
+  background: var(--blanco);
+  box-shadow: 0 5px 0 var(--tinta);
+  transition:
+    translate 0.16s var(--ease-salida),
+    box-shadow 0.16s var(--ease-salida);
+}
+.pregunta:not([open]):hover {
+  translate: 0 -2px;
+  box-shadow: 0 7px 0 var(--tinta);
+}
+.pregunta summary {
+  display: grid;
+  grid-template-columns: var(--chip) minmax(0, 1fr) 34px;
+  gap: 14px;
+  align-items: center;
+  min-height: var(--tactil);
+  padding: 12px 14px;
+  border-radius: calc(var(--r-lg) - 3px);
+  font: 800 clamp(1.05rem, 0.98rem + 0.4vw, 1.25rem) / 1.25 var(--f-titulo);
+  letter-spacing: -0.01em;
+  list-style: none;
+  cursor: pointer;
+}
+.pregunta summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Chip con el hueso; cada pregunta en otro color de la marca */
+.pregunta__hueso {
+  display: grid;
+  place-items: center;
+  width: var(--chip);
+  height: var(--chip);
+  border: var(--trazo);
+  border-radius: 14px;
+  background: var(--magenta);
+  box-shadow: 0 3px 0 var(--tinta);
+  rotate: -4deg;
+}
+.pregunta:nth-child(4n + 2) .pregunta__hueso {
+  background: var(--celeste);
+  rotate: 3deg;
+}
+.pregunta:nth-child(4n + 3) .pregunta__hueso {
+  background: var(--amarillo);
+  rotate: -2deg;
+}
+.pregunta:nth-child(4n + 4) .pregunta__hueso {
+  background: var(--coral);
+  rotate: 5deg;
+}
+.pregunta__hueso .pinta {
+  --c: var(--tinta);
+  width: 72%;
+  rotate: -24deg;
+}
+
+/* Más / menos: la raya vertical se acuesta al abrir */
+.pregunta__signo {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--tinta);
+}
+.pregunta__signo::before,
+.pregunta__signo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 14px;
+  height: 3px;
+  margin: auto;
+  border-radius: 2px;
+  background: var(--amarillo);
+  transition: rotate 0.3s var(--ease-salida);
+}
+.pregunta__signo::after {
+  rotate: 90deg;
+}
+.pregunta[open] .pregunta__signo::after {
+  rotate: 0deg;
+}
+
+.pregunta__respuesta {
+  margin: 0;
+  padding: 0 18px 18px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+/* ----- La duda: el cocker sentado sobre la tarjeta ----- */
+.duda {
+  grid-area: duda;
+  width: min(100%, 460px);
+}
+.duda__cocker {
+  position: relative;
+  z-index: 2;
+  width: clamp(120px, 32vw, 150px);
+  margin: 0 28px -14px auto;
+}
+.duda__cocker img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.duda__globo {
+  position: absolute;
+  right: 88%;
+  top: -2%;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: var(--trazo);
+  border-radius: 50%;
+  background: var(--blanco);
+  box-shadow: 0 4px 0 var(--tinta);
+  color: var(--magenta-texto);
+  font: 800 2rem/1 var(--f-titulo);
+  rotate: -8deg;
+}
+/* Colita del globo, hacia el cocker */
+.duda__globo::after {
+  content: '';
+  position: absolute;
+  right: -7px;
+  bottom: 4px;
+  width: 14px;
+  height: 14px;
+  border: var(--trazo);
+  border-width: 0 2.5px 2.5px 0;
+  border-radius: 0 0 4px 0;
+  background: var(--blanco);
+  rotate: -20deg;
+}
+.duda__hoja {
+  z-index: 1;
+  background: var(--amarillo);
+}
+.duda__hoja h3 {
+  margin-bottom: 8px;
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+}
+.duda__hoja p {
+  margin-bottom: 20px;
+}
+
+/* ----- Tableta ----- */
+@media (min-width: 600px) {
+  .pregunta {
+    --chip: 52px;
+  }
+  .pregunta summary {
+    gap: 16px;
+    padding: 14px 18px;
+  }
+  /* La respuesta alineada con el texto de la pregunta */
+  .pregunta__respuesta {
+    padding: 0 24px 22px calc(18px + var(--chip) + 16px);
+  }
+}
+
+/* ----- Escritorio ----- */
+@media (min-width: 900px) {
+  .preguntas__grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'cabeza lista'
+      'duda lista';
+    column-gap: 72px;
+    row-gap: 48px;
+  }
+  .duda {
+    align-self: start;
+  }
+  .duda__hoja {
+    rotate: -1.2deg;
+  }
+}
+
+/* ----- Gesto: el hueso se menea al abrir ----- */
+@media (prefers-reduced-motion: no-preference) {
+  .pregunta[open] .pregunta__hueso .pinta {
+    animation: meneo 0.7s ease-in-out;
+  }
+  :host-context(.js) .duda__globo {
+    animation: duda 3.2s ease-in-out infinite;
+  }
+
+  /* Abre y cierra con altura animada donde el navegador lo permite */
+  @supports (interpolate-size: allow-keywords) {
+    .pregunta {
+      interpolate-size: allow-keywords;
+    }
+    .pregunta::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      transition:
+        block-size 0.35s var(--ease-salida),
+        content-visibility 0.35s allow-discrete;
+    }
+    .pregunta[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+@keyframes meneo {
+  0%,
+  100% {
+    rotate: -24deg;
+  }
+  20% {
+    rotate: 6deg;
+  }
+  40% {
+    rotate: -46deg;
+  }
+  60% {
+    rotate: -4deg;
+  }
+  80% {
+    rotate: -32deg;
+  }
+}
+/* El globo se inclina como quien duda */
+@keyframes duda {
+  0%,
+  100% {
+    rotate: -8deg;
+    translate: 0 0;
+  }
+  50% {
+    rotate: 8deg;
+    translate: 0 -5px;
+  }
+}

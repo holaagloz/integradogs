@@ -208,7 +208,14 @@ export interface Pregunta {
 
 export interface Preguntas {
   readonly titulo: string;
+  readonly titular: Titular;
   readonly lista: readonly Pregunta[];
+  /** Tarjeta para quien no encontró su respuesta en la lista. */
+  readonly duda: {
+    readonly titulo: string;
+    readonly texto: string;
+    readonly boton: string;
+  };
 }
 
 export interface ContenidoContacto {

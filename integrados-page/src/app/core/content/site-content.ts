@@ -314,6 +314,7 @@ export const SITE_CONTENT: SiteContent = {
 
   preguntas: {
     titulo: 'Preguntas',
+    titular: { texto: 'Lo que más me', resalte: 'preguntan.' },
     // Respuestas de la destacada "Q&A" de Instagram.
     lista: [
       {
@@ -345,6 +346,11 @@ export const SITE_CONTENT: SiteContent = {
         respuesta: 'Sí. La caminata con correa es uno de los objetivos del curso.',
       },
     ],
+    duda: {
+      titulo: '¿Te quedó otra duda?',
+      texto: 'Escribime y te respondo por WhatsApp.',
+      boton: 'Preguntale a Fati',
+    },
   },
 
   contactoSeccion: {

@@ -63,6 +63,7 @@ herramientas/
 - **Piezas comunes del libro 1** en `styles.css`: `.cabeza` (ceja oscura con destello y título grande) y `.hoja` (papel con borde de tinta y sombra sólida).
 - **Curso grupal:** ficha de papel con calendario, datos, precio con corte de boleto y botón; «Así funciona» como rastro de huellas que se estampan; «Lo que aprende» con estrellas que destellan. Los pasos se arman con los datos de `curso` (reserva, requisito, duración, grupo y cierre), sin repetir cifras a mano.
 - **Cómo trabajo:** frase de Fátima con «comprendidos.» resaltado en amarillo; hoja con los pilares y el busto celeste asomado detrás, con un corazón que late (gesto de la sección).
+- **Preguntas:** acordeón nativo (`<details name>`): funciona sin JavaScript y abre una pregunta a la vez; la primera viene abierta. Cada pregunta es una tarjeta sticker con un hueso que se menea al abrir (gesto de la sección). Al lado, el cocker celeste con un globo «?» sentado sobre la tarjeta amarilla para escribirle a Fati. La altura se anima solo en navegadores con `interpolate-size`.
 - **Presupuesto de estilos por componente:** subido a 16 kB de aviso y 24 kB de error. La portada mide unos 13 kB.
 
 ## Por validar
@@ -85,6 +86,7 @@ herramientas/
 16. Pies de foto: «Teacher Fati y Cory», «Mini Fátima y Reina», «Certificada por DISCAN», y en el álbum «El logro se celebra», «Nuestros Embajadogs», «Con cariño» y «Toda la familia aprende».
 17. Graduados: titular «Perros felices, familias orgullosas.» (del libro 1), la frase de debajo y el título «Cuadro de honor».
 18. Sello oficial (la huella) estampado sobre su foto, como sticker redondo.
+19. Preguntas: titular «Lo que más me preguntan.» y la tarjeta «¿Te quedó otra duda? Escribime y te respondo por WhatsApp.».
 
 ## Pendientes
 
