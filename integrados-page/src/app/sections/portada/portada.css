@@ -1,0 +1,847 @@
+/* ===== Portada (composición del libro de marca 1) ===== */
+:host {
+  display: block;
+}
+.portada {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: calc(var(--menu-alto) + 22px) var(--gutter) 40px;
+  background: var(--violeta);
+  color: var(--blanco);
+}
+
+/* Aurora oficial en su propia capa: se mueve con transform, que no repinta. */
+.portada__aurora {
+  position: absolute;
+  inset: -8%;
+  z-index: -3;
+  background: url(/img/fondos/aurora-1200.webp) 12% 40% / cover;
+}
+/* Velo del libro 1: oscurece arriba (menú) y abajo, deja ver la aurora en el centro. */
+.portada::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgb(76 50 153 / 0.42) 0%,
+    rgb(76 50 153 / 0.16) 45%,
+    rgb(76 50 153 / 0.08) 70%,
+    rgb(76 50 153 / 0.32) 100%
+  );
+}
+/* Grano de la marca. */
+.portada::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* ----- Garabatos de fondo (íconos oficiales) ----- */
+.portada__garabatos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.garabato {
+  --c: var(--blanco);
+  position: absolute;
+  opacity: 0.9;
+}
+.d1 { left: 46%; top: 9.5%; width: 22px; --f: 6s; }
+.d2 { right: 27%; top: 12.5%; width: 24px; --f: 8s; --fd: -2s; }
+.d3 { right: 5%; top: 11%; width: 28px; --f: 7s; --fd: -4s; }
+.d4 { left: 5%; bottom: 3%; width: 28px; --f: 9s; --fd: -1s; }
+.d5 { left: 30%; bottom: 3%; width: 46px; --f: 7.5s; --fd: -3s; }
+.d6 { right: 6%; bottom: 2.5%; width: 28px; --f: 6.5s; --fd: -5s; }
+.d7 { right: 30%; bottom: 3.5%; width: 24px; --f: 8.5s; }
+.d8 { left: 33%; top: 12%; width: 18px; --c: var(--amarillo); opacity: 1; --f: 5.5s; --fd: -2s; }
+.d9,
+.d10,
+.d11,
+.d12 {
+  display: none;
+}
+
+/* ----- Retícula. Celular: ceja y título a lo ancho; debajo, texto y botón a la izquierda
+   y la escena (sello y cocker) a la derecha. ----- */
+.portada__marco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+  grid-template-areas:
+    'ceja ceja'
+    'titulo titulo'
+    'bajada escena'
+    'acciones escena';
+  column-gap: 12px;
+  align-items: start;
+  width: min(100%, var(--ancho));
+  margin-inline: auto;
+}
+
+.portada__ceja {
+  grid-area: ceja;
+  position: relative;
+  z-index: 3;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 clamp(12px, 2.2vh, 20px);
+  padding: 8px 13px 6px;
+  border-radius: var(--r-pill);
+  background: var(--tinta);
+  color: var(--amarillo);
+  font: 800 0.7rem/1.2 var(--f-titulo);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.portada__ceja svg {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+
+/* Título: «Educar desde el» y, debajo, la última palabra gigante con contorno de tinta. */
+.titulo {
+  grid-area: titulo;
+  position: relative;
+  z-index: 3;
+  margin: 0 0 clamp(16px, 2.8vh, 26px);
+  color: var(--blanco);
+  text-wrap: initial;
+}
+.titulo__linea {
+  display: block;
+  font-size: clamp(2.3rem, 10.6vw, 5.4rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-shadow: 0 3px 0 rgb(38 27 17 / 0.35);
+}
+.palabra {
+  display: inline-block;
+}
+.palabra--acento {
+  position: relative;
+}
+/* El destello amarillo se posa sobre el final de la línea */
+.acento {
+  position: absolute;
+  right: -0.12em;
+  bottom: 0.8em;
+  width: 0.5em;
+  height: 0.5em;
+  overflow: visible;
+}
+.acento path {
+  fill: var(--amarillo);
+  stroke: var(--tinta);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.gigante {
+  display: block;
+  margin: 2px 0 0 -0.04em;
+  font-family: var(--f-titulo);
+  font-size: clamp(4.4rem, 26vw, 15rem);
+  font-weight: 900;
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.letra {
+  display: inline-block;
+  color: var(--blanco);
+  -webkit-text-stroke: 0.028em var(--tinta);
+  paint-order: stroke fill;
+  text-shadow: 0 0.055em 0 var(--tinta);
+  transform-origin: 50% 100%;
+}
+
+.portada__bajada {
+  grid-area: bajada;
+  position: relative;
+  z-index: 3;
+  margin: 0 0 16px;
+  font: 600 clamp(0.95rem, 0.84rem + 0.55vw, 1.22rem) / 1.42 var(--f-sub);
+  text-shadow: 0 1px 0 rgb(38 27 17 / 0.4);
+}
+
+.portada__acciones {
+  grid-area: acciones;
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  align-content: start;
+}
+/* En celular el botón comparte fila con la escena: más compacto */
+.portada__acciones ::ng-deep .boton {
+  min-height: 50px;
+  gap: 8px;
+  padding: 0 16px 0 5px;
+  font-size: clamp(0.9rem, 0.8rem + 0.5vw, 1rem);
+}
+.portada__acciones ::ng-deep .boton__icono {
+  width: 38px;
+  height: 38px;
+}
+.portada__acciones ::ng-deep .boton__icono svg {
+  width: 21px;
+  height: 21px;
+}
+.portada__dato {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 30ch;
+  margin: 0;
+  font: 600 clamp(0.8rem, 0.72rem + 0.4vw, 0.95rem) / 1.35 var(--f-texto);
+  text-shadow: 0 1px 0 rgb(38 27 17 / 0.4);
+}
+.portada__dato svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* ----- La escena ----- */
+.portada__escena {
+  grid-area: escena;
+  position: relative;
+  z-index: 1;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.portada__sello {
+  display: block;
+  align-self: flex-start;
+  width: min(62%, 100px);
+  margin-bottom: -10px;
+  border-radius: 50%;
+  rotate: -8deg;
+  /* La sombra va en el enlace y no en el sello, para que no gire con él */
+  filter: drop-shadow(0 5px 0 rgb(38 27 17 / 0.85));
+}
+.sello {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.sello__fondo {
+  fill: var(--amarillo);
+  stroke: var(--tinta);
+  stroke-width: 3.5;
+}
+.sello__centro {
+  fill: var(--violeta);
+  stroke: var(--tinta);
+  stroke-width: 3;
+}
+.sello__texto {
+  fill: var(--tinta);
+  font: 800 13px var(--f-titulo);
+  letter-spacing: 1.2px;
+}
+.sello__estrella {
+  fill: var(--amarillo);
+  stroke: var(--tinta);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+/* El cocker oficial por capas. Las capas vacías sostienen un movimiento cada una:
+   salto (horizontal), arco (vertical y giro), aterriza (apachurrón) y respira. */
+.cocker {
+  position: relative;
+  width: min(100%, 240px);
+  aspect-ratio: 859 / 1000;
+  pointer-events: none;
+}
+.cocker__salto,
+.cocker__arco,
+.cocker__aterriza,
+.cocker__respira {
+  position: absolute;
+  inset: 0;
+}
+.cocker__aterriza,
+.cocker__respira {
+  transform-origin: 50% 100%;
+}
+.cocker__respira img,
+.cocker__extras {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+}
+.cocker__extras {
+  overflow: visible;
+}
+.cocker__collar {
+  fill: var(--violeta);
+}
+.cocker__placa,
+.cocker__placa-fiesta {
+  transform-box: view-box;
+  transform-origin: 226px 466px; /* la argolla */
+}
+.cocker__argolla {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 4;
+}
+.cocker__medalla {
+  fill: var(--amarillo);
+  stroke: var(--tinta);
+  stroke-width: 4;
+}
+/* Párpados del mismo tono de su cara: cerrados solo durante el parpadeo */
+.cocker__parpado {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  scale: 1 0;
+}
+.cocker__parpado ellipse {
+  fill: #e48cc1;
+}
+.cocker__parpado path {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.cocker__destello {
+  position: absolute;
+  display: block;
+}
+.cocker__destello-fiesta {
+  display: block;
+}
+.cocker__destello img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ----- La correa: de la placa del collar al botón ----- */
+.correa {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.correa path {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.correa .correa__brillo {
+  stroke: var(--magenta);
+  stroke-width: 2;
+  stroke-dasharray: 2 9;
+}
+
+/* ----- Tableta ----- */
+@media (min-width: 600px) and (max-width: 899px) {
+  .portada__marco {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+    column-gap: 24px;
+  }
+  .portada__ceja {
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+  }
+  .portada__escena {
+    align-items: flex-end;
+  }
+  .portada__sello {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: clamp(96px, 15vw, 120px);
+    margin: 0;
+  }
+  .cocker {
+    width: min(74%, 260px);
+  }
+}
+
+/* ----- Escritorio: dos columnas. Izquierda: ceja, título, texto y botón. Derecha: la escena.
+   --gig es el tamaño de la palabra gigante y sale del menor de dos topes, para que nunca se corte:
+   · a lo ancho: la columna izquierda (58 % del espacio) entre los ~3,2 em que mide «vínculo.»;
+   · a lo alto: la pantalla menos menú, márgenes, texto y botón (~450 px), entre 1,28 em. ----- */
+@media (min-width: 900px) {
+  .portada {
+    --gig: clamp(
+      7rem,
+      min(
+        (min(100vw - 2 * var(--gutter), var(--ancho)) - 56px) * 0.58 / 3.2,
+        (max(100svh, 640px) - 450px) / 1.28
+      ),
+      14rem
+    );
+    min-height: max(100svh, 640px);
+    padding: calc(var(--menu-alto) + 28px) var(--gutter) 40px;
+  }
+  .portada__aurora {
+    background-image: url(/img/fondos/aurora-2400.webp);
+    background-position: 20% 45%;
+  }
+  .portada__marco {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-areas:
+      'ceja escena'
+      'titulo escena'
+      'bajada escena'
+      'acciones escena';
+    column-gap: 56px;
+    align-content: center;
+  }
+  .portada__ceja {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    padding: 9px 15px 7px;
+  }
+  .titulo__linea {
+    font-size: calc(var(--gig) * 0.4);
+  }
+  .gigante {
+    font-size: var(--gig);
+  }
+  .portada__bajada {
+    max-width: 40ch;
+    margin-bottom: clamp(18px, 2.8vh, 28px);
+  }
+  .portada__acciones ::ng-deep .boton {
+    min-height: 58px;
+    gap: 12px;
+    padding: 0 26px 0 7px;
+    font-size: 1.08rem;
+  }
+  .portada__acciones ::ng-deep .boton__icono {
+    width: 42px;
+    height: 42px;
+  }
+  .portada__acciones ::ng-deep .boton__icono svg {
+    width: 24px;
+    height: 24px;
+  }
+  .portada__escena {
+    align-items: flex-end;
+  }
+  .portada__sello {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: clamp(116px, calc(var(--gig) * 0.7), 160px);
+    margin: 0;
+  }
+  .cocker {
+    width: auto;
+    height: calc(var(--gig) * 1.3 + 190px);
+    max-width: 100%;
+  }
+
+  .d1 { left: 47%; top: 8%; width: 30px; }
+  .d2 { left: 52%; top: 24%; width: 30px; }
+  .d3 { right: 2.2%; top: 56%; width: 40px; }
+  .d4 { left: 52%; bottom: 7%; width: 36px; }
+  .d5 { left: 34%; bottom: 4%; width: 64px; }
+  .d6 { right: 2.6%; bottom: 5%; width: 38px; }
+  .d7 { right: auto; left: 72%; top: 9%; width: 30px; }
+  .d8 { left: 54.5%; top: 40%; width: 22px; }
+  .d9,
+  .d10,
+  .d11,
+  .d12 {
+    display: block;
+  }
+  .d9 { right: 8%; top: 10%; width: 34px; --f: 7s; --fd: -3s; }
+  .d10 { left: 36%; top: 9.5%; width: 28px; --f: 6s; --fd: -1s; }
+  .d11 { left: 57.5%; bottom: 17%; width: 18px; --c: var(--amarillo); opacity: 1; --f: 5s; }
+  .d12 { left: 44%; bottom: 12%; width: 24px; --c: var(--celeste); --f: 8s; --fd: -4s; }
+}
+
+/* ===== Coreografía (solo con JS y sin «Reducir movimiento») =====
+   Orden: ceja y garabatos → título → el cocker salta → destello del título → texto →
+   destellos del cocker → la correa se dibuja → sello → botón → dato. Luego, vida propia. */
+@media (prefers-reduced-motion: no-preference) {
+  :host-context(.js) .portada__aurora {
+    animation: aurora 18s var(--ease-suave) infinite alternate;
+  }
+  :host-context(.js) .portada__ceja {
+    transform-origin: 0 50%;
+    animation: pop 0.5s var(--ease-rebote) 0.05s both;
+  }
+  :host-context(.js) .garabato {
+    animation:
+      garabato 0.6s cubic-bezier(0.34, 1.9, 0.64, 1) calc(0.1s + var(--i) * 0.07s) both,
+      flotar var(--f, 7s) ease-in-out var(--fd, 0s) infinite alternate;
+  }
+  :host-context(.js) .palabra {
+    animation: palabra 0.8s cubic-bezier(0.34, 1.5, 0.64, 1) calc(0.15s + var(--i) * 0.07s) both;
+  }
+  :host-context(.js) .palabra:nth-child(even) {
+    --giro: 6deg;
+  }
+  :host-context(.js) .letra {
+    animation: letra 0.6s cubic-bezier(0.34, 1.9, 0.64, 1) calc(0.35s + var(--i) * 0.055s) both;
+  }
+  :host-context(.js) .acento {
+    animation: cae 0.9s linear 1.2s both;
+  }
+  :host-context(.js) .portada__bajada {
+    animation: sube var(--t-base) var(--ease-salida) 1.55s both;
+  }
+
+  /* El salto: entra por la derecha en arco, aterriza, se apachurra y rebota */
+  :host-context(.js) .cocker__salto {
+    animation: salto-x 0.62s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.85s both;
+  }
+  :host-context(.js) .cocker__arco {
+    animation: salto-y 0.62s linear 0.85s both;
+  }
+  :host-context(.js) .cocker__aterriza {
+    animation: aterriza 0.7s ease-out 1.47s both;
+  }
+  :host-context(.js) .cocker__respira {
+    animation: respira 3.2s ease-in-out 2.4s infinite alternate;
+  }
+  :host-context(.js) .cocker__destello {
+    animation: destello 0.5s cubic-bezier(0.34, 1.9, 0.64, 1) calc(1.75s + var(--i) * 0.09s) both;
+  }
+  :host-context(.js) .cocker__destello img {
+    animation: titila calc(2.2s + var(--i) * 0.37s) ease-in-out calc(2.6s + var(--i) * 0.21s)
+      infinite;
+  }
+  :host-context(.js) .cocker__parpado {
+    animation: parpadeo 5.2s linear 3s infinite;
+  }
+  :host-context(.js) .cocker__placa {
+    animation: columpio 6s ease-out 2.6s infinite;
+  }
+
+  /* La correa se dibuja desde la placa hasta el botón */
+  :host-context(.js) .correa__linea {
+    stroke-dasharray: 1;
+    animation: dibuja 0.85s var(--ease-suave) 1.8s both;
+  }
+  :host-context(.js) .correa .correa__brillo {
+    animation: aparece 0.4s linear 2.5s both;
+  }
+
+  :host-context(.js) .portada__sello {
+    animation: sello 0.7s cubic-bezier(0.34, 2, 0.64, 1) 2.2s both;
+  }
+  :host-context(.js) .sello {
+    animation: girar 18s linear infinite;
+  }
+  :host-context(.js) .portada__cta {
+    animation: boton 0.6s cubic-bezier(0.34, 2.2, 0.64, 1) 2.45s both;
+  }
+  :host-context(.js) .portada__dato {
+    animation: sube 0.5s var(--ease-salida) 2.6s both;
+  }
+
+  /* Con mouse cerca del botón: los destellos y la placa festejan */
+  .festeja .cocker__destello-fiesta {
+    animation: fiesta 0.9s cubic-bezier(0.34, 1.6, 0.64, 1) calc(var(--i) * 0.06s) both;
+  }
+  .festeja .cocker__placa-fiesta {
+    animation: columpio-fiesta 1.2s ease-out both;
+  }
+
+  /* Un toque salta la entrada; la vida propia sigue */
+  .firma-saltada .portada__ceja,
+  .firma-saltada .palabra,
+  .firma-saltada .letra,
+  .firma-saltada .acento,
+  .firma-saltada .portada__bajada,
+  .firma-saltada .cocker__salto,
+  .firma-saltada .cocker__arco,
+  .firma-saltada .cocker__aterriza,
+  .firma-saltada .cocker__destello,
+  .firma-saltada .correa__linea,
+  .firma-saltada .correa__brillo,
+  .firma-saltada .portada__sello,
+  .firma-saltada .portada__cta,
+  .firma-saltada .portada__dato {
+    animation: none !important;
+  }
+  .firma-saltada .garabato {
+    animation: flotar var(--f, 7s) ease-in-out var(--fd, 0s) infinite alternate !important;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes garabato {
+  from {
+    opacity: 0;
+    scale: 0;
+    rotate: -50deg;
+  }
+}
+@keyframes flotar {
+  from {
+    translate: 0 -5px;
+  }
+  to {
+    translate: 0 6px;
+  }
+}
+@keyframes palabra {
+  from {
+    opacity: 0;
+    translate: 0 60%;
+    rotate: var(--giro, -7deg);
+  }
+}
+@keyframes letra {
+  from {
+    opacity: 0;
+    translate: 0 70%;
+    scale: 1 0.4;
+  }
+}
+/* Cae desde arriba girando y rebota al posarse */
+@keyframes cae {
+  0% {
+    opacity: 0;
+    translate: 0 -150px;
+    rotate: -200deg;
+    scale: 0.5;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    translate: 0 0;
+    rotate: -20deg;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+  }
+  72% {
+    translate: 0 -16px;
+    rotate: -8deg;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  86% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+  }
+  93% {
+    translate: 0 -4px;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+@keyframes sube {
+  from {
+    opacity: 0;
+    translate: 0 var(--recorrido);
+  }
+}
+@keyframes salto-x {
+  0% {
+    opacity: 0;
+    translate: 140% 0;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+/* Sube rápido y baja acelerando: el arco del salto */
+@keyframes salto-y {
+  0% {
+    translate: 0 -20%;
+    rotate: 16deg;
+    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  45% {
+    translate: 0 -62%;
+    rotate: 6deg;
+    animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
+  }
+  100% {
+    translate: 0 0;
+    rotate: -4deg;
+  }
+}
+@keyframes aterriza {
+  0% {
+    scale: 1 1;
+    rotate: -4deg;
+  }
+  12% {
+    scale: 1.08 0.86;
+    rotate: 0deg;
+  }
+  38% {
+    scale: 0.96 1.06;
+  }
+  58% {
+    scale: 1.02 0.98;
+  }
+  78% {
+    scale: 0.995 1.006;
+  }
+  100% {
+    scale: 1 1;
+    rotate: 0deg;
+  }
+}
+@keyframes respira {
+  to {
+    scale: 1 1.012;
+  }
+}
+@keyframes destello {
+  from {
+    opacity: 0;
+    scale: 0;
+    rotate: -90deg;
+  }
+}
+@keyframes titila {
+  0%,
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+  50% {
+    scale: 0.72;
+    rotate: 10deg;
+  }
+}
+/* Abre, cierra y abre en una décima de segundo; el resto del ciclo, abierto */
+@keyframes parpadeo {
+  0%,
+  93%,
+  100% {
+    scale: 1 0;
+  }
+  95.5% {
+    scale: 1 1;
+  }
+}
+@keyframes columpio {
+  0%,
+  78%,
+  100% {
+    rotate: 0deg;
+  }
+  83% {
+    rotate: 14deg;
+  }
+  89% {
+    rotate: -9deg;
+  }
+  94% {
+    rotate: 4deg;
+  }
+}
+@keyframes columpio-fiesta {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  20% {
+    rotate: 22deg;
+  }
+  45% {
+    rotate: -16deg;
+  }
+  70% {
+    rotate: 8deg;
+  }
+  85% {
+    rotate: -3deg;
+  }
+}
+@keyframes fiesta {
+  0%,
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+  40% {
+    scale: 1.35;
+    rotate: 24deg;
+  }
+}
+@keyframes dibuja {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sello {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.3);
+  }
+}
+@keyframes girar {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes boton {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    translate: 0 14px;
+  }
+}
+@keyframes aurora {
+  to {
+    transform: translate3d(-3%, 2%, 0) scale(1.06);
+  }
+}

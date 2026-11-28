@@ -1,0 +1,212 @@
+/**
+ * Tipos del contenido del sitio.
+ *
+ * Regla del proyecto: ningún dato del negocio se inventa. Lo que falta confirmar
+ * se declara como `Pendiente` y se pinta como marcador amarillo `[ASÍ]`, para que
+ * se vea en la página y no se publique por descuido.
+ */
+
+/** Dato que falta confirmar con la clienta. `etiqueta` es el texto del marcador. */
+export interface Pendiente {
+  readonly pendiente: string;
+}
+
+/** Un valor confirmado o un marcador de pendiente. */
+export type Dato<T = string> = T | Pendiente;
+
+export function pendiente(etiqueta: string): Pendiente {
+  return { pendiente: etiqueta };
+}
+
+export function esPendiente(valor: unknown): valor is Pendiente {
+  return typeof valor === 'object' && valor !== null && 'pendiente' in valor;
+}
+
+/** Texto del marcador si el dato está pendiente; `null` si ya está confirmado. */
+export function etiquetaPendiente(valor: Dato<unknown>): string | null {
+  return esPendiente(valor) ? valor.pendiente : null;
+}
+
+/** De dónde sale un dato y cuándo se revisó. Toda cifra publicada lo lleva a la vista. */
+export interface Fuente {
+  readonly origen: string;
+  /** Fecha de revisión en formato ISO (AAAA-MM-DD). */
+  readonly fecha: string;
+}
+
+export interface Cifra {
+  /** Lo que se muestra grande, por ejemplo "+170". */
+  readonly valor: string;
+  readonly texto: string;
+  readonly fuente: Fuente;
+}
+
+export interface Imagen {
+  /** Ruta servida desde `public/`, sin la barra inicial. */
+  readonly src: string;
+  readonly alt: string;
+  readonly ancho: number;
+  readonly alto: number;
+}
+
+/** Lugar de la página desde donde se escribe. Cada uno lleva su propio mensaje de WhatsApp. */
+export type OrigenWhatsApp =
+  'menu' | 'portada' | 'curso' | 'domicilio' | 'preguntas' | 'contacto' | 'barra';
+
+/** Identificador de cada sección; también es el `id` del ancla en la página. */
+export type SeccionId =
+  'curso' | 'como-trabajo' | 'teacher-fati' | 'graduados' | 'domicilio' | 'preguntas' | 'contacto';
+
+export interface EnlaceMenu {
+  readonly seccion: SeccionId;
+  readonly texto: string;
+}
+
+export interface Marca {
+  readonly nombre: string;
+  readonly lema: string;
+  readonly instructora: string;
+  readonly apodo: string;
+  readonly instagram: { readonly usuario: string; readonly url: string };
+}
+
+export interface Sitio {
+  /** Dominio sin protocolo. Se usa en canonical, Open Graph y sitemap. */
+  readonly dominio: Dato;
+  readonly titulo: string;
+  readonly descripcion: string;
+  readonly idioma: string;
+}
+
+export interface Contacto {
+  readonly whatsapp: {
+    /** Solo dígitos con código de país, como lo pide wa.me. */
+    readonly numero: string;
+    /** Como se lee en pantalla. */
+    readonly visible: string;
+    readonly titular: string;
+  };
+  readonly correo: Dato;
+  readonly instagramPersonal: { readonly usuario: string; readonly url: string };
+  readonly zona: string;
+  readonly horarioAtencion: Dato;
+}
+
+export interface Llamado {
+  /** Verbo único del botón principal en toda la página. */
+  readonly principal: string;
+  readonly mensajes: Readonly<Record<OrigenWhatsApp, string>>;
+}
+
+export interface Precio {
+  /** Monto en colones enteros (₡ no usa decimales en la práctica). */
+  readonly colones: number;
+  readonly detalle: string;
+}
+
+export interface CursoGrupal {
+  readonly titulo: string;
+  readonly nombre: string;
+  readonly inicio: { readonly fecha: string; readonly texto: string };
+  readonly horario: string;
+  readonly duracion: string;
+  readonly lugar: string;
+  readonly precios: readonly Precio[];
+  readonly reserva: { readonly porcentaje: number; readonly colones: number };
+  readonly grupo: string;
+  readonly cupos: number;
+  readonly requisito: string;
+  readonly edades: string;
+  readonly aprende: readonly string[];
+  readonly cierre: string;
+  readonly guiaPecheras: Dato;
+  readonly fuente: Fuente;
+}
+
+export interface ComoTrabajo {
+  readonly titulo: string;
+  readonly manifiesto: readonly string[];
+  readonly noUsamos: readonly string[];
+  readonly pilares: readonly { readonly titulo: string; readonly texto: string }[];
+}
+
+export interface TeacherFati {
+  readonly titulo: string;
+  readonly foto: Dato<Imagen>;
+  readonly presentacion: Dato;
+  readonly certificacion: {
+    readonly curso: string;
+    readonly entidad: string;
+    readonly detalle: string;
+    readonly respaldo: string;
+    readonly imagen: Dato<Imagen>;
+  };
+  readonly distintivos: readonly string[];
+}
+
+export interface CasoGraduado {
+  readonly perro: string;
+  readonly descripcion: string;
+  readonly foto: Dato<Imagen>;
+}
+
+export interface Graduados {
+  readonly titulo: string;
+  readonly cifras: readonly Cifra[];
+  readonly casos: readonly CasoGraduado[];
+  readonly testimonio: Dato;
+  readonly permisoImagenes: Dato;
+}
+
+export interface Domicilio {
+  readonly titulo: string;
+  readonly descripcion: string;
+  readonly incluye: readonly string[];
+  readonly precio: Dato;
+  readonly zona: Dato;
+  readonly boton: string;
+}
+
+export interface Pregunta {
+  readonly pregunta: string;
+  readonly respuesta: string;
+}
+
+export interface Preguntas {
+  readonly titulo: string;
+  readonly lista: readonly Pregunta[];
+}
+
+export interface ContenidoContacto {
+  readonly titulo: string;
+  readonly texto: string;
+}
+
+export interface Portada {
+  /** Etiqueta corta sobre el titular. */
+  readonly ceja: string;
+  /** La última palabra se muestra gigante. */
+  readonly titular: string;
+  readonly bajada: string;
+  /** Sello giratorio de la escena: texto del anillo y descripción para lectores de pantalla. */
+  readonly sello: {
+    readonly anillo: string;
+    readonly descripcion: string;
+  };
+}
+
+export interface SiteContent {
+  readonly sitio: Sitio;
+  readonly marca: Marca;
+  readonly contacto: Contacto;
+  readonly llamado: Llamado;
+  readonly menu: readonly EnlaceMenu[];
+  readonly portada: Portada;
+  readonly curso: CursoGrupal;
+  readonly comoTrabajo: ComoTrabajo;
+  readonly teacherFati: TeacherFati;
+  readonly graduados: Graduados;
+  readonly domicilio: Domicilio;
+  readonly preguntas: Preguntas;
+  readonly contactoSeccion: ContenidoContacto;
+}

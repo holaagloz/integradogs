@@ -1,0 +1,153 @@
+<!-- ===== 1. Portada (inicio) ===== -->
+<!-- Orden (libro de marca 1): ceja, título con la última palabra gigante, texto, botón con su dato.
+     El sello y el cocker forman la escena: en celular a la derecha del texto y el botón; en escritorio,
+     a la derecha de todo. La correa une la placa del collar con el botón. -->
+<section
+  #seccion
+  class="portada"
+  aria-labelledby="portada-titulo"
+  [class.firma-saltada]="firmaSaltada()"
+  [class.festeja]="festeja()"
+  (pointerdown)="saltarFirma()"
+>
+  <div class="portada__aurora" aria-hidden="true"></div>
+
+  <!-- Garabatos de fondo: íconos oficiales -->
+  <div class="portada__garabatos" aria-hidden="true">
+    @for (g of garabatos; track g.clase) {
+      <span class="garabato pinta m-{{ g.icono }} {{ g.clase }}" [style.--i]="g.orden"></span>
+    }
+  </div>
+
+  <div class="portada__marco">
+    <p class="portada__ceja">
+      <svg viewBox="-15 -15 30 30" aria-hidden="true" focusable="false">
+        <path [attr.d]="destello" />
+      </svg>
+      {{ portada.ceja }}
+    </p>
+
+    <h1 id="portada-titulo" class="titulo">
+      <span class="titulo__linea">
+        @for (palabra of linea; track $index; let ultima = $last) {
+          <span class="palabra" [style.--i]="$index" [class.palabra--acento]="ultima"
+            >{{ palabra }}@if (ultima) {
+              <svg class="acento" viewBox="-17 -17 34 34" aria-hidden="true" focusable="false">
+                <path [attr.d]="destello" />
+              </svg>
+            }</span
+          >{{ ' ' }}
+        }
+      </span>
+      <span class="sr-only">{{ gigante }}</span>
+      <span class="gigante" aria-hidden="true">
+        @for (letra of letras; track $index) {
+          <span class="letra" [style.--i]="$index">{{ letra }}</span>
+        }
+      </span>
+    </h1>
+
+    <p class="portada__bajada">{{ portada.bajada }}</p>
+
+    <div class="portada__acciones" #acciones>
+      <div class="portada__cta" (pointerenter)="festejar($event)">
+        <app-boton-whatsapp origen="portada" />
+      </div>
+      <p class="portada__dato" #dato>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+          <circle cx="12" cy="10" r="2.4" />
+        </svg>
+        <span>{{ lugar }}</span>
+      </p>
+    </div>
+
+    <!-- La escena: el sello girando y el cocker oficial, que llega de un salto -->
+    <div class="portada__escena">
+      <a class="portada__sello" href="#teacher-fati" [attr.aria-label]="portada.sello.descripcion">
+        <svg class="sello" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="sello-circulo" d="M80,80 m-60,0 a60,60 0 1,1 120,0 a60,60 0 1,1 -120,0" />
+          </defs>
+          <circle cx="80" cy="80" r="76" class="sello__fondo" />
+          <circle cx="80" cy="80" r="47" class="sello__centro" />
+          <text class="sello__texto">
+            <textPath href="#sello-circulo" textLength="376" lengthAdjust="spacing">
+              {{ portada.sello.anillo }}
+            </textPath>
+          </text>
+          <path class="sello__estrella" transform="translate(80 80) scale(2.1)" [attr.d]="destello" />
+        </svg>
+      </a>
+
+      <div class="cocker" #cocker aria-hidden="true">
+        <div class="cocker__salto">
+          <div class="cocker__arco">
+            <div class="cocker__aterriza">
+              <div class="cocker__respira">
+                <img
+                  ngSrc="img/personaje/sentado-magenta-solo.webp"
+                  width="859"
+                  height="1000"
+                  alt=""
+                  priority
+                />
+                <!-- Agregados sobre la ilustración: collar con placa y párpados para parpadear -->
+                <svg class="cocker__extras" viewBox="0 0 859 1000" focusable="false">
+                  <path
+                    class="cocker__collar"
+                    d="M218 431 Q310 429 401 417 L419 447 Q312 459 205 463 Z"
+                  />
+                  <g class="cocker__placa">
+                    <g class="cocker__placa-fiesta">
+                      <circle class="cocker__argolla" [attr.cx]="argolla.x" [attr.cy]="argolla.y" r="7" />
+                      <circle
+                        class="cocker__medalla"
+                        [attr.cx]="argolla.x"
+                        [attr.cy]="argolla.y + 22"
+                        r="16"
+                      />
+                    </g>
+                  </g>
+                  <g class="cocker__parpado">
+                    <ellipse cx="221" cy="119" rx="17" ry="31" />
+                    <path d="M206 124 Q221 136 236 124" />
+                  </g>
+                  <g class="cocker__parpado cocker__parpado--2">
+                    <ellipse cx="313.5" cy="144" rx="18" ry="30" />
+                    <path d="M298 150 Q313 162 329 150" />
+                  </g>
+                </svg>
+              </div>
+              @for (d of destellos; track d.n) {
+                <span
+                  class="cocker__destello"
+                  [style.left]="d.izquierda"
+                  [style.top]="d.arriba"
+                  [style.width]="d.anchoPct"
+                  [style.--i]="d.orden"
+                >
+                  <i class="cocker__destello-fiesta">
+                    <img [ngSrc]="d.src" [width]="d.ancho" [height]="d.alto" alt="" />
+                  </i>
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Siempre presente para que su animación cuente desde que carga la página; el trazo llega con JS -->
+  <svg
+    class="correa"
+    [attr.viewBox]="correa() ? '0 0 ' + correa()!.ancho + ' ' + correa()!.alto : null"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path class="correa__linea" [attr.d]="correa()?.trazo ?? null" pathLength="1" />
+    <path class="correa__brillo" [attr.d]="correa()?.trazo ?? null" />
+  </svg>
+</section>
+<!-- ===== 1. Portada (fin) ===== -->

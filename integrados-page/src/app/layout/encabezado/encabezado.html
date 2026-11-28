@@ -1,0 +1,30 @@
+<header class="encabezado" [class.abierto]="abierto()">
+  <div class="contenedor encabezado__fila">
+    <a class="encabezado__logo" href="#contenido" (click)="cerrar()">
+      <span class="pinta m-logo" aria-hidden="true"></span>
+      <span class="sr-only">{{ marca.nombre }}, ir al inicio</span>
+    </a>
+
+    <button
+      type="button"
+      class="encabezado__alternar"
+      aria-controls="menu-secciones"
+      [attr.aria-expanded]="abierto()"
+      (click)="alternar()"
+    >
+      <span class="encabezado__icono" aria-hidden="true"></span>
+      {{ abierto() ? 'Cerrar' : 'Menú' }}
+    </button>
+
+    <nav id="menu-secciones" class="encabezado__nav" aria-label="Secciones">
+      <ul class="encabezado__menu">
+        @for (enlace of menu; track enlace.seccion) {
+          <li>
+            <a [href]="'#' + enlace.seccion" (click)="cerrar()">{{ enlace.texto }}</a>
+          </li>
+        }
+      </ul>
+      <app-boton-whatsapp class="encabezado__cta" origen="menu" tamano="chico" />
+    </nav>
+  </div>
+</header>

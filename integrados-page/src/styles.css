@@ -1,0 +1,410 @@
+/* =========================================================
+   IntegraDogs · Estilos globales
+   Fuente de verdad de los valores: libro-de-marca-2/css/libro2.css (:root).
+   Aquí viven solo los valores de la marca, la base y las piezas
+   que comparten varias secciones. Lo propio de cada sección va en su componente.
+   ========================================================= */
+
+/* ---------- Fuentes propias (variables, OFL) ----------
+   Cada familia en dos archivos: "latin" para el texto común y "latin-ext"
+   para el ₡ (U+20A1, dentro de U+20A0-20AB). Con unicode-range el navegador
+   baja latin-ext solo cuando la página usa uno de esos caracteres. */
+@font-face {
+  font-family: 'League Spartan';
+  src: url(/fonts/league-spartan-latin.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'League Spartan';
+  src: url(/fonts/league-spartan-latin-ext.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Quicksand';
+  src: url(/fonts/quicksand-latin.woff2) format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Quicksand';
+  src: url(/fonts/quicksand-latin-ext.woff2) format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url(/fonts/montserrat-latin.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url(/fonts/montserrat-latin-ext.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+/* ---------- Valores de la marca ---------- */
+:root {
+  /* Color oficial (BrandBoard) */
+  --magenta: #ed4a9b;
+  --amarillo: #f9d15b;
+  --coral: #f98c6a;
+  --celeste: #8ad5f4;
+  --violeta: #6a4abf;
+  --blanco: #ffffff;
+  /* Tinta: trazo del cocker. Negro de los íconos oficiales: --negro */
+  --tinta: #261b11;
+  --negro: #11100f;
+
+  /* Derivados (por validar con la marca) */
+  --papel: #fff6fb; /* fondo alterno */
+  --magenta-texto: #be2475; /* magenta para texto chico sobre blanco: 5.68:1 */
+  --violeta-hondo: #4c3299; /* hover del violeta y fondos oscuros */
+  --gris: #6b5e55; /* texto secundario sobre blanco: 6.25:1 */
+
+  /* Papeles */
+  --cta: var(--magenta);
+  --cta-hover: #f06bad; /* se aclara: tinta sobre este tono da 5.97:1 */
+  --cta-texto: var(--tinta); /* 4.85:1 sobre magenta; el blanco (3.47:1) no pasa en texto normal */
+  --foco: var(--violeta);
+
+  /* Letras */
+  --f-titulo: 'League Spartan', system-ui, sans-serif;
+  --f-sub: 'Quicksand', system-ui, sans-serif;
+  --f-texto: 'Montserrat', system-ui, sans-serif;
+  --fs-display: clamp(2.6rem, 1.4rem + 5.6vw, 5.6rem);
+  --fs-h2: clamp(2rem, 1.3rem + 3vw, 3.4rem);
+  --fs-h3: clamp(1.25rem, 1.08rem + 0.8vw, 1.7rem);
+  --fs-sub: clamp(1.15rem, 1rem + 0.7vw, 1.55rem);
+  --fs-texto: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --fs-ceja: 0.78rem;
+
+  /* Forma: plana, esquinas redondas, sombra suave violeta */
+  --r-xl: 32px;
+  --r-lg: 24px;
+  --r-md: 16px;
+  --r-sm: 10px;
+  --r-pill: 999px;
+  --sombra: 0 14px 34px -14px rgb(76 50 153 / 0.35);
+  --sombra-suave: 0 6px 18px -8px rgb(76 50 153 / 0.25);
+  --sombra-cta: 0 10px 22px -10px rgb(237 74 155 / 0.7);
+  /* Sticker (libro de marca 1): borde de tinta y sombra sólida, como un recorte pegado */
+  --trazo: 2.5px solid var(--tinta);
+  --sombra-sticker: 0 6px 0 var(--tinta);
+
+  /* Espacio */
+  --gutter: clamp(18px, 4vw, 40px);
+  --ancho: 1180px;
+  --seccion-y: clamp(64px, 10vw, 128px);
+  --menu-alto: 64px;
+  --tactil: 44px; /* área táctil mínima */
+
+  /* Movimiento (equivalencias GSAP en libro-de-marca-2/LEEME.md) */
+  --ease-salida: cubic-bezier(0.215, 0.61, 0.355, 1); /* power3.out */
+  --ease-rebote: cubic-bezier(0.34, 1.56, 0.64, 1); /* back.out(1.7) */
+  --ease-suave: cubic-bezier(0.645, 0.045, 0.355, 1); /* power2.inOut */
+  --t-rapido: 0.2s;
+  --t-base: 0.8s;
+  --escalon: 0.07s;
+  --recorrido: 28px;
+
+  /* Capas */
+  --z-menu: 50;
+  --z-barra: 60;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--menu-alto);
+}
+body {
+  margin: 0;
+  background: var(--blanco);
+  color: var(--tinta);
+  font: 400 var(--fs-texto) / 1.65 var(--f-texto);
+  overflow-x: clip;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+p {
+  margin: 0 0 1em;
+}
+a {
+  color: var(--magenta-texto);
+}
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+main:focus {
+  outline: none;
+}
+
+/* ---------- Utilidades ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.saltar {
+  position: absolute;
+  left: var(--gutter);
+  top: 8px;
+  z-index: calc(var(--z-barra) + 1);
+  padding: 10px 16px;
+  border-radius: var(--r-pill);
+  background: var(--blanco);
+  color: var(--tinta);
+  font: 700 0.95rem/1 var(--f-sub);
+  transform: translateY(-150%);
+}
+.saltar:focus {
+  transform: none;
+}
+.contenedor {
+  width: min(100% - 2 * var(--gutter), var(--ancho));
+  margin-inline: auto;
+}
+.seccion {
+  padding-block: var(--seccion-y);
+}
+.ceja {
+  display: inline-block;
+  margin-bottom: 14px;
+  font: 700 var(--fs-ceja) / 1 var(--f-titulo);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--magenta-texto);
+}
+.titulo-seccion {
+  font-size: var(--fs-h2);
+}
+.sub {
+  max-width: 60ch;
+  font: 400 var(--fs-sub) / 1.35 var(--f-sub);
+  color: var(--gris);
+}
+.nota {
+  font-size: 0.88rem;
+  color: var(--gris);
+}
+
+/* Dato pendiente de confirmar: marcador amarillo visible a propósito */
+.marcador {
+  padding: 0 0.35em;
+  border-radius: 4px;
+  background: var(--amarillo);
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+/* ---------- Botón (sticker con el ícono de WhatsApp en un círculo de tinta) ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 0 26px 0 7px;
+  border: var(--trazo);
+  border-radius: var(--r-pill);
+  background: var(--cta);
+  color: var(--cta-texto);
+  font: 800 1.08rem/1 var(--f-titulo);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: var(--sombra-sticker);
+  cursor: pointer;
+  transition:
+    transform 0.16s var(--ease-salida),
+    box-shadow 0.16s var(--ease-salida),
+    background var(--t-rapido);
+}
+.boton__icono {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--tinta);
+}
+.boton__icono svg {
+  width: 24px;
+  height: 24px;
+  color: var(--amarillo);
+}
+.boton:hover {
+  background: var(--cta-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 var(--tinta);
+}
+/* Al presionar se hunde: cambia la forma, no el color */
+.boton:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 var(--tinta);
+}
+.boton--chico {
+  min-height: 48px;
+  gap: 9px;
+  padding: 0 20px 0 5px;
+  font-size: 0.98rem;
+}
+.boton--chico .boton__icono {
+  width: 36px;
+  height: 36px;
+}
+.boton--chico .boton__icono svg {
+  width: 20px;
+  height: 20px;
+}
+.boton--claro {
+  background: var(--papel);
+}
+.boton--claro:hover {
+  background: var(--blanco);
+}
+
+/* ---------- Recursos oficiales ---------- */
+/* Pintura con máscara: un archivo negro con transparencia, cualquier color de la marca */
+.pinta {
+  display: block;
+  background: var(--c, currentColor);
+  -webkit-mask: var(--src) center / contain no-repeat;
+  mask: var(--src) center / contain no-repeat;
+}
+.m-logo {
+  --src: url(/img/logo/logo-principal.webp);
+  aspect-ratio: 1091 / 410;
+}
+.m-horizontal {
+  --src: url(/img/logo/logo-horizontal.webp);
+  aspect-ratio: 1241 / 148;
+}
+.m-sello {
+  --src: url(/img/logo/logo-sello.webp);
+  aspect-ratio: 423 / 400;
+}
+.m-estrella {
+  --src: url(/img/iconos/estrella.webp);
+  aspect-ratio: 176 / 184;
+}
+.m-pelota {
+  --src: url(/img/iconos/pelota.webp);
+  aspect-ratio: 1;
+}
+.m-corazon {
+  --src: url(/img/iconos/corazon.webp);
+  aspect-ratio: 183 / 176;
+}
+.m-hueso {
+  --src: url(/img/iconos/hueso.webp);
+  aspect-ratio: 451 / 149;
+}
+.m-huella {
+  --src: url(/img/iconos/huella.webp);
+  aspect-ratio: 165 / 169;
+}
+
+/* Aurora oficial con grano agregado por CSS */
+.aurora {
+  position: relative;
+  isolation: isolate;
+  background: var(--violeta) url(/img/fondos/aurora-1200.webp) center / cover;
+  color: var(--blanco);
+}
+@media (min-width: 900px) {
+  .aurora {
+    background-image: url(/img/fondos/aurora-2400.webp);
+  }
+}
+.aurora::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Patrón de doodles: --pc color, --po opacidad, --pt tamaño de la loseta */
+.patron {
+  position: relative;
+  isolation: isolate;
+}
+.patron::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--pc, var(--blanco));
+  opacity: var(--po, 0.9);
+  -webkit-mask: url(/img/fondos/patron.webp) 0 0 / var(--pt, 372px) auto repeat;
+  mask: url(/img/fondos/patron.webp) 0 0 / var(--pt, 372px) auto repeat;
+}
+
+/* ---------- Menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

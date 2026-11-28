@@ -1,0 +1,5 @@
+# Solo se versiona el proyecto de Angular (integrados-page/) y este archivo.
+# Todo lo demás en la raíz queda ignorado.
+/*
+!/.gitignore
+!/integrados-page/

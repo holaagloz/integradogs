@@ -1,0 +1,154 @@
+.encabezado {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: var(--z-menu);
+  color: var(--blanco);
+}
+.encabezado__fila {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--menu-alto);
+  padding-block: 10px;
+}
+.encabezado__logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tactil);
+}
+/* Logo principal apilado, como en el libro 1: a 44 px de alto «INTEGRA» mide unos 15 px. */
+.encabezado__logo .pinta {
+  --c: var(--blanco);
+  height: 44px;
+  width: auto;
+}
+
+/* ----- Celular: botón y lista desplegable ----- */
+.encabezado__alternar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tactil);
+  padding: 0 16px;
+  border: var(--trazo);
+  border-radius: var(--r-pill);
+  background: var(--papel);
+  color: var(--tinta);
+  font: 800 0.98rem/1 var(--f-titulo);
+  box-shadow: 0 4px 0 var(--tinta);
+  cursor: pointer;
+  transition:
+    transform 0.16s var(--ease-salida),
+    box-shadow 0.16s var(--ease-salida);
+}
+.encabezado__alternar:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--tinta);
+}
+.encabezado__icono,
+.encabezado__icono::before {
+  display: block;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform var(--t-rapido) var(--ease-salida);
+}
+.encabezado__icono {
+  position: relative;
+  box-shadow: 0 -5px 0 currentColor;
+  translate: 0 2.5px;
+}
+.encabezado__icono::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+}
+.abierto .encabezado__icono {
+  box-shadow: none;
+  transform: rotate(45deg);
+  translate: 0;
+}
+.abierto .encabezado__icono::before {
+  top: 0;
+  transform: rotate(-90deg);
+}
+
+.encabezado__nav {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  padding: 12px 20px 22px;
+  border: var(--trazo);
+  border-radius: var(--r-lg);
+  background: var(--papel);
+  color: var(--tinta);
+  box-shadow: var(--sombra-sticker);
+}
+.abierto .encabezado__nav {
+  display: grid;
+  gap: 14px;
+}
+.encabezado__menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.encabezado__menu a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 1px solid #f3e3ec;
+  color: inherit;
+  font: 800 1.3rem/1 var(--f-titulo);
+  text-decoration: none;
+}
+.encabezado__menu li:last-child a {
+  border-bottom: 0;
+}
+.encabezado__cta {
+  display: grid;
+}
+
+/* ----- Escritorio: todo en línea ----- */
+@media (min-width: 1080px) {
+  .encabezado__logo .pinta {
+    height: 50px;
+  }
+  .encabezado__alternar {
+    display: none;
+  }
+  .encabezado__nav,
+  .abierto .encabezado__nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    position: static;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    box-shadow: none;
+  }
+  .encabezado__menu {
+    display: flex;
+    gap: 20px;
+  }
+  .encabezado__menu a {
+    min-height: var(--tactil);
+    border: 0;
+    font: 700 0.95rem/1 var(--f-sub);
+    text-shadow: 0 1px 10px rgb(38 27 17 / 0.3);
+  }
+  .encabezado__menu a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .encabezado__cta {
+    display: block;
+  }
+}
