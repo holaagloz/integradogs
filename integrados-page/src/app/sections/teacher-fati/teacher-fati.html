@@ -43,7 +43,7 @@
       </figure>
     </div>
 
-    <!-- Su historia: cada momento es una parada en la línea; la certificación es el gran logro y al final va su presente -->
+    <!-- Su historia: cada momento es una parada en la línea; al final, su presente destacado en una hoja -->
     <div class="fati__historia">
       <h3 class="fati__subtitulo" data-revela>Mi historia</h3>
       <ol class="historia">
@@ -63,18 +63,18 @@
             </div>
           </li>
         }
-        <li class="momento momento--logro" data-revela [style.--d]="contenido.historia.length + 2">
+        <li class="momento" data-revela [style.--d]="contenido.historia.length + 2">
           <span class="momento__cuando">{{ contenido.certificacion.cuando }}</span>
-          <div class="momento__hoja">
-            <span class="momento__estrella pinta m-estrella" aria-hidden="true"></span>
+          <div class="momento__texto">
             <h4>Curso de {{ contenido.certificacion.curso }}</h4>
             <p>{{ contenido.certificacion.entidad }}. {{ contenido.certificacion.detalle }}</p>
             <p class="momento__respaldo">{{ contenido.certificacion.respaldo }}</p>
           </div>
         </li>
-        <li class="momento" data-revela [style.--d]="contenido.historia.length + 3">
+        <li class="momento momento--logro" data-revela [style.--d]="contenido.historia.length + 3">
           <span class="momento__cuando">{{ contenido.presente.cuando }}</span>
-          <div class="momento__texto">
+          <div class="momento__hoja">
+            <span class="momento__estrella pinta m-estrella" aria-hidden="true"></span>
             <h4>{{ contenido.presente.titulo }}</h4>
             <p>{{ contenido.presente.texto }}</p>
           </div>

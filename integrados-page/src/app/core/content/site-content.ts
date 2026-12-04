@@ -209,6 +209,13 @@ export const SITE_CONTENT: SiteContent = {
         texto:
           'Por ella decidí estudiar adiestramiento canino de manera formal. Aprendimos muchísimo juntas.',
       },
+      // T-01, pedido de Fátima en la reunión de diciembre de 2026. Datos del certificado de EducaDogs.
+      {
+        cuando: '2023',
+        titulo: 'Técnico Básico en Entrenamiento Canino',
+        texto:
+          'Mi primera formación formal, con EducaDogs Entrenamiento Canino en Heredia, Costa Rica: teoría virtual y práctica presencial.',
+      },
     ],
     cierre:
       'Gracias a todos los que forman parte de esta comunidad. ¡No podemos esperar para seguir creciendo juntos!',
@@ -233,7 +240,7 @@ export const SITE_CONTENT: SiteContent = {
       cuando: 'Hoy',
       titulo: 'Estudio Medicina Veterinaria',
       texto:
-        'Soy estudiante de Medicina Veterinaria en la Escuela de Medicina y Cirugía Veterinaria San Francisco de Asís. Muchos comportamientos de los perritos se relacionan con problemas de salud.',
+        'Soy estudiante de Medicina Veterinaria en la Escuela de Medicina y Cirugía Veterinaria San Francisco de Asís. Muchos comportamientos de los perritos se relacionan con problemas de salud. Y tratamos de integrar ambos mundos: la educación y la salud.',
     },
     distintivos: ['Women Owned Business', 'Modificación conductual'],
   },

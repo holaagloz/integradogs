@@ -6,7 +6,7 @@ import { Revelar } from '../../shared/revelar/revelar';
 /**
  * 4. Teacher Fati. Fondo papel con el patrón en magenta.
  * Su foto en polaroid con el sello oficial estampado y el certificado pegado al lado;
- * al otro lado, su historia en cuatro momentos que termina en la certificación.
+ * al otro lado, su historia en momentos, que termina en su presente destacado en una hoja.
  * Gesto de la sección: la estampa del sello.
  */
 @Component({

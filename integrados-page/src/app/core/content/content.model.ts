@@ -174,7 +174,7 @@ export interface TeacherFati {
   readonly saludo: Titular;
   readonly bajada: string;
   readonly foto: Foto;
-  /** Su historia en orden; después se agregan la certificación (el gran logro) y su presente. */
+  /** Su historia en orden; después se agregan la certificación y su presente (el momento destacado). */
   readonly historia: readonly MomentoHistoria[];
   /** Lo que hace hoy: cierra la línea de tiempo, después de la certificación. */
   readonly presente: Omit<MomentoHistoria, 'foto'>;

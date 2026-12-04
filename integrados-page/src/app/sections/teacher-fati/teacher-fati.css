@@ -193,7 +193,7 @@
 .momento__hoja h4 {
   padding-right: 24px;
 }
-.momento__hoja p + p {
+.momento p + p {
   margin-top: 8px;
 }
 .momento__respaldo {
