@@ -1,0 +1,317 @@
+/* ===== Lo que aprende tu perro: temas, órdenes y el cocker ===== */
+.aprende {
+  display: grid;
+  grid-template-areas:
+    'cabeza'
+    'escenario'
+    'lista';
+  gap: 20px;
+  margin-top: clamp(64px, 9vw, 104px);
+}
+.aprende__cabeza {
+  grid-area: cabeza;
+}
+.aprende__titulo {
+  margin-bottom: 8px;
+  font-size: clamp(1.7rem, 1.3rem + 2vw, 2.3rem);
+}
+.aprende__ayuda {
+  margin: 0;
+  color: var(--gris);
+}
+
+/* ----- Las órdenes son botones (ficha sticker); el resto del temario, lista simple ----- */
+.aprende__temas {
+  grid-area: lista;
+}
+.aprende__ordenes,
+.aprende__otros {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.aprende__ordenes {
+  gap: 12px;
+}
+.aprende__otros {
+  gap: 12px 28px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 2px dashed rgb(38 27 17 / 0.22);
+}
+.aprende__otro {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 1rem/1.3 var(--f-sub);
+}
+.aprende__otro .tema__estrella {
+  width: 18px;
+}
+.tema {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tactil);
+  padding: 8px 18px 7px 12px;
+  border: var(--trazo);
+  border-radius: var(--r-pill);
+  background: var(--blanco);
+  color: var(--tinta);
+  font: 700 1rem/1.2 var(--f-sub);
+  box-shadow: 0 4px 0 var(--tinta);
+}
+.tema--orden {
+  cursor: pointer;
+  transition:
+    transform 0.16s var(--ease-salida),
+    box-shadow 0.16s var(--ease-salida);
+}
+.tema--orden:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--tinta);
+}
+.tema--orden:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--tinta);
+}
+.tema__estrella {
+  --c: var(--magenta);
+  flex: none;
+  width: 22px;
+}
+:is(.aprende__item, .aprende__otro):nth-child(3n + 2) .tema__estrella {
+  --c: var(--violeta);
+}
+:is(.aprende__item, .aprende__otro):nth-child(3n) .tema__estrella {
+  --c: var(--coral);
+}
+
+/* ----- El escenario ----- */
+.escenario {
+  grid-area: escenario;
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  margin-inline: auto;
+}
+.bocadillo-region {
+  margin: 0;
+}
+.bocadillo {
+  position: absolute;
+  top: 3%;
+  right: 0;
+  z-index: 1;
+  max-width: 46%;
+  padding: 9px 14px;
+  border: var(--trazo);
+  border-radius: var(--r-md);
+  background: var(--blanco);
+  font: 700 0.95rem/1.25 var(--f-sub);
+  box-shadow: 0 4px 0 var(--tinta);
+  transform-origin: 15% 100%;
+}
+/* Colita del bocadillo, hacia la cabeza del cocker */
+.bocadillo::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 18px;
+  width: 14px;
+  height: 14px;
+  border-right: var(--trazo);
+  border-bottom: var(--trazo);
+  background: var(--blanco);
+  rotate: 45deg;
+}
+
+/* ----- El cocker por piezas (coordenadas del dibujo oficial: 1217 x 1415) ----- */
+.ck {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+.ck g,
+.ck path {
+  transform-box: view-box;
+}
+/* Puntos de giro de cada pieza */
+.ck-todo,
+.ck-respira {
+  transform-origin: 650px 1410px; /* el piso, bajo el centro */
+}
+.ck-gesto {
+  transform-origin: 490px 590px; /* el cuello */
+}
+.ck-oreja {
+  transform-origin: 640px 120px;
+}
+.ck-cola--sentado {
+  transform-origin: 1085px 1320px;
+}
+.ck-cola--depie {
+  transform-origin: 1095px 905px;
+}
+.ck-pata--dl {
+  transform-origin: 390px 900px;
+}
+.ck-pata--dc {
+  transform-origin: 505px 900px;
+}
+.ck-pata--tc {
+  transform-origin: 1015px 880px;
+}
+.ck-pata--tl {
+  transform-origin: 935px 880px;
+}
+.ck .ck-ojo,
+.ck .ck-ceja,
+.ck .ck-destello {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Poses: sentado (el dibujo oficial), echado y de pie */
+.ck-cuerpo--echado,
+.ck-depie {
+  visibility: hidden;
+}
+.ck[data-pose='echado'] .ck-cabeza-pos {
+  transform: translate(-30px, 450px);
+}
+.ck[data-pose='echado'] .ck-cola-pos {
+  transform: translateX(90px);
+}
+.ck[data-pose='depie'] .ck-cabeza-pos {
+  transform: translate(-40px, 100px);
+}
+.ck[data-pose='echado'] .ck-cuerpo--echado,
+.ck[data-pose='depie'] .ck-depie {
+  visibility: visible;
+}
+.ck:not([data-pose='sentado']) .ck-cuerpo--sentado,
+.ck[data-pose='depie'] .ck-cola-pos {
+  visibility: hidden;
+}
+
+/* Collar con placa, como en la portada */
+.ck-collar {
+  fill: var(--violeta);
+}
+.ck-argolla {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 6;
+}
+.ck-medalla {
+  fill: var(--amarillo);
+  stroke: var(--tinta);
+  stroke-width: 6;
+}
+.ck-correa {
+  visibility: hidden;
+}
+.ck[data-correa='true'] .ck-correa {
+  visibility: visible;
+}
+.ck-correa path {
+  fill: none;
+  stroke-linecap: round;
+}
+.ck-correa__linea {
+  stroke: var(--tinta);
+  stroke-width: 14;
+  stroke-dasharray: 1;
+}
+.ck-correa__brillo {
+  stroke: var(--magenta);
+  stroke-width: 6;
+  stroke-dasharray: 6 28;
+}
+.ck-suelo {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 36 94;
+  opacity: 0;
+}
+.ck-destello {
+  fill: var(--amarillo);
+  opacity: 0;
+}
+
+/* ----- Escritorio: temas a la izquierda, el cocker a la derecha ----- */
+@media (min-width: 900px) {
+  .aprende {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    grid-template-areas:
+      'cabeza escenario'
+      'lista escenario';
+    grid-template-rows: auto 1fr;
+    column-gap: 56px;
+    row-gap: 24px;
+  }
+  .escenario {
+    max-width: 480px;
+    align-self: center;
+  }
+  .bocadillo {
+    font-size: 1.05rem;
+  }
+}
+
+/* ----- Vida propia: respira y parpadea; en «Quieto» se detiene ----- */
+@media (prefers-reduced-motion: no-preference) {
+  :host-context(.revelado) .tema__estrella {
+    animation: destella 0.8s ease-out calc(var(--d, 0) * 80ms + 0.1s) both;
+  }
+  .bocadillo {
+    animation: bocadillo 0.32s cubic-bezier(0.34, 1.9, 0.64, 1) both;
+  }
+  .ck-respira {
+    animation: ck-respira 3.2s ease-in-out infinite alternate;
+  }
+  .ck-ojo {
+    animation: ck-parpadeo 5.2s linear 2s infinite;
+  }
+  .ck--quieto .ck-respira,
+  .ck--quieto .ck-ojo {
+    animation-play-state: paused;
+  }
+}
+@keyframes destella {
+  from {
+    scale: 0;
+    rotate: -180deg;
+  }
+  60% {
+    scale: 1.3;
+  }
+}
+@keyframes bocadillo {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes ck-respira {
+  to {
+    scale: 1 1.012;
+  }
+}
+/* Cierra y abre en una décima de segundo; el resto del ciclo, abierto */
+@keyframes ck-parpadeo {
+  0%,
+  93%,
+  100% {
+    scale: 1 1;
+  }
+  95.5% {
+    scale: 1 0.1;
+  }
+}

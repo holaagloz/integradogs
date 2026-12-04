@@ -104,6 +104,15 @@ export interface Precio {
   readonly detalle: string;
 }
 
+/** Órdenes que el cocker sabe hacer en «Lo que aprende tu perro». */
+export type ComandoCocker = 'mirame' | 'caminata' | 'sentado' | 'echado' | 'quieto' | 'venga';
+
+/** Un tema del curso. Si es una orden, el cocker la hace al tocarla y contesta con `respuesta`. */
+export interface TemaCurso {
+  readonly texto: string;
+  readonly comando?: { readonly id: ComandoCocker; readonly respuesta: string };
+}
+
 export interface CursoGrupal {
   readonly titulo: string;
   readonly nombre: string;
@@ -119,7 +128,9 @@ export interface CursoGrupal {
   /** Requisito de conducta; `nota` dice qué pasa con los perros que no lo cumplen. */
   readonly requisitoConducta: { readonly texto: string; readonly nota: string };
   readonly edades: string;
-  readonly aprende: readonly string[];
+  readonly aprende: readonly TemaCurso[];
+  /** Indicación para probar las órdenes con el cocker. */
+  readonly aprendeAyuda: string;
   readonly cierre: string;
   /** Paso «Preparate para la primera clase»: aviso de materiales y texto del botón que lleva a su sección. */
   readonly materiales: { readonly texto: string; readonly boton: string };

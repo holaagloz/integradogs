@@ -117,17 +117,7 @@
       </div>
     </div>
 
-    <!-- Lo que aprende: cada tema con su estrella -->
-    <div class="aprende">
-      <h3 class="aprende__titulo" data-revela>Lo que aprende tu perro</h3>
-      <ul class="aprende__lista">
-        @for (tema of curso.aprende; track tema; let i = $index) {
-          <li class="tema" data-revela="pop" [style.--d]="i * 0.6 + 1">
-            <span class="tema__estrella pinta m-estrella" aria-hidden="true"></span>{{ tema }}
-          </li>
-        }
-      </ul>
-    </div>
+    <app-lo-que-aprende />
   </div>
 </section>
 <!-- ===== 2. Curso grupal (fin) ===== -->

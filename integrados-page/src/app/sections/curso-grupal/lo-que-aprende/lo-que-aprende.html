@@ -1,0 +1,105 @@
+<!-- Lo que aprende: las órdenes son botones y el cocker las hace; el resto del temario, lista simple -->
+<div class="aprende">
+  <div class="aprende__cabeza">
+    <h3 class="aprende__titulo" data-revela>Lo que aprende tu perro</h3>
+    <p class="aprende__ayuda" data-revela style="--d: 0.5">{{ ayuda }}</p>
+  </div>
+
+  <div class="aprende__temas">
+    <!-- Las seis órdenes: botones que el cocker obedece -->
+    <ul class="aprende__ordenes">
+      @for (orden of ordenesCurso; track orden.id; let i = $index) {
+        <li class="aprende__item" data-revela="pop" [style.--d]="i * 0.6 + 1">
+          <button type="button" class="tema tema--orden" (click)="ordenar(orden.id, orden.respuesta)">
+            <span class="tema__estrella pinta m-estrella" aria-hidden="true"></span>{{ orden.texto }}
+          </button>
+        </li>
+      }
+    </ul>
+
+    <!-- El resto del temario: lista simple, sin aspecto de botón -->
+    <ul class="aprende__otros">
+      @for (tema of otrosTemas; track tema.texto; let i = $index) {
+        <li class="aprende__otro" data-revela [style.--d]="i * 0.5 + 4.6">
+          <span class="tema__estrella pinta m-estrella" aria-hidden="true"></span>{{ tema.texto }}
+        </li>
+      }
+    </ul>
+  </div>
+
+  <!-- El escenario: el cocker oficial por piezas (img/personaje/cocker-piezas.svg) -->
+  <div class="escenario" data-revela style="--d: 2">
+    <!-- La región se anuncia siempre; la burbuja aparece (con su pop) cada vez que cambia la respuesta -->
+    <p class="bocadillo-region" aria-live="polite">
+      @for (texto of respuestas(); track texto) {
+        <span class="bocadillo">{{ texto }}</span>
+      }
+    </p>
+
+    <svg
+      #escena
+      class="ck"
+      [class.ck--quieto]="inmovil()"
+      [attr.data-pose]="pose()"
+      [attr.data-correa]="correa()"
+      viewBox="-200 -110 1560 1550"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <!-- Suelo que corre bajo las patas en la caminata y en «Venga» -->
+      <path class="ck-suelo" d="M-200 1420H1360" />
+
+      <g class="ck-todo">
+        <g class="ck-respira">
+          <!-- De pie, detrás del torso: las patas lejanas -->
+          <g class="ck-depie">
+            <g class="ck-pata ck-pata--tl"><use href="img/personaje/cocker-piezas.svg#ck-depie-pata-tl" /></g>
+            <g class="ck-pata ck-pata--dl"><use href="img/personaje/cocker-piezas.svg#ck-depie-pata-dl" /></g>
+            <g class="ck-cola ck-cola--depie"><use href="img/personaje/cocker-piezas.svg#ck-depie-cola" /></g>
+          </g>
+
+          <g class="ck-cola-pos">
+            <g class="ck-cola ck-cola--sentado"><use href="img/personaje/cocker-piezas.svg#ck-cola" /></g>
+          </g>
+
+          <!-- La oreja lejana va detrás del cuerpo, pero se mueve con la cabeza -->
+          <g class="ck-cabeza-pos">
+            <g class="ck-gesto"><use href="img/personaje/cocker-piezas.svg#ck-oreja-lejana" /></g>
+          </g>
+
+          <g class="ck-cuerpo ck-cuerpo--sentado"><use href="img/personaje/cocker-piezas.svg#ck-cuerpo" /></g>
+          <g class="ck-cuerpo ck-cuerpo--echado"><use href="img/personaje/cocker-piezas.svg#ck-cuerpo-echado" /></g>
+          <g class="ck-depie">
+            <use href="img/personaje/cocker-piezas.svg#ck-depie-torso" />
+            <g class="ck-pata ck-pata--dc"><use href="img/personaje/cocker-piezas.svg#ck-depie-pata-dc" /></g>
+            <g class="ck-pata ck-pata--tc"><use href="img/personaje/cocker-piezas.svg#ck-depie-pata-tc" /></g>
+          </g>
+
+          <g class="ck-cabeza-pos">
+            <g class="ck-gesto">
+              <use href="img/personaje/cocker-piezas.svg#ck-cabeza" />
+              <g class="ck-ojo"><use href="img/personaje/cocker-piezas.svg#ck-ojo-lejano" /></g>
+              <g class="ck-ojo"><use href="img/personaje/cocker-piezas.svg#ck-ojo-cercano" /></g>
+              <g class="ck-ceja"><use href="img/personaje/cocker-piezas.svg#ck-ceja-lejana" /></g>
+              <g class="ck-ceja"><use href="img/personaje/cocker-piezas.svg#ck-ceja-cercana" /></g>
+              <g class="ck-oreja"><use href="img/personaje/cocker-piezas.svg#ck-oreja-cercana" /></g>
+              <use href="img/personaje/cocker-piezas.svg#ck-pecho" />
+            </g>
+            <!-- Collar y placa, como en la portada; de la argolla sale la correa -->
+            <path class="ck-collar" d="M309 611Q439 608 568 591L594 633Q442 650 290 656Z" />
+            <g class="ck-correa">
+              <path class="ck-correa__linea" pathLength="1" [attr.d]="correaTrazo" />
+              <path class="ck-correa__brillo" [attr.d]="correaTrazo" />
+            </g>
+            <circle class="ck-argolla" cx="320" cy="660" r="10" />
+            <circle class="ck-medalla" cx="320" cy="691" r="23" />
+            <!-- Destellos de «Quieto»: uno por segundo -->
+            @for (d of destellos; track $index) {
+              <g [attr.transform]="d"><path class="ck-destello" [attr.d]="destello" /></g>
+            }
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>

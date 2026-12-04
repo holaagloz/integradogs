@@ -5,6 +5,7 @@ import { formatearColones } from '../../core/format/colones';
 import { partesFecha } from '../../core/format/fecha';
 import { BotonWhatsApp } from '../../shared/boton-whatsapp/boton-whatsapp';
 import { Revelar } from '../../shared/revelar/revelar';
+import { LoQueAprende } from './lo-que-aprende/lo-que-aprende';
 
 const curso = SITE_CONTENT.curso;
 const inicio = partesFecha(curso.inicio.fecha);
@@ -23,11 +24,11 @@ const ICONOS = {
 /**
  * 2. Curso grupal: lo más importante de la página.
  * Ficha de papel tipo sticker con fecha, horario, lugar y precio; «Así funciona» como un
- * rastro de huellas y «Lo que aprende» con estrellas que destellan al aparecer.
+ * rastro de huellas y «Lo que aprende» con el cocker que hace cada orden (LoQueAprende).
  */
 @Component({
   selector: 'app-curso-grupal',
-  imports: [BotonWhatsApp, LowerCasePipe, Revelar],
+  imports: [BotonWhatsApp, LoQueAprende, LowerCasePipe, Revelar],
   templateUrl: './curso-grupal.html',
   styleUrl: './curso-grupal.css',
 })
