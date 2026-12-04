@@ -1,10 +1,8 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component } from '@angular/core';
-import { esPendiente } from '../../core/content/content.model';
 import { SITE_CONTENT } from '../../core/content/site-content';
 import { enlaceWhatsAppDesde } from '../../core/whatsapp/whatsapp-link';
 import { BotonWhatsApp } from '../../shared/boton-whatsapp/boton-whatsapp';
-import { Dato } from '../../shared/dato/dato';
 import { Revelar } from '../../shared/revelar/revelar';
 
 /**
@@ -17,7 +15,7 @@ import { Revelar } from '../../shared/revelar/revelar';
  */
 @Component({
   selector: 'app-contacto',
-  imports: [NgOptimizedImage, BotonWhatsApp, Dato, Revelar],
+  imports: [NgOptimizedImage, BotonWhatsApp, Revelar],
   templateUrl: './contacto.html',
   styleUrl: './contacto.css',
 })
@@ -26,8 +24,6 @@ export class SeccionContacto {
   protected readonly contacto = SITE_CONTENT.contacto;
   protected readonly marca = SITE_CONTENT.marca;
   protected readonly enlaceWhatsApp = enlaceWhatsAppDesde('contacto');
-  /** El correo se vuelve enlace solo cuando Fátima lo confirme; mientras, se ve el marcador. */
-  protected readonly correo = esPendiente(this.contacto.correo) ? null : this.contacto.correo;
   protected readonly destello =
     'M0 -14 C2 -4 4 -2 14 0 C4 2 2 4 0 14 C-2 4 -4 2 -14 0 C-4 -2 -2 -4 0 -14Z';
 }

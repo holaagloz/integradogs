@@ -45,13 +45,11 @@ export const SITE_CONTENT: SiteContent = {
       visible: '+506 7184-9174',
       titular: 'Fátima Chahud',
     },
-    correo: pendiente('[CORREO]'),
     instagramPersonal: {
       usuario: '@fati_chahud',
       url: 'https://www.instagram.com/fati_chahud/',
     },
-    zona: 'Tres Ríos, zona este de San José y Cartago',
-    horarioAtencion: pendiente('[HORARIO DE ATENCIÓN]'),
+    zona: 'GAM',
   },
 
   llamado: {
@@ -129,10 +127,47 @@ export const SITE_CONTENT: SiteContent = {
     ],
     aprendeAyuda: 'Tocá una orden y mirá cómo responde.',
     cierre: 'Graduación con certificado y una estrella para cada estudiante.',
-    // C-06: el botón es provisional. La sección de materiales todavía no existe, así que #materiales no lleva a ningún lado.
+    // C-06: el botón lleva a la sección Materiales (#materiales), que va justo después del curso.
     materiales: {
       texto: 'Revisá que tengas todos los materiales necesarios para el curso',
       boton: 'Ver materiales',
+    },
+  },
+
+  // C-06: guía de pecheras aprobadas, con el texto de las láminas de Fátima.
+  materiales: {
+    titulo: 'Materiales',
+    titular: 'Guía rápida de las pecheras aprobadas',
+    bajada: 'Y una rápida explicación de por qué son nuestras favoritas.',
+    pecheras: [
+      {
+        forma: 'H',
+        nombre: 'Pecheras en H',
+        beneficios: [
+          'Distribuyen bien la presión.',
+          'Permiten que los perros tengan un rango de movimiento sumamente amplio.',
+          'Cuentan con múltiples puntos de ajuste, por lo que se adaptan perfectamente a diferentes razas y etapas de crecimiento.',
+        ],
+        nota: '¡Es la que más recomendamos para los cachorritos!',
+        ejemplo: { modelos: 'Arnés en H', marca: 'Zeedog' },
+        tiendas: ['Doghood', 'Perro Caffé', 'La Vete'],
+      },
+      {
+        forma: 'Y',
+        nombre: 'Pecheras en Y',
+        beneficios: [
+          'No ejercen presión directa sobre el cuello, por lo que evitan problemas respiratorios o daños en las cervicales.',
+          'También permiten un rango de movilidad amplio.',
+          'Muchas cuentan con un aro antijalones, el cual redirige el movimiento de los perros. (En clases te enseñamos a aprovecharla al máximo).',
+        ],
+        ejemplo: { modelos: 'Front Range, Hi & Light y Front Range Flex', marca: 'Ruffwear' },
+        tiendas: ['Perro Caffé', 'Animal Friend Costa Rica (Ruffwear Costa Rica)', 'La Vete'],
+      },
+    ],
+    cierre: {
+      titulo: 'En Integradogs siempre nos preocupamos por el bienestar de tu perrito',
+      texto: 'Es por esto que establecemos reglas que vayan en función de la comodidad y el disfrute de tu peludito/a.',
+      firma: 'Queremos que cada dupla disfrute al máximo nuestras clases',
     },
   },
 
@@ -166,6 +201,24 @@ export const SITE_CONTENT: SiteContent = {
         icono: 'pelota',
       },
     ],
+    // Texto oficial de Fátima (lámina «Misión y visión»), tal cual
+    proposito: {
+      titulo: 'Misión y visión',
+      frases: [
+        {
+          resalte: 'misión',
+          texto:
+            'es llegar cada vez a más hogares para transformar la convivencia entre humanos y perros, fomentando relaciones armoniosas basadas en respeto, comunicación y comprensión.',
+          icono: 'huella',
+        },
+        {
+          resalte: 'visión',
+          texto:
+            'es posicionar a Integradogs como un referente en educación canina, demostrando que no se necesitan métodos extremos ni violencia para lograr una convivencia equilibrada y feliz entre perros y sus tutores.',
+          icono: 'estrella',
+        },
+      ],
+    },
   },
 
   teacherFati: {
@@ -313,7 +366,37 @@ export const SITE_CONTENT: SiteContent = {
         descripcion: 'Cachorro de 3 meses con miedo a otros perros.',
       },
     ],
-    testimonio: pendiente('[TESTIMONIO REAL DE CLIENTE]'),
+    // Reseñas publicadas por la marca en sus historias destacadas de Instagram (junio).
+    // Recortadas para la web sin cambiar lo que dicen.
+    resenas: {
+      titulo: 'Reseñas que nos alegran el',
+      resalte: 'corazón',
+      lista: [
+        {
+          antes:
+            'Te queríamos agradecer por la paciencia y el cariño que le pones a lo que haces. El curso básico grupal nos vino increíble al gordito y a nosotros como sus papás. ',
+          resalte: 'Hasta la fecha seguimos poniendo en práctica lo que nos enseñaste.',
+          despues: ' ¡Gracias por querer tanto a tu «modelo estrella»!',
+          firma: 'Los papás del gordito',
+          detalle: 'Curso básico grupal',
+        },
+        {
+          antes:
+            'Ha sido muy gratificante ver el avance de Enzo en estos meses. Más allá del cambio de comportamiento, ',
+          resalte: 'es la confianza y seguridad que tiene de acercarse a otros perritos.',
+          despues:
+            ' Se siente un ambiente muy lindo en las clases, tanto para los perris como para los humanos.',
+          firma: 'Familia de Enzo',
+        },
+        {
+          antes:
+            'Estamos muy contentos con el avance de Ayara. Fueron pasitos cortos, porque ella es un caso especial, pero ',
+          resalte: 'verla jugando con otros perros y conviviendo con otras personas',
+          despues: ' nos hizo muy felices. Esperamos participar en otros cursos para que siga avanzando.',
+          firma: 'Familia de Ayara',
+        },
+      ],
+    },
   },
 
   domicilio: {
@@ -325,8 +408,7 @@ export const SITE_CONTENT: SiteContent = {
       'Corrección de conductas del comportamiento',
       'Modificación conductual: reactividad, miedo y timidez',
     ],
-    precio: pendiente('[PRECIO A DOMICILIO]'),
-    zona: pendiente('[ZONA DE COBERTURA A DOMICILIO]'),
+    zona: 'GAM',
     boton: 'Consultá el programa a domicilio',
   },
 

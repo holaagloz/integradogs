@@ -1,0 +1,98 @@
+<!-- ===== 2b. Materiales (inicio) ===== -->
+<section
+  id="materiales"
+  class="materiales seccion aurora patron"
+  aria-labelledby="materiales-titulo"
+  appRevelar
+>
+  <div class="contenedor">
+    <header class="cabeza materiales__cabeza">
+      <p class="ceja" data-revela>
+        <svg viewBox="-15 -15 30 30" aria-hidden="true" focusable="false"><path [attr.d]="destello" /></svg>
+        {{ contenido.titulo }}
+      </p>
+      <h2 id="materiales-titulo" data-revela style="--d: 1">{{ contenido.titular }}</h2>
+      <p class="materiales__bajada" data-revela style="--d: 1.5">{{ contenido.bajada }}</p>
+    </header>
+
+    <div class="materiales__grid">
+      @for (pechera of contenido.pecheras; track pechera.forma; let i = $index) {
+        <article
+          class="hoja pechera pechera--{{ pechera.forma }}"
+          data-revela
+          [style.--d]="i + 2"
+          [attr.aria-labelledby]="'pechera-' + pechera.forma"
+        >
+          <!-- La forma de la pechera, dibujada: la letra que le da nombre -->
+          <div class="pechera__dibujo" aria-hidden="true">
+            <span class="pechera__letra" data-revela="pop" [style.--d]="i + 4">{{ pechera.forma }}</span>
+            <svg viewBox="0 0 200 150" focusable="false">
+              @for (d of correas[pechera.forma]; track $index) {
+                <path class="correa__borde" [attr.d]="d" />
+              }
+              @for (d of correas[pechera.forma]; track $index) {
+                <path class="correa" [attr.d]="d" />
+                <path class="correa__costura" [attr.d]="d" />
+              }
+              @if (pechera.forma === 'H') {
+                <rect class="hebilla" x="132" y="31" width="24" height="22" rx="6" />
+                <rect class="hebilla" x="142" y="99" width="24" height="22" rx="6" />
+                <circle class="aro" cx="100" cy="42" r="11" />
+                <path class="argolla" d="M90 118Q100 138 110 118" />
+              } @else {
+                <rect class="hebilla" x="130" y="112" width="24" height="22" rx="6" transform="rotate(-18 142 123)" />
+                <circle class="aro aro--frente" cx="100" cy="82" r="10" />
+              }
+            </svg>
+          </div>
+
+          <h3 class="pechera__nombre" [id]="'pechera-' + pechera.forma">{{ pechera.nombre }}</h3>
+
+          <ul class="pechera__beneficios">
+            @for (beneficio of pechera.beneficios; track $index) {
+              <li>
+                <span class="pinta m-huella" aria-hidden="true"></span>
+                <span>{{ beneficio }}</span>
+              </li>
+            }
+          </ul>
+
+          @if (pechera.nota) {
+            <p class="pechera__nota">
+              <span class="pinta m-estrella" aria-hidden="true"></span>
+              {{ pechera.nota }}
+            </p>
+          }
+
+          <div class="pechera__pie">
+            <div>
+              <p class="pechera__ceja">El ejemplo más común</p>
+              <p class="pechera__modelo">
+                {{ pechera.ejemplo.modelos }} <span>· {{ pechera.ejemplo.marca }}</span>
+              </p>
+            </div>
+            <div>
+              <p class="pechera__ceja">Podés conseguirla en</p>
+              <ul class="pechera__tiendas">
+                @for (tienda of pechera.tiendas; track tienda) {
+                  <li>{{ tienda }}</li>
+                }
+              </ul>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <!-- Por qué la guía: el bienestar de cada perrito -->
+    <div class="bienestar" data-revela style="--d: 4">
+      <span class="bienestar__corazon" aria-hidden="true"><span class="pinta m-corazon"></span></span>
+      <h3 class="bienestar__titulo">{{ contenido.cierre.titulo }}</h3>
+      <p>{{ contenido.cierre.texto }}</p>
+      <p class="bienestar__firma">
+        {{ contenido.cierre.firma }}<span class="pinta m-huella" aria-hidden="true"></span>
+      </p>
+    </div>
+  </div>
+</section>
+<!-- ===== 2b. Materiales (fin) ===== -->

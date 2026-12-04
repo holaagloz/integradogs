@@ -55,5 +55,22 @@
       </article>
     </div>
   </div>
+
+  <!-- Misión y visión: dos hojas debajo, con el texto oficial -->
+  <div class="contenedor proposito">
+    <h3 id="proposito-titulo" class="proposito__titulo" data-revela style="--d: 5">
+      {{ contenido.proposito.titulo }}
+    </h3>
+    <div class="proposito__hojas">
+      @for (frase of contenido.proposito.frases; track frase.resalte; let i = $index) {
+        <div class="hoja proposito__hoja" data-revela [style.--d]="i + 6">
+          <span class="pilar__icono proposito__icono" aria-hidden="true">
+            <span class="pinta m-{{ frase.icono }}"></span>
+          </span>
+          <p>La <strong>{{ frase.resalte }}</strong> {{ frase.texto }}</p>
+        </div>
+      }
+    </div>
+  </div>
 </section>
 <!-- ===== 3. Cómo trabajo (fin) ===== -->

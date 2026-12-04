@@ -1,0 +1,267 @@
+/* ===== Materiales ===== */
+.materiales {
+  --po: 0.14;
+  overflow: clip;
+}
+
+/* ----- Cabecera sobre la aurora: título blanco con borde de tinta, bajada en etiqueta ----- */
+.materiales__cabeza h2 {
+  max-width: 19ch;
+  color: var(--blanco);
+  -webkit-text-stroke: 7px var(--tinta);
+  paint-order: stroke fill;
+  text-shadow: 0 5px 0 var(--tinta);
+}
+.cabeza > .materiales__bajada {
+  max-width: 100%;
+  padding: 8px 18px 7px;
+  border: var(--trazo);
+  border-radius: var(--r-md);
+  background: var(--papel);
+  color: var(--tinta);
+  font-weight: 700;
+  font-size: clamp(0.98rem, 0.9rem + 0.4vw, 1.15rem);
+  box-shadow: 0 4px 0 var(--tinta);
+  rotate: -1.5deg;
+}
+
+.materiales__grid {
+  display: grid;
+  gap: clamp(32px, 5vw, 40px);
+}
+@media (min-width: 900px) {
+  .materiales__grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* ----- La hoja de cada pechera ----- */
+.pechera {
+  --panel: var(--amarillo);
+  --tono: var(--magenta);
+  display: grid;
+  gap: 20px;
+}
+.pechera--Y {
+  --panel: var(--celeste);
+  --tono: var(--violeta);
+}
+
+.pechera__dibujo {
+  position: relative;
+  padding: clamp(14px, 3vw, 22px) clamp(28px, 8vw, 56px);
+  border: var(--trazo);
+  border-radius: var(--r-lg);
+  background: var(--panel);
+}
+.pechera__dibujo svg {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+.pechera__letra {
+  position: absolute;
+  top: -16px;
+  left: -12px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: var(--amarillo);
+  font: 900 2rem/1 var(--f-titulo);
+  padding-top: 4px;
+  rotate: -8deg;
+}
+
+/* Correas: borde de tinta debajo, color encima y una costura punteada */
+.pechera__dibujo path,
+.pechera__dibujo rect,
+.pechera__dibujo circle {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.correa__borde {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 24;
+}
+.correa {
+  fill: none;
+  stroke: var(--tono);
+  stroke-width: 17;
+}
+.correa__costura {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.65);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 5;
+}
+.hebilla {
+  fill: var(--blanco);
+  stroke: var(--tinta);
+  stroke-width: 3;
+}
+.aro {
+  fill: var(--blanco);
+  stroke: var(--tinta);
+  stroke-width: 3.5;
+}
+/* El aro antijalones del frente: argolla amarilla con borde de tinta */
+.aro--frente {
+  fill: var(--panel);
+  stroke: var(--amarillo);
+  stroke-width: 6;
+  paint-order: stroke;
+  filter: drop-shadow(0 0 0 var(--tinta));
+}
+.argolla {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 5;
+}
+
+.pechera__nombre {
+  font-size: var(--fs-h3);
+  letter-spacing: -0.02em;
+}
+
+.pechera__beneficios {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pechera__beneficios li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 12px;
+  align-items: start;
+  line-height: 1.5;
+}
+.pechera__beneficios .pinta {
+  --c: var(--magenta);
+  width: 20px;
+  margin-top: 3px;
+  rotate: 12deg;
+}
+
+.pechera__nota {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: var(--r-md);
+  background: var(--amarillo);
+  font: 700 0.95rem/1.3 var(--f-sub);
+  rotate: -1deg;
+}
+.pechera__nota .pinta {
+  --c: var(--tinta);
+  flex: none;
+  width: 18px;
+}
+
+.pechera__pie {
+  display: grid;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 2px dashed rgb(38 27 17 / 0.25);
+}
+.pechera__ceja {
+  margin: 0 0 6px;
+  color: var(--magenta-texto);
+  font: 800 0.74rem/1.2 var(--f-titulo);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.pechera__modelo {
+  margin: 0;
+  font: 800 1.12rem/1.3 var(--f-titulo);
+}
+.pechera__modelo span {
+  color: var(--gris);
+  font-weight: 600;
+}
+/* Tiendas: etiquetas planas, sin borde ni sombra, para que no parezcan botones */
+.pechera__tiendas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pechera__tiendas li {
+  padding: 5px 12px;
+  border-radius: var(--r-sm);
+  background: rgb(106 74 191 / 0.1);
+  font: 600 0.9rem/1.35 var(--f-texto);
+}
+
+/* ----- Cierre: el bienestar de cada perrito ----- */
+.bienestar {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  max-width: 780px;
+  margin: clamp(48px, 8vw, 72px) auto 0;
+  padding: clamp(40px, 6vw, 52px) clamp(22px, 5vw, 48px) clamp(28px, 4vw, 40px);
+  border: var(--trazo);
+  border-radius: var(--r-xl);
+  background: var(--tinta);
+  color: var(--blanco);
+  text-align: center;
+  box-shadow: 0 8px 0 rgb(38 27 17 / 0.45);
+}
+.bienestar__corazon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: var(--trazo);
+  border-radius: 50%;
+  background: var(--magenta);
+  translate: -50% -50%;
+}
+.bienestar__corazon .pinta {
+  --c: var(--blanco);
+  width: 28px;
+}
+.bienestar__titulo {
+  max-width: 24ch;
+  color: var(--blanco);
+  font-size: clamp(1.45rem, 1.1rem + 1.6vw, 2.2rem);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.bienestar p {
+  max-width: 48ch;
+  margin: 0;
+  font: 500 var(--fs-sub) / 1.4 var(--f-sub);
+}
+.bienestar .bienestar__firma {
+  color: var(--amarillo);
+  font: 700 1rem/1.4 var(--f-sub);
+  text-wrap: balance;
+}
+/* La huella va pegada a la última palabra, como el emoji de la lámina */
+.bienestar__firma .pinta {
+  --c: var(--amarillo);
+  display: inline-block;
+  width: 18px;
+  margin-left: 6px;
+  vertical-align: -3px;
+}

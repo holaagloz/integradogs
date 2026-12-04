@@ -66,16 +66,42 @@
       </ul>
     </div>
 
-    <figure class="testimonio" data-revela>
-      <svg class="testimonio__comillas" viewBox="0 0 56 44" aria-hidden="true" focusable="false">
-        <path
-          d="M4 44V27C4 12 11 3 24 0l3 6c-7 3-10 8-10 15h9v23Zm28 0V27C32 12 39 3 52 0l3 6c-7 3-10 8-10 15h9v23Z"
-        />
-      </svg>
-      <blockquote>
-        <p><app-dato [valor]="contenido.testimonio" /></p>
-      </blockquote>
-    </figure>
+    <!-- Reseñas: en celular se deslizan de lado; en escritorio, tres columnas -->
+    <div class="resenas">
+      <h3 class="resenas__titulo" data-revela>
+        {{ contenido.resenas.titulo }} <em>{{ contenido.resenas.resalte }}</em>
+        <span class="resenas__corazon pinta m-corazon" aria-hidden="true"></span>
+      </h3>
+      <ul class="resenas__lista" tabindex="0" aria-label="Reseñas de las familias">
+        @for (resena of contenido.resenas.lista; track resena.firma; let i = $index) {
+          <li class="resena" data-revela [style.--d]="i + 1">
+            <figure>
+              <span class="resena__comillas" aria-hidden="true">
+                <svg viewBox="0 0 56 44" focusable="false">
+                  <path
+                    d="M4 44V27C4 12 11 3 24 0l3 6c-7 3-10 8-10 15h9v23Zm28 0V27C32 12 39 3 52 0l3 6c-7 3-10 8-10 15h9v23Z"
+                  />
+                </svg>
+              </span>
+              <span class="resena__estrellas" role="img" aria-label="5 de 5 estrellas">
+                @for (e of estrellas; track e) {
+                  <span class="pinta m-estrella"></span>
+                }
+              </span>
+              <blockquote>
+                <p>{{ resena.antes }}<mark>{{ resena.resalte }}</mark>{{ resena.despues }}</p>
+              </blockquote>
+              <figcaption>
+                <strong>{{ resena.firma }}</strong>
+                @if (resena.detalle; as detalle) {
+                  <span>{{ detalle }}</span>
+                }
+              </figcaption>
+            </figure>
+          </li>
+        }
+      </ul>
+    </div>
   </div>
 </section>
 <!-- ===== 5. Graduados (fin) ===== -->

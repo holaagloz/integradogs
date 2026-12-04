@@ -86,10 +86,8 @@ export interface Contacto {
     readonly visible: string;
     readonly titular: string;
   };
-  readonly correo: Dato;
   readonly instagramPersonal: { readonly usuario: string; readonly url: string };
   readonly zona: string;
-  readonly horarioAtencion: Dato;
 }
 
 export interface Llamado {
@@ -147,6 +145,15 @@ export interface ComoTrabajo {
     readonly texto: string;
     readonly icono: 'corazon' | 'huella' | 'pelota' | 'estrella' | 'hueso';
   }[];
+  /** Misión y visión oficiales. Cada frase se lee «La <resalte> <texto>». */
+  readonly proposito: {
+    readonly titulo: string;
+    readonly frases: readonly {
+      readonly resalte: string;
+      readonly texto: string;
+      readonly icono: 'corazon' | 'huella' | 'pelota' | 'estrella' | 'hueso';
+    }[];
+  };
 }
 
 /** Foto de polaroid: la imagen y el texto escrito abajo. */
@@ -195,6 +202,16 @@ export interface CasoGraduado {
   readonly descripcion: string;
 }
 
+/** Reseña real de una familia. La cita se arma con un fragmento resaltado en el medio. */
+export interface Resena {
+  readonly antes: string;
+  readonly resalte: string;
+  readonly despues: string;
+  /** Quién la escribió, tal como se presenta en la tarjeta. */
+  readonly firma: string;
+  readonly detalle?: string;
+}
+
 export interface Graduados {
   readonly titulo: string;
   readonly titular: Titular;
@@ -203,15 +220,41 @@ export interface Graduados {
   /** Cuatro fotos, en el orden del álbum del libro 1: apaisada, retrato, cuadrada, familia. */
   readonly album: readonly [Foto, Foto, Foto, Foto];
   readonly casos: readonly CasoGraduado[];
-  readonly testimonio: Dato;
+  readonly resenas: {
+    readonly titulo: string;
+    readonly resalte: string;
+    readonly lista: readonly Resena[];
+  };
   readonly permisoImagenes?: Dato;
+}
+
+/** Una pechera de la guía aprobada (sección Materiales). */
+export interface Pechera {
+  /** Letra que da forma a la pechera: también elige su dibujo. */
+  readonly forma: 'H' | 'Y';
+  readonly nombre: string;
+  readonly beneficios: readonly string[];
+  /** Recomendación destacada, si la hay. */
+  readonly nota?: string;
+  /** El ejemplo más común: modelos y marca. */
+  readonly ejemplo: { readonly modelos: string; readonly marca: string };
+  /** Tiendas donde se consigue. */
+  readonly tiendas: readonly string[];
+}
+
+/** Materiales del curso: guía rápida de las pecheras aprobadas y por qué. */
+export interface Materiales {
+  readonly titulo: string;
+  readonly titular: string;
+  readonly bajada: string;
+  readonly pecheras: readonly Pechera[];
+  readonly cierre: { readonly titulo: string; readonly texto: string; readonly firma: string };
 }
 
 export interface Domicilio {
   readonly titulo: string;
   readonly descripcion: string;
   readonly incluye: readonly string[];
-  readonly precio: Dato;
   readonly zona: Dato;
   readonly boton: string;
 }
@@ -272,6 +315,7 @@ export interface SiteContent {
   readonly menu: readonly EnlaceMenu[];
   readonly portada: Portada;
   readonly curso: CursoGrupal;
+  readonly materiales: Materiales;
   readonly comoTrabajo: ComoTrabajo;
   readonly teacherFati: TeacherFati;
   readonly graduados: Graduados;

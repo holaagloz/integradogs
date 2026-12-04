@@ -125,14 +125,6 @@
   background: var(--amarillo);
   rotate: -2deg;
 }
-.medio:nth-child(4) .medio__icono {
-  background: var(--coral);
-  rotate: 4deg;
-}
-.medio:nth-child(5) .medio__icono {
-  background: var(--celeste);
-  rotate: -4deg;
-}
 .medio__icono svg {
   width: 24px;
   height: 24px;

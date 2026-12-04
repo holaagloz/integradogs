@@ -6,6 +6,7 @@ import { SeccionContacto } from './sections/contacto/contacto';
 import { SeccionCursoGrupal } from './sections/curso-grupal/curso-grupal';
 import { SeccionDomicilio } from './sections/domicilio/domicilio';
 import { SeccionGraduados } from './sections/graduados/graduados';
+import { SeccionMateriales } from './sections/materiales/materiales';
 import { SeccionPortada } from './sections/portada/portada';
 import { SeccionPreguntas } from './sections/preguntas/preguntas';
 import { SeccionTeacherFati } from './sections/teacher-fati/teacher-fati';
@@ -18,6 +19,7 @@ import { SeccionTeacherFati } from './sections/teacher-fati/teacher-fati';
     Pie,
     SeccionPortada,
     SeccionCursoGrupal,
+    SeccionMateriales,
     SeccionComoTrabajo,
     SeccionTeacherFati,
     SeccionGraduados,
@@ -31,6 +33,7 @@ import { SeccionTeacherFati } from './sections/teacher-fati/teacher-fati';
     <main id="contenido" tabindex="-1">
       <app-portada />
       <app-curso-grupal />
+      <app-materiales />
       <app-como-trabajo />
       <app-teacher-fati />
       <app-graduados />
