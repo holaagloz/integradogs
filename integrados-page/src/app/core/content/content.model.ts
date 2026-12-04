@@ -116,11 +116,13 @@ export interface CursoGrupal {
   readonly grupo: string;
   readonly cupos: number;
   readonly requisito: string;
+  /** Requisito de conducta; `nota` dice qué pasa con los perros que no lo cumplen. */
+  readonly requisitoConducta: { readonly texto: string; readonly nota: string };
   readonly edades: string;
   readonly aprende: readonly string[];
   readonly cierre: string;
-  readonly guiaPecheras: Dato;
-  readonly fuente: Fuente;
+  /** Paso «Preparate para la primera clase»: aviso de materiales y texto del botón que lleva a su sección. */
+  readonly materiales: { readonly texto: string; readonly boton: string };
 }
 
 export interface ComoTrabajo {
@@ -161,8 +163,10 @@ export interface TeacherFati {
   readonly saludo: Titular;
   readonly bajada: string;
   readonly foto: Foto;
-  /** Su historia en orden; la certificación se agrega al final como último momento. */
+  /** Su historia en orden; después se agregan la certificación (el gran logro) y su presente. */
   readonly historia: readonly MomentoHistoria[];
+  /** Lo que hace hoy: cierra la línea de tiempo, después de la certificación. */
+  readonly presente: Omit<MomentoHistoria, 'foto'>;
   readonly cierre: string;
   readonly certificacion: {
     readonly cuando: string;

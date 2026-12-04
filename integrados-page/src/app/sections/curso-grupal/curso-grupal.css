@@ -85,6 +85,15 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* Aclaración bajo un requisito: más chica y en gris para que no compita con los datos */
+.ficha__nota {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--gris);
+}
 
 /* Precio con corte de boleto */
 .ficha__precio {
@@ -112,14 +121,17 @@
   margin-top: 12px !important;
   font-weight: 600;
 }
-.ficha__reserva span {
+/* Subrayado de marcador para los datos clave: la reserva y el requisito de salud */
+.ficha__reserva span,
+.resalte {
   background: linear-gradient(transparent 58%, rgb(249 209 91 / 0.8) 58%);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
-.ficha__fuente {
-  display: block;
-  margin-top: -6px;
+/* <mark> trae del navegador fondo amarillo y texto negro: que conserve el color del párrafo */
+.resalte {
+  color: inherit;
+  font-weight: 600;
 }
 
 /* ----- Así funciona: rastro de huellas ----- */
@@ -191,6 +203,17 @@
   font-size: 0.98rem;
   line-height: 1.55;
 }
+/* Botón secundario dentro de un paso; la flecha es de trazo, no de relleno como el ícono de WhatsApp */
+.paso__boton {
+  margin-top: 14px;
+}
+.paso__boton path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 /* ----- Lo que aprende ----- */
 .aprende {
@@ -235,6 +258,10 @@
     max-width: none;
     font-size: min(4.2rem, 5.6vw);
     white-space: nowrap;
+  }
+  /* La bajada también en una línea: sin el tope global de 54ch; si la pantalla no alcanza, vuelve a partirse sola */
+  .cabeza > p:not(.ceja) {
+    max-width: none;
   }
   .curso__grid {
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);

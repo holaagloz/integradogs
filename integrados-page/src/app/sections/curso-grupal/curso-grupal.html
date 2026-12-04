@@ -7,7 +7,7 @@
         {{ curso.titulo }}
       </p>
       <h2 id="curso-titulo" data-revela style="--d: 1">{{ curso.nombre }}</h2>
-      <p data-revela style="--d: 2">{{ curso.edades }}.</p>
+      <p data-revela style="--d: 1.5">{{ curso.edades }}.</p>
     </header>
 
     <div class="curso__grid">
@@ -46,6 +46,13 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="iconos.requisito" /></svg>
             {{ curso.requisito }}
           </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="iconos.conducta" /></svg>
+            <span>
+              {{ curso.requisitoConducta.texto }}
+              <small class="ficha__nota">{{ curso.requisitoConducta.nota }}</small>
+            </span>
+          </li>
         </ul>
 
         <div class="ficha__precio">
@@ -59,7 +66,6 @@
         </div>
 
         <app-boton-whatsapp origen="curso" />
-        <app-fuente class="ficha__fuente" [fuente]="curso.fuente" />
       </article>
 
       <!-- Así funciona: un rastro de huellas -->
@@ -78,16 +84,26 @@
             <div>
               <h4>Preparate para la primera clase</h4>
               <p>
-                Requisito: {{ curso.requisito | lowercase }}. Llevá una pechera de la guía aprobada:
-                <app-dato [valor]="curso.guiaPecheras" />
+                Requisito: <mark class="resalte">{{ curso.requisito | lowercase }}</mark>.
+                {{ curso.materiales.texto }}.
               </p>
+              <!-- Provisional (C-06): la sección #materiales todavía no existe -->
+              <a class="boton boton--chico boton--claro paso__boton" href="#materiales">
+                <span class="boton__icono" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+                </span>
+                {{ curso.materiales.boton }}
+              </a>
             </div>
           </li>
           <li class="paso" data-revela style="--d: 6">
             <span class="paso__marca" aria-hidden="true"><span class="pinta m-huella"></span></span>
             <div>
               <h4>Aprenden juntos cada sábado</h4>
-              <p>{{ curso.duracion }}. {{ curso.grupo }}, y vos participás en cada clase.</p>
+              <p>
+                {{ curso.duracion }}. {{ curso.grupo }}, y vos participás en cada clase, en esa misma clase también trabajamos
+                individualmente con tu perrito, es grupal pero personalizado.
+              </p>
             </div>
           </li>
           <li class="paso paso--final" data-revela style="--d: 7">

@@ -20,12 +20,16 @@
   </div>
 
   <div class="portada__marco">
-    <p class="portada__ceja">
+    <!-- La ceja es el enlace a la info del curso (pedido de Fátima, diciembre de 2026) -->
+    <a class="portada__ceja" href="#curso">
       <svg viewBox="-15 -15 30 30" aria-hidden="true" focusable="false">
         <path [attr.d]="destello" />
       </svg>
       {{ portada.ceja }}
-    </p>
+      <svg class="portada__ceja-flecha" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 5v14M6 13l6 6 6-6" />
+      </svg>
+    </a>
 
     <h1 id="portada-titulo" class="titulo">
       <span class="titulo__linea">

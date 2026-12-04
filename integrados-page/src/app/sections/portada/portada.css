@@ -107,12 +107,54 @@
   font: 800 0.7rem/1.2 var(--f-titulo);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  text-decoration: none;
+  --foco: var(--amarillo);
+  /* Respuesta inmediata: el color cambia de golpe y el movimiento hace el trabajo, como en .boton.
+     Un fundido de oscuro a amarillo pasa por tonos turbios y se siente lento aunque dure poco. */
+  transition:
+    transform 0.16s var(--ease-salida),
+    box-shadow 0.16s var(--ease-salida);
+}
+/* Área táctil de 44 px sin agrandar la pastilla */
+.portada__ceja::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: var(--tactil);
+  transform: translateY(-50%);
 }
 .portada__ceja svg {
   flex: none;
   width: 13px;
   height: 13px;
   fill: currentColor;
+}
+.portada__ceja .portada__ceja-flecha {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.16s var(--ease-salida);
+}
+.portada__ceja:hover {
+  background: var(--amarillo);
+  color: var(--tinta);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 var(--tinta);
+}
+.portada__ceja:hover .portada__ceja-flecha {
+  transform: translateY(3px);
+}
+.portada__ceja:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--tinta);
+}
+/* En celular no caben destello y flecha en una línea: queda la flecha, que dice adónde lleva */
+@media (max-width: 599px) {
+  .portada__ceja > svg:first-child {
+    display: none;
+  }
 }
 
 /* Título: «Educar desde el» y, debajo, la última palabra gigante con contorno de tinta. */

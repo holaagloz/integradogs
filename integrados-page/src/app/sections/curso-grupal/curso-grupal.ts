@@ -4,8 +4,6 @@ import { SITE_CONTENT } from '../../core/content/site-content';
 import { formatearColones } from '../../core/format/colones';
 import { partesFecha } from '../../core/format/fecha';
 import { BotonWhatsApp } from '../../shared/boton-whatsapp/boton-whatsapp';
-import { Dato } from '../../shared/dato/dato';
-import { Fuente } from '../../shared/fuente/fuente';
 import { Revelar } from '../../shared/revelar/revelar';
 
 const curso = SITE_CONTENT.curso;
@@ -18,6 +16,8 @@ const ICONOS = {
   lugar: 'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11ZM12 7.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Z',
   grupo: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20c.4-3.6 3-6 6.5-6s6.1 2.4 6.5 6M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14.5c1.7.9 2.8 2.9 3 5.5',
   requisito: 'M5 12.5l4.5 4.5L19 7.5',
+  // Corazón: perros sociables, sin problemas de agresividad
+  conducta: 'M12 19s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 6.2a4.3 4.3 0 0 1 7.5 2.6C19.5 14.4 12 19 12 19Z',
 } as const;
 
 /**
@@ -27,7 +27,7 @@ const ICONOS = {
  */
 @Component({
   selector: 'app-curso-grupal',
-  imports: [BotonWhatsApp, Dato, Fuente, LowerCasePipe, Revelar],
+  imports: [BotonWhatsApp, LowerCasePipe, Revelar],
   templateUrl: './curso-grupal.html',
   styleUrl: './curso-grupal.css',
 })

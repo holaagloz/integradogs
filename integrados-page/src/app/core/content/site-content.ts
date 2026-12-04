@@ -16,10 +16,7 @@ const INSTAGRAM_2026_11_27: Fuente = {
   fecha: '2026-11-27',
 };
 
-const FLYER_CURSO_ENE_2027: Fuente = {
-  origen: 'Flyer fijado del curso grupal en Instagram @integradogs_cr',
-  fecha: '2026-11-27',
-};
+
 
 export const SITE_CONTENT: SiteContent = {
   sitio: {
@@ -63,7 +60,7 @@ export const SITE_CONTENT: SiteContent = {
     mensajes: {
       menu: '¡Hola, Fati! Vi la web de IntegraDogs y quiero reservar un campo en el curso grupal.',
       portada:
-        '¡Hola, Fati! Quiero reservar un campo para mi perro en el curso grupal que inicia el 9 de enero.',
+        '¡Hola, Fati! Vengo de la pagina web de IntegraDogs y quisiera obtener más información sobre el adiestramiento canino.',
       curso:
         '¡Hola, Fati! Leí los detalles del curso grupal en Tres Ríos y quiero reservar el campo de mi perro. ¿Cómo hago la reserva del 50 %?',
       domicilio:
@@ -79,7 +76,7 @@ export const SITE_CONTENT: SiteContent = {
     ceja: 'Curso grupal · Inicia el sábado 9 de enero',
     titular: 'Educar desde el vínculo.',
     bajada:
-      'Educación canina respetuosa y libre de crueldad. Seis semanas de clases en Tres Ríos, para perros de todas las edades.',
+      'Educación canina consciente y respetuosa, enfocada en fortalecer el vínculo entre humanos y perros mediante el respeto, la empatía y la comunicación positiva.',
     // Sale de teacherFati.certificacion. El libro 1 decía también «Dog Training International», pero el
     // certificado es de DISCAN (miembro de DTI), así que el sello solo nombra a DISCAN. Por validar.
     sello: {
@@ -99,11 +96,11 @@ export const SITE_CONTENT: SiteContent = {
 
   curso: {
     titulo: 'Curso grupal',
-    nombre: 'Entrenamiento Básico Canino',
+    nombre: 'Entrenamiento Básico Canino Grupal',
     inicio: { fecha: '2027-01-09', texto: 'Sábado 9 de enero de 2027' },
     horario: 'Sábados de 8:30 a 10:00 a. m.',
     duracion: '6 semanas, una clase semanal de 1 h 30 min',
-    lugar: 'Residencial Naturaleza del Este, Tres Ríos',
+    lugar: 'GAM',
     precios: [
       { colones: 70_000, detalle: 'por perro' },
       { colones: 132_000, detalle: 'por 2 perros del mismo hogar' },
@@ -111,8 +108,12 @@ export const SITE_CONTENT: SiteContent = {
     reserva: { porcentaje: 50, colones: 35_000 },
     grupo: 'Grupos de 8 a 10 perros',
     cupos: 10,
-    requisito: 'Tener al menos la tercera vacuna',
-    edades: 'Sin edad máxima: han recibido perros desde los 3 meses hasta los 11 años',
+    requisito: 'Tener al menos la tercera vacuna  y estar al día con la desparasitación',
+    requisitoConducta: {
+      texto: 'Para perros sin problemas de agresividad',
+      nota: 'Los perritos con problemas de agresividad los trabajamos individualmente, por su seguridad y la de los demás.',
+    },
+    edades: 'Seis semanas de clases en Tres Ríos, para perros de todas las edades',
     aprende: [
       'Mírame',
       'Caminata con correa',
@@ -126,8 +127,11 @@ export const SITE_CONTENT: SiteContent = {
       'Tips de educación',
     ],
     cierre: 'Graduación con certificado y una estrella para cada estudiante.',
-    guiaPecheras: pendiente('[ENLACE A LA GUÍA DE PECHERAS APROBADAS]'),
-    fuente: FLYER_CURSO_ENE_2027,
+    // C-06: el botón es provisional. La sección de materiales todavía no existe, así que #materiales no lleva a ningún lado.
+    materiales: {
+      texto: 'Revisá que tengas todos los materiales necesarios para el curso',
+      boton: 'Ver materiales',
+    },
   },
 
   comoTrabajo: {
@@ -221,6 +225,13 @@ export const SITE_CONTENT: SiteContent = {
         alto: 1125,
         pie: 'Certificada por DISCAN',
       },
+    },
+    // Pedido de Fátima en la reunión de diciembre de 2026.
+    presente: {
+      cuando: 'Hoy',
+      titulo: 'Estudio Medicina Veterinaria',
+      texto:
+        'Soy estudiante de Medicina Veterinaria en la Escuela de Medicina y Cirugía Veterinaria San Francisco de Asís. Muchos comportamientos de los perritos se relacionan con problemas de salud.',
     },
     distintivos: ['Women Owned Business', 'Modificación conductual'],
   },
