@@ -24,7 +24,9 @@
         </ul>
         <div class="grad__fuentes">
           @for (cifra of contenido.cifras; track cifra.texto) {
-            <app-fuente [fuente]="cifra.fuente" />
+            @if (cifra.fuente; as fuente) {
+              <app-fuente [fuente]="fuente" />
+            }
           }
         </div>
       </div>
@@ -46,7 +48,9 @@
         </figure>
       }
     </div>
-    <p class="nota grad__permiso"><app-dato [valor]="contenido.permisoImagenes" /></p>
+    @if (contenido.permisoImagenes; as permiso) {
+      <p class="nota grad__permiso"><app-dato [valor]="permiso" /></p>
+    }
 
     <!-- Cuadro de honor: casos publicados por la marca -->
     <div class="honor">

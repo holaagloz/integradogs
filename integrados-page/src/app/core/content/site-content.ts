@@ -250,7 +250,7 @@ export const SITE_CONTENT: SiteContent = {
     // Titular del capítulo de fotografía del libro de marca 1 (ya aprobado).
     titular: { texto: 'Perros felices, familias', resalte: 'orgullosas.' },
     bajada:
-      'Cada curso termina con certificado y celebración. Estas son algunas de las historias de nuestros alumnitos.',
+      'Cada curso termina con certificado y celebración. Porque tus logros también son nuestros. Estas son algunas de las historias de nuestros alumnitos.',
     cifras: [
       {
         valor: '+170',
@@ -260,24 +260,22 @@ export const SITE_CONTENT: SiteContent = {
       {
         valor: '+125',
         texto: 'perros y familias acompañados',
-        fuente: { origen: 'Reel de presentación de Fátima en Instagram', fecha: '2026-11-27' },
       },
     ],
-    // Fotos de relleno: las 4 del álbum del libro de marca 1, tomadas de su Instagram. Se cambian
-    // por fotos con permiso de cada familia (ver permisoImagenes).
+    // Las 2 primeras las envió la clienta; las otras 2 son del álbum del libro de marca 1 (Instagram).
     album: [
       {
-        src: 'img/fotos/graduados-pareja-yorkie.webp',
-        alt: 'Pareja con su yorkie y el certificado de graduación, con las montañas detrás',
-        ancho: 1000,
-        alto: 1000,
+        src: 'img/fotos/graduada-ovejero-abrazo.webp',
+        alt: 'Tutora agachada en el césped abrazando y besando a su pastor australiano',
+        ancho: 1200,
+        alto: 800,
         pie: 'El logro se celebra',
       },
       {
-        src: 'img/fotos/embajadog-bandana.webp',
-        alt: 'Perro sonriente con la bandana de IntegraDogs a la luz de la tarde',
+        src: 'img/fotos/graduada-boyero-certificado.webp',
+        alt: 'Vanille, una boyero australiano con bandana, sentada bajo su certificado de obediencia grupal básica',
         ancho: 900,
-        alto: 1068,
+        alto: 1350,
         pie: 'Nuestros Embajadogs',
       },
       {
@@ -316,7 +314,6 @@ export const SITE_CONTENT: SiteContent = {
       },
     ],
     testimonio: pendiente('[TESTIMONIO REAL DE CLIENTE]'),
-    permisoImagenes: pendiente('[PERMISO DE IMAGEN DE LAS FAMILIAS]'),
   },
 
   domicilio: {

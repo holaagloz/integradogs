@@ -38,7 +38,7 @@ export interface Cifra {
   /** Lo que se muestra grande, por ejemplo "+170". */
   readonly valor: string;
   readonly texto: string;
-  readonly fuente: Fuente;
+  readonly fuente?: Fuente;
 }
 
 export interface Imagen {
@@ -204,7 +204,7 @@ export interface Graduados {
   readonly album: readonly [Foto, Foto, Foto, Foto];
   readonly casos: readonly CasoGraduado[];
   readonly testimonio: Dato;
-  readonly permisoImagenes: Dato;
+  readonly permisoImagenes?: Dato;
 }
 
 export interface Domicilio {

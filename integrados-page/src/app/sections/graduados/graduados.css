@@ -89,7 +89,7 @@
 }
 .album__foto--1 img {
   aspect-ratio: 4 / 3;
-  object-position: 50% 40%;
+  object-position: 65% 40%;
 }
 .album__foto--2 {
   grid-area: retrato;
@@ -97,7 +97,7 @@
 }
 .album__foto--2 img {
   aspect-ratio: 1;
-  object-position: 50% 30%;
+  object-position: 50% 45%;
 }
 .album__foto--3 {
   grid-area: cerca;
@@ -112,9 +112,10 @@
   grid-area: familia;
   --giro: 1deg;
 }
+/* En mobile el corte deja ver las cabezas (arriba) y las patas del perro (abajo) */
 .album__foto--4 img {
-  aspect-ratio: 3 / 2;
-  object-position: 50% 72%;
+  aspect-ratio: 4 / 3;
+  object-position: 50% 30%;
 }
 
 /* Estrella amarilla oficial sobre cada foto, cada una en otra esquina */
